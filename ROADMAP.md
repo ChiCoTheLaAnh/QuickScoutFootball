@@ -4,6 +4,10 @@ Priority order: complete the **Final Big Five season 2024 production proof**; **
 
 ---
 
+## Historical recruitment workspace
+
+- [x] Add a shared dark workspace, player-to-player comparisons, a searchable Player Explorer, and scatter plots and distributions for the released Wyscout cohort. [Study coverage and interpretation](docs/analytics/WYSCOUT_DASHBOARD.md)
+
 # Phase 1 — Setup
 
 - [x] Initialize repository

@@ -140,14 +140,14 @@ export default function DashboardPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-8 text-slate-900">
+    <main className="legacy-workspace mx-auto max-w-7xl px-5 py-8 text-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold">QuickScout · Scouting Dashboard</h1>
           <p className="mt-1 text-sm text-slate-600">Choose a target, review the shortlist, and check data reliability.</p>
         </div>
-        <Link href="/dashboard/recruitment" className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white">Recruitment decision brief</Link>
-        <Link href="/" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Back to QuickScout</Link>
+        <Link href="/dashboard/recruitment" className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white">Open historical Salah study</Link>
+        <Link href="/" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Player recommender</Link>
       </div>
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Data status">
@@ -179,13 +179,13 @@ export default function DashboardPage() {
           <button type="submit" disabled={loading} className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white disabled:opacity-50 sm:col-span-2 lg:col-span-3">{loading ? 'Calculating…' : 'View candidates'}</button>
         </form>
         {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
-        {result && <div className="mt-5 overflow-x-auto"><h3 className="font-semibold">Top {result.recommendations.length} for {result.target.fullName}</h3>{pipeline?.status !== 'verified' && <p role="status" className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-sm font-medium text-amber-950">This shortlist does not currently have a verified status. Use it for exploration, not as a final recruitment decision.</p>}<table className="mt-2 w-full min-w-[550px] text-left text-sm"><thead className="border-b bg-slate-50"><tr><th className="p-2">#</th><th className="p-2">Player</th><th className="p-2">Club</th><th className="p-2">Fit score</th><th className="p-2">Reason</th></tr></thead><tbody>{result.recommendations.map((item, index) => <tr key={item.player.id} className="border-b"><td className="p-2">{index + 1}</td><td className="p-2 font-medium">{item.player.fullName}</td><td className="p-2">{item.player.team ?? 'Unavailable'}</td><td className="p-2">{number(item.score, 1)}</td><td className="p-2 text-slate-600">{item.reasons.slice(1, 3).join(' ')}</td></tr>)}</tbody></table>{result.recommendations.length === 0 && <p className="mt-2 text-sm">No candidates match these filters.</p>}</div>}
+        {result && <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Shortlist results"><h3 className="font-semibold">Top {result.recommendations.length} for {result.target.fullName}</h3>{pipeline?.status !== 'verified' && <p role="status" className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-sm font-medium text-amber-950">This shortlist does not currently have a verified status. Use it for exploration, not as a final recruitment decision.</p>}<table className="mt-2 w-full min-w-[550px] text-left text-sm"><thead className="border-b bg-slate-50"><tr><th className="p-2">#</th><th className="p-2">Player</th><th className="p-2">Club</th><th className="p-2">Fit score</th><th className="p-2">Reason</th></tr></thead><tbody>{result.recommendations.map((item, index) => <tr key={item.player.id} className="border-b"><td className="p-2">{index + 1}</td><td className="p-2 font-medium">{item.player.fullName}</td><td className="p-2">{item.player.team ?? 'Unavailable'}</td><td className="p-2">{number(item.score, 1)}</td><td className="p-2 text-slate-600">{item.reasons.slice(1, 3).join(' ')}</td></tr>)}</tbody></table>{result.recommendations.length === 0 && <p className="mt-2 text-sm">No candidates match these filters.</p>}</div>}
       </section>
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-xl font-semibold">Metrics and definitions</h2>
         <p className="mt-1 text-sm text-slate-600">Scouting metrics reflect the current filters; fact metrics come from the latest accepted build.</p>
-        <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[850px] text-left text-sm"><thead className="border-b bg-slate-50"><tr><th className="p-2">Metric</th><th className="p-2">Value</th><th className="p-2">Unit</th><th className="p-2">Definition</th><th className="p-2">Scope</th><th className="p-2">Missing data</th></tr></thead><tbody>{metrics.map((metric) => <tr key={metric.name} className="border-b align-top"><th className="p-2 font-semibold">{metric.name}</th><td className="p-2">{metric.value}</td><td className="p-2">{metric.unit}</td><td className="p-2">{metric.definition}</td><td className="p-2">{metric.scope}</td><td className="p-2">{metric.missing}</td></tr>)}</tbody></table></div>
+        <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Metric definitions"><table className="w-full min-w-[850px] text-left text-sm"><thead className="border-b bg-slate-50"><tr><th className="p-2">Metric</th><th className="p-2">Value</th><th className="p-2">Unit</th><th className="p-2">Definition</th><th className="p-2">Scope</th><th className="p-2">Missing data</th></tr></thead><tbody>{metrics.map((metric) => <tr key={metric.name} className="border-b align-top"><th className="p-2 font-semibold">{metric.name}</th><td className="p-2">{metric.value}</td><td className="p-2">{metric.unit}</td><td className="p-2">{metric.definition}</td><td className="p-2">{metric.scope}</td><td className="p-2">{metric.missing}</td></tr>)}</tbody></table></div>
       </section>
     </main>
   );

@@ -7,3 +7,24 @@
 .vthree .study-controls select {max-width:72%}
 .vthree details summary {cursor:pointer}
 .vthree .study-metric {text-align:left}
+.vthree .exposure {display:flex;flex-wrap:wrap;gap:1.5rem;margin:16px 0}
+.vthree .exposure dt,.vthree caption {color:var(--muted);font-size:13px}
+.vthree .exposure dd {margin:0;font-size:20px}
+.vthree caption {text-align:left;padding:8px 0}
+.vthree .study-controls {min-height:0}
+.vthree .study-tabs + [role=tabpanel] h3 {font-weight:650;margin-top:1.5rem}
+.vthree .ranking-direction,.vthree .shortlist-count {font-size:12px;margin:5px 0 0}
+.vthree .comparison-players {display:flex;gap:12px;flex-wrap:wrap}
+.vthree .comparison-players label {display:grid;gap:4px;min-width:0}
+@media (max-width:600px) {
+  .vthree .comparison-players {display:grid;grid-template-columns:1fr 1fr}
+  .vthree .comparison-table {display:block}
+  .vthree .comparison-table caption {display:block}
+  .vthree .comparison-table thead {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .vthree .comparison-table tbody {display:block}
+  .vthree .comparison-table tbody tr {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;border-bottom:1px solid var(--line);padding:8px 0}
+  .vthree .comparison-table tbody tr:has(td:nth-child(5)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vthree .comparison-table tbody th {grid-column:1/-1}
+  .vthree .comparison-table td,.vthree .comparison-table th {border:0;padding:0;text-align:left}
+  .vthree .comparison-table td::before {display:block;content:attr(data-label) / "";font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+}

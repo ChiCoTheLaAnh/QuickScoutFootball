@@ -498,10 +498,11 @@ export default function HomePage() {
   };
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-6 py-10 text-slate-900">
+    <main className="legacy-workspace mx-auto min-h-screen max-w-7xl px-6 py-10 text-slate-900">
       <div ref={formCardRef} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h1 className="text-3xl font-bold tracking-tight">QuickScout Football Recommender</h1>
-        <p className="mt-2 text-sm text-slate-600">Find replacement candidates with explainable scoring.</p>
+        <p className="mt-2 text-sm text-slate-600">Search provider or seed players and rank replacement candidates with explainable scores.</p>
+        <Link href="/dashboard/recruitment" className="study-entry">Open historical Salah study <span aria-hidden="true">→</span></Link>
         <Link href="/dashboard" className="mt-3 inline-flex rounded-lg border border-indigo-200 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Open scouting dashboard</Link>
 
         <form onSubmit={handleSubmit} className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

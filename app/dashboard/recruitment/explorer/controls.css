@@ -1,0 +1,5 @@
+.cohort-filter-controls{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;color:#d5dbdd}
+.cohort-filter-controls label{display:grid;gap:6px;font-size:.85rem}
+.cohort-filter-controls select{color:#edf1ef;background:#17201e;border:1px solid #45544e;border-radius:6px;padding:9px 28px 9px 11px;font:inherit}
+.cohort-filter-controls .cohort-check{display:flex;align-items:center;gap:8px;min-height:39px}
+.cohort-check input{accent-color:#9bddb1;width:17px;height:17px}

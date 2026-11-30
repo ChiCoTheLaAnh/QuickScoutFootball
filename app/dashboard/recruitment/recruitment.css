@@ -2,7 +2,7 @@
   max-width: 1160px;
   margin: auto;
   padding: 0 clamp(16px, 4vw, 48px) 64px;
-  color: #18372e;
+  color: var(--qs-text);
 }
 .recruit h1,
 .recruit h2,
@@ -18,7 +18,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #f8fafc;
+  background: var(--qs-canvas);
   padding: 14px 0;
   font-size: 0.88rem;
 }
@@ -27,7 +27,7 @@
   text-underline-offset: 3px;
 }
 .rc-nav span {
-  background: #e3edbf;
+  background: #274232;
   border-radius: 4px;
   padding: 4px 10px;
   font-weight: 700;
@@ -88,8 +88,8 @@
   bottom: 5%;
   font-size: 10px;
   padding: 1px 4px;
-  background: #dfefa3;
-  color: #18372e;
+  background: #295039;
+  color: var(--qs-text);
   font-weight: bold;
 }
 .rc-constraints,
@@ -115,8 +115,8 @@
 .rc-section {
   margin-top: 28px;
   padding: clamp(16px, 3vw, 28px);
-  background: white;
-  border: 1px solid #dae3df;
+  background: var(--qs-surface);
+  border: 1px solid var(--qs-line);
   border-radius: 10px;
 }
 .rc-section h2 {
@@ -126,7 +126,7 @@
 }
 .rc-section p {
   margin: 10px 0;
-  color: #466055;
+  color: var(--qs-muted);
   font-size: 0.94rem;
 }
 .rc-methods {
@@ -136,7 +136,7 @@
   margin-top: 16px;
 }
 .rc-methods button {
-  border: 1px solid #cbd8d1;
+  border: 1px solid #45574a;
   padding: 6px 12px;
   border-radius: 5px;
   cursor: pointer;
@@ -152,7 +152,7 @@
   list-style: none;
 }
 .rc-list li article {
-  border-top: 1px solid #dbe4df;
+  border-top: 1px solid var(--qs-line);
   padding: 16px 0;
 }
 .rc-row {
@@ -166,14 +166,14 @@
   display: inline;
 }
 .rc-rank {
-  color: #487053;
+  color: var(--qs-accent);
   font-size: 0.8rem;
   margin-right: 8px;
 }
 .rc-row p,
 .rc-row small {
   margin: 2px 0;
-  color: #50665a;
+  color: #becac2;
 }
 .rc-row b {
   font-variant-numeric: tabular-nums;
@@ -197,7 +197,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   padding: 14px;
-  background: #f2f6f2;
+  background: #222e26;
   margin-top: 8px;
 }
 .rc-notes h4 {
@@ -216,10 +216,10 @@
 .recruit td,
 .recruit th {
   padding: 8px;
-  border-bottom: 1px solid #dce4df;
+  border-bottom: 1px solid var(--qs-line);
 }
 .recruit thead {
-  background: #edf3ef;
+  background: #24322a;
 }
 .rc-meta {
   grid-template-columns: repeat(3, 1fr);
