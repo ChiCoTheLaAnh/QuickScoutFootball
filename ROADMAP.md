@@ -1,6 +1,6 @@
 # Project Roadmap
 
-Priority order: complete the **Final Big Five season 2024 production proof**; **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
+The active V5 priority is Phase 8.1. The Big Five season 2024 production proof remains a separate operational milestone. **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
 
 ---
 
@@ -155,7 +155,7 @@ Aligned with [README.md](README.md) provider integration plan.
 - [ ] Deploy the canary release and configure all five production targets
 - [ ] Complete canary, probe, two full backfills, two dbt builds, hosted audits, and production performance evidence
 - [ ] Validate one scheduled cron plus same-day duplicate skip, then remove the cron schedule and performance secret
-- [ ] Record final production evidence and stop the project
+- [ ] Record final production evidence and close the historical rollout
 
 ---
 
@@ -203,3 +203,9 @@ Aligned with [README.md](README.md) provider integration plan.
 - Analytics dashboard for recommendation run history
 
 - [Scouting Validation V1 feasibility decision](docs/analytics/SCOUTING_VALIDATION_V1.md) — real-data availability for the Salah recruitment evaluation.
+
+## QuickScout V5 — Modern recruitment data
+
+- [x] Phase 8.0 foundation audit delivered for review. [Baseline and evidence](docs/product/V5_BASELINE_RECOVERY.md)
+- [ ] Phase 8.1 evaluate modern performance data and completed-transfer fee labels in parallel, including sample coverage and use rights.
+- [ ] Later phases require their own approval. Valuation implementation depends on the Phase 8.1 evidence and rights gates. [Master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)

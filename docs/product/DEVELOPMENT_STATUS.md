@@ -1,0 +1,24 @@
+# QuickScout V5 development status
+
+December 3, 2026. Phase 8.0 foundation audit. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
+
+## Verified baseline
+
+| Area | Available on GitHub main | V5 work required |
+| --- | --- | --- |
+| Player data | API-Football ingest and seed fallback. Wyscout 2017/18 research covers 2,571 player-season profiles. The frozen web release exposes 152 profiles. | Provider and rights evaluation, two recent-season snapshots, explicit provider/competition/season identity and coverage. |
+| Statistics | Reproducible Wyscout pipeline, reference percentiles and similarity-method sensitivity. Versioned public artifact with raw measurements and contributions. | Generalize position-specific references across validated roles and datasets. Define minimum evidence for each model and metric. |
+| Similarity and comparison | Seed/Supabase recommender accepts a selected target. Historical Explorer supports two released profiles and preserves its filters. Frozen rankings and contributions use Salah as the target. | Reuse the research methodology for arbitrary eligible references and publish score contributions on the pinned cohort. |
+| Charts and navigation | Historical radar, distributions and custom XY scatter, player inspector, Data Lab and shared workspace navigation. Synthetic V3 is separately labeled. | Add guided presets, accessible dense-chart interactions and a clear brief entry. |
+| Scout workflow | Recommendation history/replay, CSV, browser shortlist patterns and synthetic scoring evidence. | Bring brief, fit, confidence, evidence, notes and video questions together in a shareable shortlist. |
+| Financial evidence | Synthetic scenario with illustrative values. Separate offline transaction feasibility work exists on local main. | Verify real completed fees, time-safe features and rights before any model, budget constraint or value map. |
+| Operations | CI, Playwright, dbt and ingestion safeguards are available. | Hosted data completeness and analytics operations remain subject to the separate production gates. |
+
+## Open gates
+
+1. **Review** the foundation branch. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
+2. **Performance data** needs entitled samples, field/season completeness and publication rights. The modern proof and provider purchases are separate future actions.
+3. **Transfer fees** need verified semantics, point-in-time evidence and usable rights. V5 scouting can proceed with valuation unavailable.
+4. **Recruitment outcomes** need independent testing. Existing test results establish software behavior and reproducible statistics. The first evaluation will measure unassisted brief-to-shortlist completion and shortlist relevance.
+
+Local-only commitments and untracked research remain in the original checkout. The audit carries forward public baseline artifacts, documentation and sanitized screenshots. Source code implementation, provider purchases, training and deployment remain future work.

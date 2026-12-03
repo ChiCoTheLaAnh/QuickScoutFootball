@@ -10,6 +10,17 @@ Always read:
 
 ---
 
+## QuickScout V5 workflow
+
+For V5, also read [Development Status](docs/product/DEVELOPMENT_STATUS.md), the [Master Plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md), and the [Baseline Recovery Record](docs/product/V5_BASELINE_RECOVERY.md). The V5 roadmap sets the priority for approved V5 work. The historical Big Five rollout has a separate operational gate.
+
+- Start each phase in a separate worktree and scoped feature branch based on verified GitHub main. If an approved prerequisite is still in review, stack the branch on its verified head and target that prerequisite PR branch. Inventory local changes before touching a checkout and preserve local and untracked research.
+- Keep the historical Salah release and synthetic V3 simulation reproducible and separately attributed. Keep provider definitions, source populations, missing evidence and usage rights visible.
+- Verify the current phase and record test evidence and blockers. After scope and diff review, preserve the work in Git, push the feature branch, and open a PR. Record delivery and review status separately. Merge only with explicit approval. Follow-on phases start only within their approved scope.
+- Keep credentials and restricted datasets outside Git. Obtain approval for provider purchases, deployment and scope expansions.
+
+---
+
 ## Project Summary
 
 QuickScout Football is an MVP scouting intelligence app. Users select a target player and filters; the app returns ranked replacement candidates with explainable scores. Data comes from seed files or Supabase; provider sync is staged for later phases.
@@ -31,7 +42,7 @@ When working on the repository:
 
 ### Current Priority Guidance
 
-After production cron validation, prefer scout workflow improvements before auth or provider expansion:
+For V5, prioritize modern performance data and completed-transfer fee feasibility in parallel. Phase 8.1 permits documentation and authorized read-only sampling. Implementation, spending, training and deployment require separate approval. For legacy MVP maintenance, prefer scout workflow improvements before auth or provider expansion:
 
 - Build on existing recommendation-run APIs and Supabase fallback patterns
 - Prioritize recommendation history, run detail/replay, and candidate export UX
