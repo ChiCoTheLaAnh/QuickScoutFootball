@@ -83,10 +83,11 @@ If feasible, compare position-age median, regularized linear regression, Random 
 | Phase | Output and gate |
 | --- | --- |
 | 8.0 · December | Reproducible baseline, observed UX audit, source comparison and roadmap in reviewed scope. Capture Git and regression evidence and preserve original checkout. |
-| 8.1–8.2 · January | Audit one recent-season provider sample with explicit rights and quote evidence. Resolve source/season definition contracts. Validate dark and light concepts against the same brief task. |
+| 8.1 · Data feasibility | Evaluate completed 2025/26 and observed 2026/27 Premier League performance data and completed-transfer labels in parallel. Record sample coverage, source definitions, pricing and use rights. |
+| 8.2 · UX concepts | Validate dark and light concepts against the same brief task after approval. |
 | 8.3 · February | Presets and custom charts use validated definitions, keyboard/touch selection and comparison navigation. Missing axes omit observations transparently. Golden fixtures keep historical results and reference population stable. |
 | 8.4 · March | From brief entry, scouts can filter by hard constraints and independently inspect profile evidence. Experiment with same-cohort arbitrary-reference discovery. |
-| 8.5–8.6 · April | Gate valuation on dataset feasibility, held-out error and calibrated intervals, missingness and out-of-distribution evaluation, and publication rights. Deliver a model card and fee abstention state if approved. |
+| 8.5–8.6 · April | Use the Phase 8.1 dataset decision to gate valuation implementation, then evaluate held-out error and calibrated intervals, missingness and out-of-distribution evaluation, and publication rights. Deliver a model card and fee abstention state if approved. |
 | 8.7–8.8 · April–May | Transparent grades and shortlist export preserve score evidence and the pinned brief. Value map appears only with validated fees. Run sensitivity and golden-grade checks, including missing evidence. |
 | 8.9–9.0 · May | Verify desktop and mobile, accessibility, performance, historical regressions, rights and full brief-to-report journey. Update architecture, methodology, README, model cards, portfolio story and demo. Run an independent study with three football-informed participants and target two unassisted completions. Record time, usability errors and independent shortlist relevance. Each participant selects three candidates and supplies evidence, differences and video-review questions. Expand toward 5–10 users after the first round. |
 
