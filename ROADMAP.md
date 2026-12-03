@@ -207,5 +207,6 @@ Aligned with [README.md](README.md) provider integration plan.
 ## QuickScout V5 — Modern recruitment data
 
 - [x] Phase 8.0 foundation audit delivered for review. [Baseline and evidence](docs/product/V5_BASELINE_RECOVERY.md)
-- [ ] Phase 8.1 evaluate modern performance data and completed-transfer fee labels in parallel, including sample coverage and use rights.
+- [x] Phase 8.1 feasibility report delivered for draft review. [Provider feasibility and sample evidence](docs/data/V5_PROVIDER_FEASIBILITY.md)
+- [ ] Validate an entitled modern performance sample and written rights before a provider purchase or integration. Keep valuation gated on verified, licensed fee labels and point-in-time features.
 - [ ] Later phases require their own approval. Valuation implementation depends on the Phase 8.1 evidence and rights gates. [Master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)

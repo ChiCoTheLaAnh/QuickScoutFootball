@@ -1,6 +1,6 @@
 # QuickScout V5 development status
 
-December 3, 2026. Phase 8.0 foundation audit. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
+December 3, 2026. Phase 8.1 provider feasibility. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
 
 ## Verified baseline
 
@@ -16,9 +16,11 @@ December 3, 2026. Phase 8.0 foundation audit. The [recovery record](V5_BASELINE_
 
 ## Open gates
 
-1. **Review** the foundation branch. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
-2. **Performance data** needs entitled samples, field/season completeness and publication rights. The modern proof and provider purchases are separate future actions.
-3. **Transfer fees** need verified semantics, point-in-time evidence and usable rights. V5 scouting can proceed with valuation unavailable.
+1. **Review** the Phase 8.0 foundation PR and the dependent Phase 8.1 draft before integration. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
+2. **Performance data** feasibility is documented. Historical open data was sampled. Modern Premier League feed completeness and publication rights still require an entitled sample and written scope. API-Football Pro is the conditional first pilot tier.
+3. **Transfer fees** were evaluated in parallel. No licensed training population, verified fee semantics or prediction publication rights are established. V5 scouting can proceed with valuation unavailable.
 4. **Recruitment outcomes** need independent testing. Existing test results establish software behavior and reproducible statistics. The first evaluation will measure unassisted brief-to-shortlist completion and shortlist relevance.
 
 Local-only commitments and untracked research remain in the original checkout. The audit carries forward public baseline artifacts, documentation and sanitized screenshots. Source code implementation, provider purchases, training and deployment remain future work.
+
+[Phase 8.1 provider comparison, empirical findings and purchase gates](../data/V5_PROVIDER_FEASIBILITY.md).
