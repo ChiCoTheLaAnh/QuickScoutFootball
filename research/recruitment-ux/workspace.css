@@ -209,3 +209,18 @@ button:not(.primary):hover {border-color:var(--accent)}
 }
 
 .scatter .chart {overflow:visible;margin-right:4px}
+
+.plot-frame {margin-left:43px;padding:6px 12px 27px 0}
+.scatter .plot-frame .chart {margin:0}
+.numeric-axis {position:absolute;pointer-events:none;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;line-height:1}
+.ticks-x {left:0;right:0;top:100%;height:21px}
+.ticks-x span {position:absolute;left:var(--at);top:7px;transform:translateX(-50%)}
+.ticks-y {top:0;bottom:0;right:100%;width:40px}
+.ticks-y span {position:absolute;bottom:var(--at);right:7px;transform:translateY(50%)}
+.scatter .axis-x {padding-left:31px}
+.scatter .axis-y {padding-left:43px}
+.filter-context {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0}
+.filter-context h3 {margin:0}
+.filter-context .tag {white-space:normal;overflow-wrap:anywhere}
+.empty-evidence {background:var(--raised);padding:16px;border-radius:8px;margin-top:8px}
+.empty-evidence p {margin:0}

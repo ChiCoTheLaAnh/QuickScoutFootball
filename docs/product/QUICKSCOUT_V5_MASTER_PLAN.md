@@ -10,7 +10,7 @@ Keep the historical study, release checksum, source attribution, frozen rankings
 
 ## UX and information architecture
 
-Default to the **Overview Dashboard** in **Cobalt Blue light**. Analytics works independently from a brief. Use horizontal product navigation with a compact secondary row, prioritizing contextual metrics and useful charts.
+The approved production identity is **Football-native Analytics**. Default to the **Overview Dashboard** in **Cobalt Blue light**. Analytics works independently from a brief. Use horizontal product navigation with a compact secondary row, prioritizing contextual metrics and useful charts.
 
 | Area | Surfaces | Context |
 | --- | --- | --- |
@@ -20,7 +20,9 @@ Default to the **Overview Dashboard** in **Cobalt Blue light**. Analytics works 
 
 Use FotMob as a readability and navigation reference and Gradient Sports for exploratory analytics and comparison depth. QuickScout owns its layout, components and branding. Cobalt `#2563EB` anchors the visual language with white surfaces, gray page background, light separators, tabular numerals and an optional dark theme. Use explicit labels, shapes or line styles alongside color. [FotMob](https://www.fotmob.com/) · [Gradient Sports](https://www.gradientsports.com/) · [Gradient FC Data Lab](https://fc.gradientsports.com/lab)
 
-The historical prototype considers 75 nonmissing observations and 95% metric coverage for display within this studied reference. Keep candidate filters, reference populations and published similarity claims independent. Use only the frozen Salah similarity fit in the public prototype. The statistical research engine stays separate. [Approved prototype, tokens and inspection](V5_RECRUITMENT_WORKFLOW.md)
+Prioritize compact football-native player identities with name, historical club, competition, season and supported position. Use original initials or neutral placeholders by default. Player portraits and club crests require documented usage rights. Show position or pitch graphics only when the source supports the representation. Statistical profiles, percentile charts, scatter plots and player comparisons are the core visual elements. Live scores, news and fixtures are outside the product direction.
+
+The historical prototype considers 75 nonmissing observations and 95% metric coverage for display within this studied reference. Keep candidate filters, reference populations and published similarity claims independent. Use only the frozen Salah similarity fit in the public prototype. The statistical research engine stays separate. [Approved prototype, tokens and inspection](V5_RECRUITMENT_WORKFLOW.md) · [Phase 8.3 implementation plan](V5_PHASE_8_3_PLAN.md)
 
 ## Performance data and rights
 

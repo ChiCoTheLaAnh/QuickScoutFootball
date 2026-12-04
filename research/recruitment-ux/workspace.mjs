@@ -197,24 +197,40 @@ function distribution(key) {
     <div class="axis-range"><span>0</span><span>${fmt(max,1)} ${esc(metric.unit)}</span></div>
     <details><summary>Distribution values</summary><ol>${bins.map((count,i) => `<li>${fmt(i*max/8)} to ${fmt((i+1)*max/8)} · ${count} players</li>`).join('')}</ol><p>The last bin includes its upper endpoint.</p></details></section>`;
 }
+function axisScale(values) {
+  const peak = Math.max(...values);
+  const step = (peak || 1) / 4;
+  const power = 10 ** Math.floor(Math.log10(step));
+  const multiple = [1, 2, 2.5, 5, 10].find(value => value * power >= step);
+  const interval = multiple * power;
+  const digits = Math.max(0, -Math.floor(Math.log10(interval)) + (multiple === 2.5 ? 1 : 0));
+  return {
+    max: interval * 4,
+    ticks: Array.from({ length: 5 }, (_, index) => Number((interval * index).toFixed(digits)).toLocaleString('en', { maximumFractionDigits: digits })),
+  };
+}
+function ticks(scale, axis) {
+  return `<div class="numeric-axis ticks-${axis}" aria-label="${axis.toUpperCase()} axis tick values">${scale.ticks.map((value,index) =>
+    `<span style="--at:${index*25}%">${value}</span>`).join('')}</div>`;
+}
 function scatter(x, y, { compact = false } = {}) {
   const points = study.profiles.filter(p => p.values[x] != null && p.values[y] != null);
   if (!points.length) return '<p>Scatter plot unavailable for this metric pair.</p>';
   const shown = new Set(analysisRows().map(p => p.id));
-  const maxX = Math.max(...points.map(p => p.values[x])) || 1;
-  const maxY = Math.max(...points.map(p => p.values[y])) || 1;
+  const xScale = axisScale(points.map(p => p.values[x]));
+  const yScale = axisScale(points.map(p => p.values[y]));
   const xLabel = datum(x).label + ' · ' + datum(x).unit;
   const yLabel = datum(y).label + ' · ' + datum(y).unit;
   const yValues = points.map(p => p.values[y]).sort((a,b) => a-b);
   const median = (yValues[Math.floor((yValues.length-1)/2)] + yValues[Math.floor(yValues.length/2)]) / 2;
   const focus = player(analysis.highlighted);
   return `<div class="scatter${compact ? ' compact' : ''}">
-    <p class="axis-y table-label">${esc(yLabel)} <span class="axis-scale">0–${fmt(maxY,1)}</span></p>
-    <div class="chart" aria-label="Interactive historical scatter plot. Use the observations list to select players with the keyboard.">
-    <span class="reference-line" aria-hidden="true" style="bottom:${median/maxY*100}%"></span>
-    ${points.map(p => `<button type="button" tabindex="-1" data-point="${p.id}" aria-label="${esc(p.name)}" class="dot${p.id === focus?.id ? ' target' : ''}${shown.has(p.id) ? '' : ' outside'}" style="left:${p.values[x]/maxX*100}%;bottom:${p.values[y]/maxY*100}%"></button>`).join('')}
-    </div><p class="axis-x table-label">${esc(xLabel)} <span class="axis-scale">0–${fmt(maxX,1)}</span></p>
-    <p class="meta"><span>Dashed line · fixed-reference Y median (${fmt(median)})</span><span>${refSize()-points.length} omitted</span></p>
+    <p class="axis-y table-label">${esc(yLabel)}</p>
+    <div class="plot-frame"><div class="chart" aria-label="Interactive historical scatter plot. Use the observations list to select players with the keyboard.">
+    <span class="reference-line" aria-hidden="true" style="bottom:${median/yScale.max*100}%"></span>
+    ${points.map(p => `<button type="button" tabindex="-1" data-point="${p.id}" aria-label="${esc(p.name)}" class="dot${p.id === focus?.id ? ' target' : ''}${shown.has(p.id) ? '' : ' outside'}" style="left:${p.values[x]/xScale.max*100}%;bottom:${p.values[y]/yScale.max*100}%"></button>`).join('')}
+    ${ticks(yScale,'y')}${ticks(xScale,'x')}</div></div><p class="axis-x table-label">${esc(xLabel)}</p>
+    <p class="meta"><span>Dashed line · fixed-reference Y median (${fmt(median)} ${esc(datum(y).unit)})</span><span>${refSize()-points.length} omitted · missing one or both axes</span></p>
     <div id="point-inspector" class="point-inspector">${focus ? `<strong>${profileLink(focus)}</strong><span>${fmt(focus.values[x])} / ${fmt(focus.values[y])}</span>${comparePick(focus)}` : '<span>Select a point to inspect its profile.</span>'}</div>
     ${compact ? `<details><summary>Plot observations</summary>${observations(points,x,y)}</details>` : ''}</div>`;
 }
@@ -298,13 +314,21 @@ function drawRadar() {
 function similarity(id) {
   const ref = player(id ?? analysis.reference ?? study.targetId) ?? target();
   const available = ref.id === study.targetId;
-  const ranked = analysisRows().filter(p => p.scores?.category != null)
+  const scoped = analysisRows();
+  const ranked = scoped.filter(p => p.scores?.category != null)
     .sort((a,b) => a.scores.category-b.scores.category || a.id-b.id);
   return hero('Analytics', 'Similarity Discovery', 'Inspect published statistical distances and the measurements driving them.') +
     `<section class="panel"><div class="section-head"><h2>Reference player</h2><a href="#methods">Method and coverage</a></div>
     <label class="metric-selector">Published reference<select id="similarity-reference">${study.profiles.map(p => opt(String(p.id),p.name,String(ref.id))).join('')}</select></label>
-    <p class="notice">The release contains a frozen Salah ranking fitted on 151 complete profiles. Distance describes measured style; it does not grade player quality.</p>
-    ${available ? `<p class="meta">${ranked.length} complete candidates match your Explorer scope. Reference fit remains fixed.</p><div class="table-scroll" role="region" aria-label="Salah similarity results" tabindex="0"><table><thead><tr><th scope="col">Player</th><th scope="col">Category distance</th><th scope="col">Evidence</th></tr></thead><tbody>${ranked.map(p => `<tr><td>${profileLink(p)}</td><td>${fmt(p.scores.category)}</td><td><a href="#compare/${p.id}">Explain distance for ${esc(p.name)}</a></td></tr>`).join('')}</tbody></table></div>` :
+    <p class="notice">The public release includes published Salah rankings only. The category-weighted fit uses <strong>151 complete profiles</strong>. Distance describes measured style, separate from player quality.</p>
+    <div class="filter-context" aria-label="Active candidate filters">
+      <h3>Candidate filters</h3><span class="tag">${esc(analysis.league)}</span><span class="tag">≥${fmt(analysis.minutes,0)} minutes</span>
+      <span class="tag">${analysis.query ? 'Search · ' + esc(analysis.query) : 'Any player or club'}</span>
+      <a href="#explorer">Edit in Explorer</a><button type="button" data-reset-candidates>Reset candidate filters</button>
+    </div>
+    ${available ? `<p class="meta" role="status" tabindex="-1" id="similarity-result">${ranked.length} comparable candidates. Reference fit remains fixed at 151 complete profiles.</p>
+    ${ranked.length ? `<div class="table-scroll" role="region" aria-label="Salah similarity results" tabindex="0"><table><thead><tr><th scope="col">Player</th><th scope="col">Category distance</th><th scope="col">Evidence</th></tr></thead><tbody>${ranked.map(p => `<tr><td>${profileLink(p)}</td><td>${fmt(p.scores.category)}</td><td><a href="#compare/${p.id}">Explain distance for ${esc(p.name)}</a></td></tr>`).join('')}</tbody></table></div>` :
+      `<div class="empty-evidence"><h3>No comparable candidates in this view</h3><p>${scoped.length ? 'Matching profiles have no published Salah distance. The reference player and profiles with incomplete measurements have no distance.' : 'No public profiles match the selected competition, minutes and search filters.'} Reset the candidate filters or adjust them in Explorer.</p></div>`}` :
     '<p role="status">Similarity is unavailable for this reference in the public release. Choose Salah or open a raw player comparison.</p><a href="#comparison">Open player comparison</a>'}</section>`;
 }
 function lab() {
@@ -429,6 +453,14 @@ root.addEventListener('input', event => {
   save();
 });
 root.addEventListener('click', event => {
+  if (event.target.closest('[data-reset-candidates]')) {
+    const { league, minutes, query } = analyticsDefaults;
+    Object.assign(analysis, { league, minutes, query });
+    save();
+    render();
+    (root.querySelector('#similarity-result') ?? root.querySelector('[data-reset-candidates]')).focus({preventScroll:true});
+    return;
+  }
   const control = event.target.closest('[data-compare], [data-point]');
   if (control?.dataset.compare) {
     const id = Number(control.dataset.compare);

@@ -4,7 +4,7 @@
 
 **Recruitment mission.** From recruitment brief to evidence-backed shortlist.
 
-The approved architecture is an analytics-first hybrid. Overview and Cobalt Blue light are defaults, with an optional dark palette. Users can evaluate and save players without creating a recruitment brief. The recruitment module applies those analytical views to a sporting question and a shortlist for video review.
+The approved production identity is **Football-native Analytics**. The architecture is an analytics-first hybrid. Overview and Cobalt Blue light are defaults, with an optional dark palette. Users can evaluate and save players without creating a recruitment brief. The recruitment module applies those analytical views to a sporting question and a shortlist for video review.
 
 ## Open the prototype
 
@@ -27,11 +27,14 @@ node research/recruitment-ux/evaluate.cjs
 
 **Overview.** Leads with the 2017/18 competition scope, coverage, an interactive performance scatter, selectable leaders, and a fixed-reference histogram. Only one dataset, season and positional reference is entitled, so those controls show a single supported option. Links lead to analysis, recruitment and saved work. Recently viewed profiles appear after exploration.
 
-**Shared analysis.** Explorer supports club and name search, competition and minimum minutes, a chosen metric and sort direction, raw values and percentiles, and selection for comparison or shortlist. Profiles show the highest and lowest available percentile measures as observed differences, not tactical claims. The three-player comparison shows raw and percentile rows, percentile-point differences and a radar for complete profiles. Radar series have distinct colors and line patterns. Similarity exposes only frozen Salah distances, with feature contributions and an unavailable state for other references. Data Lab offers preset and custom XY, a linked player inspector, an accessible observation list, missing-axis counts, and the fixed-reference Y median and histogram.
+**Shared analysis.** Explorer supports club and name search, competition and minimum minutes, a chosen metric and sort direction, raw values and percentiles, and selection for comparison or shortlist. Profiles show the highest and lowest available percentile measures as observed differences, not tactical claims. The three-player comparison shows raw and percentile rows, percentile-point differences and a radar for complete profiles. Radar series have distinct colors and line patterns. Similarity exposes only frozen Salah distances, with feature contributions and an unavailable state for other references. Data Lab offers preset and custom XY, numerical ticks with metric names and units, a linked player inspector, an accessible observation list, missing-axis counts, and the fixed-reference Y median and histogram. Overview shares the scatter encoding. Similarity displays its shared competition, minutes and search filters with a reset action. An empty result explains whether filters matched no profiles or matched profiles with no published distance.
 
 **Recruitment.** The shared profile supports saving and returning to Discovery. Brief state is separate from Explorer scope. A saved shortlist shows selected player evidence, notes, video questions and unavailable valuation. Filters, metric choices, highlighted players, comparison selection, recent players and notes stay in the browser session. The prototype supports one editable brief and one shortlist. A production report should pin the brief, evidence version and selected candidates.
 
 ## Visual system
+
+Football-native Analytics centers professional scouting evidence. Lead with player name, historical club, competition, season and supported position. Use compact player identity cards with original initials or neutral placeholders while asset rights are unresolved. Use portraits or crests only after verifying usage rights, and position or pitch visuals only where the underlying data supports them. Statistical profiles, percentile charts, interactive scatter plots and player comparisons carry the analytical hierarchy. The product scope excludes scores, news and fixtures.
+
 
 | Token | Light value | Application |
 | --- | --- | --- |
@@ -65,6 +68,17 @@ Representative light contrast ratios on white are 17.74:1 for core text, 7.58:1 
 
 [Optional dark Overview](evidence/v5-recruitment-ux/cobalt/dark-desktop-overview.png)
 
+### Final review screenshots
+
+| Corrected surface | Desktop | Mobile |
+| --- | --- | --- |
+| Overview scatter | [Overview](evidence/v5-recruitment-ux/final-review/desktop-overview.png) | [Chart detail](evidence/v5-recruitment-ux/final-review/mobile-overview.png) |
+| Data Lab scatter | [Data Lab](evidence/v5-recruitment-ux/final-review/desktop-lab.png) | [Chart detail](evidence/v5-recruitment-ux/final-review/mobile-lab.png) |
+| Populated Salah similarity | [France candidates](evidence/v5-recruitment-ux/final-review/desktop-similarity.png) | [France candidates](evidence/v5-recruitment-ux/final-review/mobile-similarity.png) |
+| Similarity empty state | [Sterling search](evidence/v5-recruitment-ux/final-review/desktop-similarity-empty.png) | [Sterling search](evidence/v5-recruitment-ux/final-review/mobile-similarity-empty.png) |
+
+The screenshots above are separate from the earlier [cobalt baseline](evidence/v5-recruitment-ux/cobalt/) and [dark/light concepts](evidence/v5-recruitment-ux/).
+
 ## Internal evaluation
 
 | Journey | Success criteria | Observation in Chromium |
@@ -72,7 +86,7 @@ Representative light contrast ratios on white are 17.74:1 for core text, 7.58:1 
 | A · Independent analytics | Start at Overview, pick a metric leader, open their profile, compare another player, change XY metrics and save without a brief. | Passed at 1440 × 1000 and 390 × 844 in light and on desktop in dark. The selected key-pass leader matched the raw release. Wide-forward comparison retained both selected players after back/forward. The plot retained custom axes and player focus on return. Saving from analytics showed an independent shortlist. |
 | B · Recruitment | Start at Overview, create Salah replacement brief, filter historical France affiliations to at least 1,500 minutes, inspect profile and distance features, save two and retain a video question on reload. | Passed at both light viewports. The list returned 36 candidates against the fixed 152-player reference. M. Depay and K. Mbappé remained saved after reload with the video question. Switching to role-first removed Salah distance. |
 
-The scripted inspection tested browser navigation, skip link focus, session state, missing NPG, unsupported similarity, data requests, and lack of page-level horizontal overflow on inspected routes. Local screenshot inspection checked chart labels, evidence hierarchy and mobile column behavior. Horizontal table scroll is still required for full details on small screens. Keyboard selection has a text observation list. Real touch ergonomics, screen-reader behavior, task time, independent interpretation and recruitment outcomes require separate user testing. [Reproducible browser checks](../../research/recruitment-ux/evaluate.cjs)
+Final review coverage adds five ordered numerical ticks per axis with no overlapping labels at the tested sizes. A Sterling-only search correctly has zero comparable candidates. Reset restores all 150 published candidate distances. France and minimum exposure filters recover a populated list while retaining the 151-profile fit and the same displayed Depay distance. The scripted inspection tested browser navigation, skip link focus, session state, missing NPG, unsupported similarity, data requests, and lack of page-level horizontal overflow on inspected routes. Local screenshot inspection checked chart labels, evidence hierarchy and mobile column behavior. Horizontal table scroll is still required for full details on small screens. Keyboard selection has a text observation list. Real touch ergonomics, screen-reader behavior, task time, independent interpretation and recruitment outcomes require separate user testing. [Reproducible browser checks](../../research/recruitment-ux/evaluate.cjs)
 
 ## Data boundaries and Phase 8.3 sequence
 
@@ -82,3 +96,9 @@ The browser reads only the attributed 152-player public Wyscout release. It does
 2. Reuse Explorer cohort filters, profile measurements, percentiles and comparison views. Move shared analytical selection and route state into an explicit, versioned contract. Keep the scoring and publication boundaries.
 3. Extend existing Data Lab presets, XY, scatter and distributions with keyboard point selection and fixed-reference labels. Wire profile/compare navigation before integrating brief and shortlist state.
 4. Validate both journeys independently with scouts and accessibility participants. Keep arbitrary-reference publication and valuation gated on their own evidence and rights decisions.
+
+[Scoped Phase 8.3 production implementation plan](V5_PHASE_8_3_PLAN.md).
+
+### CI investigation
+
+PR #16 remained open, draft and mergeable against main. GitHub reports the CI workflow as active, with normal pull-request events and pushes to main as triggers. When the revised heads first appeared in the PR, the Actions check suite and run were absent. Actions later registered and passed the runs for both earlier revision heads without a workflow change. The delay is observable in the run creation timestamps. GitHub did not expose a more specific cause. Use only the Actions run attached to the final reviewed head for the merge gate. [Earlier revision run](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47238966016) · [Previously pending head run](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47239472922)

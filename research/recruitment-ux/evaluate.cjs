@@ -4,7 +4,7 @@ const { mkdir } = require('node:fs/promises');
 const release = require('../wyscout2017/release/wyscout-salah-2017-18.v1.json');
 
 const base = process.env.QUICKSCOUT_UX_URL || 'http://127.0.0.1:8766/research/recruitment-ux/';
-const evidence = 'docs/product/evidence/v5-recruitment-ux/cobalt';
+const evidence = 'docs/product/evidence/v5-recruitment-ux/final-review';
 const devices = { desktop: { width: 1440, height: 1000 }, mobile: { width: 390, height: 844 } };
 
 async function inspect(browser, device, viewport, task, dark = false) {
@@ -26,7 +26,29 @@ async function inspect(browser, device, viewport, task, dark = false) {
     };
     const capture = async screen => {
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({ path: evidence + '/' + (dark ? 'dark-' : '') + device + '-' + screen + '.png' });
+      if (dark || !['overview','lab','similarity','similarity-empty'].includes(screen)) return;
+      const path = evidence + '/' + device + '-' + screen + '.png';
+      if (device === 'mobile' && ['overview','lab'].includes(screen)) {
+        await page.locator('.scatter').screenshot({ path });
+      } else await page.screenshot({ path });
+    };
+    const checkPlot = async () => {
+      for (const axis of ['x','y']) {
+        const ticks = page.locator('.ticks-' + axis + ' span');
+        const values = (await ticks.allTextContents()).map(tick => Number(tick.replaceAll(',', '')));
+        assert.equal(values.length, 5);
+        assert.equal(values[0], 0);
+        assert(values.every((value,index) => Number.isFinite(value) && (!index || value > values[index-1])));
+        const boxes = await Promise.all((await ticks.all()).map(tick => tick.boundingBox()));
+        assert(boxes.every(Boolean));
+        assert(boxes.every((box,index) => !index || (axis === 'x'
+          ? boxes[index-1].x + boxes[index-1].width <= box.x
+          : box.y + box.height <= boxes[index-1].y)), 'Numeric ticks overlap');
+      }
+      assert.match(await page.locator('.axis-x').textContent(), / · (per 90|%)/);
+      assert.match(await page.locator('.axis-y').textContent(), / · (per 90|%)/);
+      await page.getByText(/fixed-reference Y median/).waitFor();
+      await page.getByText(/missing one or both axes/).waitFor();
     };
     const browse = name => page.getByRole('navigation', { name: 'Section navigation' }).getByRole('link', { name, exact: true });
     const save = name => page.getByRole('button', { name: 'Shortlist ' + name, exact: true });
@@ -40,6 +62,7 @@ async function inspect(browser, device, viewport, task, dark = false) {
     assert.equal(await page.locator(':focus').getAttribute('id'), 'workspace');
     await page.locator('main').evaluate(main => main.blur());
     if (task === 'analytics') {
+      await checkPlot();
       await capture('overview');
       await page.getByLabel('Leader metric').selectOption('key_passes90');
       const leader = page.locator('.leaders a').first();
@@ -81,14 +104,37 @@ async function inspect(browser, device, viewport, task, dark = false) {
       await page.getByLabel('Published reference').selectOption(String(historicalLeader.id));
       await page.getByRole('status').getByText('Similarity is unavailable', {exact:false}).waitFor();
       await page.getByLabel('Published reference').selectOption(String(release.targetId));
-      await page.getByText('Reference fit remains fixed.', {exact:false}).waitFor();
+      const result = page.locator('#similarity-result');
+      await page.getByRole('heading', { name: 'No comparable candidates in this view' }).waitFor();
+      await page.getByLabel('Active candidate filters').getByText('Search · Sterling').waitFor();
+      assert.match(await result.textContent(), /0 comparable candidates.*151 complete profiles/);
+      await capture('similarity-empty');
+      await page.getByRole('button', { name: 'Reset candidate filters' }).click();
+      await page.getByLabel('Active candidate filters').getByText('Any player or club').waitFor();
+      assert.match(await result.textContent(), /150 comparable candidates.*151 complete profiles/);
+      assert.equal(await page.locator(':focus').getAttribute('id'), 'similarity-result');
+      const distance = await page.getByRole('row', { name: /M. Depay/ }).getByRole('cell').nth(1).textContent();
+      await open('Edit in Explorer').click();
+      await route('Player Explorer');
+      await page.getByLabel('Competition').selectOption('France');
+      await page.getByLabel('Minimum minutes').fill('1500');
+      await page.getByRole('button', { name: 'Apply filters' }).click();
+      await browse('Similarity').click();
+      await route('Similarity Discovery');
+      await page.getByLabel('Active candidate filters').getByText('France', {exact:true}).waitFor();
+      await page.getByLabel('Active candidate filters').getByText('≥1,500 minutes', {exact:true}).waitFor();
+      assert.match(await result.textContent(), /151 complete profiles/);
+      assert.equal(await page.getByRole('row', { name: /M. Depay/ }).getByRole('cell').nth(1).textContent(), distance);
       await capture('similarity');
+      await page.getByRole('button', { name: 'Reset candidate filters' }).click();
+      assert.match(await result.textContent(), /150 comparable candidates.*151 complete profiles/);
       await browse('Data Lab').click();
       await route('Data Lab');
       await page.getByLabel('X metric').selectOption('progressive90');
       await page.getByLabel('Y metric').selectOption('key_passes90');
       await page.getByRole('button', { name: 'Highlight K. Mbappé' }).click();
       await page.locator('#point-inspector').getByRole('link', { name: 'K. Mbappé' }).waitFor();
+      await checkPlot();
       await capture('lab');
       await page.locator('#point-inspector').getByRole('link', { name: 'K. Mbappé' }).click();
       await route('K. Mbappé');
