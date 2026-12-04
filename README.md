@@ -409,6 +409,12 @@ npm run perf:review
 
 ## Deploy to Vercel
 
+### Manual production release policy
+
+GitHub `main` is the integration baseline. Keep `git.deploymentEnabled.main` set to `false` in the project-root `vercel.json` and preserve it on future branches. CI success qualifies a reviewed commit for integration. Production deployment requires explicit owner authorization for the release.
+
+Ordinary PR integration ends with verification of the merged SHA and the unchanged live production deployment. Before an authorized release, confirm the exact reviewed commit, the `quick-scout-football` Vercel project and Production environment, and the live deployment ID and rollback target. After the release, verify the deployment's commit and production alias, then run the post-deploy smoke checks below.
+
 ### Prerequisites
 
 - Vercel account linked to this repository
