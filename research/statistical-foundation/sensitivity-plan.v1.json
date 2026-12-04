@@ -1,0 +1,15 @@
+{
+  "baseline_minutes": 1200,
+  "exposure_minutes": [900, 1200, 1500],
+  "weight_factors": [0.8, 1.2],
+  "top_k": [5, 10],
+  "screening_median_overlap": 0.8,
+  "screening_median_spearman": 0.9,
+  "seed": 82015,
+  "holdout_fraction": 0.2,
+  "subsample_draws": 200,
+  "subsample_sizes": [20, 30, 50, 75, 100, 120, 150, 200, 300],
+  "percentile_p95_error_points": 10,
+  "minimum_complete_case_coverage": 0.95,
+  "minimum_metric_coverage": 0.95
+}
