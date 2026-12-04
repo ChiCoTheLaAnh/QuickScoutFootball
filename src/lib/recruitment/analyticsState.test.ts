@@ -10,6 +10,16 @@ describe('historical analytical URL state', () => {
     expect(hasAnalyticsState(new URLSearchParams('av=1'))).toBe(true);
   });
 
+  it('decodes malformed values and ignores unrelated query keys', () => {
+    const params = new URLSearchParams('q=++Goncalo+++Guedes++&player=1e3&compare=4.5&minMinutes=bad&minWideShare=Infinity&completeOnly=true&unknown=1');
+    expect(readAnalyticsState(params)).toMatchObject({
+      query: 'Goncalo Guedes', player: null, compare: null,
+      filters: { minMinutes: 1200, minWideShare: 60, completeOnly: false },
+    });
+    expect(writeAnalyticsState(readAnalyticsState(params)).has('unknown')).toBe(false);
+    expect(hasAnalyticsState(new URLSearchParams('unknown=1'))).toBe(false);
+  });
+
   it('safely normalizes unknown versions and duplicate axes/players', () => {
     expect(readAnalyticsState(new URLSearchParams('av=81&league=France')).filters.league).toBe('');
     expect(readAnalyticsState(new URLSearchParams('x=npg90&y=npg90&player=7&compare=7&metric=xg'))).toMatchObject({

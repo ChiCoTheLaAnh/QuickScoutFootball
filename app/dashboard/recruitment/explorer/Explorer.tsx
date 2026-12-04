@@ -1,32 +1,30 @@
 'use client';
 
-import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
+import { analyticsHref, analyticsVersion, readAnalyticsState, writeAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { Player } from '@/src/lib/recruitment/wyscout';
-import { defaultCohortFilters, filterCohort, readCohortFilters, writeCohortFilters } from '@/src/lib/recruitment/cohort';
+import { defaultCohortFilters, filterCohort, writeCohortFilters } from '@/src/lib/recruitment/cohort';
 import { CohortFilterControls } from './CohortFilters';
 import StudyAttribution from '../StudyAttribution';
 import './explorer.css';
 
 const reportPath = '/dashboard/recruitment';
 
-function normalize(text: string) {
-  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-
 export default function Explorer({ players, targetId }: { players: Player[]; targetId: number }) {
   const search = useSearchParams();
-  const query = search.get('q') ?? '';
   const [expanded, setExpanded] = useState(false);
-  const filters = readCohortFilters(new URLSearchParams(search));
+  const state = readAnalyticsState(new URLSearchParams(search));
+  const supported = !search.has('av') || search.get('av') === analyticsVersion;
+  const query = supported ? search.get('q') ?? '' : '';
+
+  function editableParams() {
+    return supported ? new URLSearchParams(window.location.search) : writeAnalyticsState(state);
+  }
+  const { filters } = state;
   const active = (Object.keys(filters) as (keyof typeof filters)[]).filter(key => filters[key] !== defaultCohortFilters[key]).length;
-  const needle = normalize(query.trim());
-  const results = filterCohort(players, filters).filter(player =>
-    player.clubs.some(club => (!filters.league || club.league === filters.league) && (!filters.club || club.name === filters.club) &&
-      (normalize(player.name).includes(needle) || normalize(club.name).includes(needle)))
-  ).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const results = filterCohort(players, filters, state.query).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
   function update(params: URLSearchParams) {
     const url = new URL(window.location.href);
@@ -35,14 +33,14 @@ export default function Explorer({ players, targetId }: { players: Player[]; tar
   }
 
   function changeParam(key: string, value: string) {
-    const params = new URLSearchParams(window.location.search);
+    const params = editableParams();
     if (value) params.set(key, value);
     else params.delete(key);
     update(params);
   }
 
   function resetFilters() {
-    const params = new URLSearchParams(window.location.search);
+    const params = editableParams();
     for (const key of ['q', 'league', 'club', 'minMinutes', 'minWideShare', 'completeOnly']) params.delete(key);
     update(params);
   }
@@ -56,7 +54,7 @@ export default function Explorer({ players, targetId }: { players: Player[]; tar
       </div>
       <button className="cohort-disclosure" aria-expanded={expanded} aria-controls="explorer-options" onClick={() => setExpanded(!expanded)}>Filters ({active} active)</button>
       <div id="explorer-options" className={expanded ? 'expanded' : ''}>
-        <CohortFilterControls players={players} filters={filters} onChange={next => update(writeCohortFilters(new URLSearchParams(window.location.search), next))}/>
+        <CohortFilterControls players={players} filters={filters} onChange={next => update(writeCohortFilters(editableParams(), next))}/>
       </div>
       <button type="button" onClick={resetFilters}>Reset filters</button>
     </section>
@@ -64,7 +62,7 @@ export default function Explorer({ players, targetId }: { players: Player[]; tar
       {results.length === 0 ? <p className="cohort-empty">No players match these filters. Try a shorter search or reset the filters.</p> :
       <div className="cohort-table"><table><thead><tr><th>Player</th><th>Club stints · league</th><th>Minutes</th><th>Wide share</th><th>Metrics</th><th>Actions</th></tr></thead>
         <tbody>{results.map(player => {
-          const report = analyticsHref(reportPath,readAnalyticsState(new URLSearchParams(search)),{player:player.id});
+          const report = analyticsHref(reportPath,state,{player:player.id});
           const available = Object.values(player.values).filter(value => value !== null).length;
           return <tr key={player.id}><th scope="row">{player.name}{player.id===targetId && <small>Study target</small>}</th>
             <td>{player.clubs.map(club => <span key={club.id+'-'+club.league}>{club.name} · {club.league}</span>)}</td>

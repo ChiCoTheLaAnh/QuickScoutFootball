@@ -1,4 +1,4 @@
-import { readCohortFilters, writeCohortFilters } from './cohort';
+import { defaultCohortFilters, normalizeCandidateQuery, readCohortFilters, writeCohortFilters } from './cohort';
 
 const metrics = ['npg90', 'np_shots90', 'sot90', 'key_passes90', 'progressive90', 'completion_pct', 'interceptions90'] as const;
 export type HistoricalMetric = typeof metrics[number];
@@ -29,6 +29,7 @@ function metric(value: string | null, fallback: HistoricalMetric): HistoricalMet
 }
 
 function identity(value: string | null) {
+  if (!value || !/^\d+$/.test(value)) return null;
   const id = Number(value);
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
@@ -41,10 +42,15 @@ export function readAnalyticsState(input: URLSearchParams): AnalyticsState {
   const y = metric(params.get('y'), 'npg90');
   return {
     version: analyticsVersion, dataset: 'wyscout-public', season: '2017/18', cohort: 'wide-forwards',
-    filters: readCohortFilters(params), query: params.get('q')?.trim().slice(0,100) ?? '',
+    filters: readCohortFilters(params), query: normalizeCandidateQuery(params.get('q') ?? '').slice(0, 100).trimEnd(),
     player, compare: compare === player ? null : compare, metric: metric(params.get('metric'), 'npg90'),
     x, y: x === y ? x === 'npg90' ? 'np_shots90' : 'npg90' : y,
   };
+}
+
+export function hasCustomCandidateFilters({ filters, query }: AnalyticsState) {
+  return Boolean(query) || (Object.keys(defaultCohortFilters) as (keyof typeof filters)[])
+    .some(key => filters[key] !== defaultCohortFilters[key]);
 }
 
 export function writeAnalyticsState(state: AnalyticsState) {

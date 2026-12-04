@@ -29,6 +29,10 @@
 .v5-scope,.v5-inspector {display:flex;align-items:end;gap:8px 14px;flex-wrap:wrap}
 .v5-scope {margin-bottom:12px}
 .v5-scope>div {margin-right:auto;align-self:center}
+.v5-candidate-filters {flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.v5-candidate-filters ul {display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0;padding:0;min-width:0}
+.v5-candidate-filters li {border:1px solid var(--v5-border);border-radius:4px;padding:2px 6px;font-size:.75rem;overflow-wrap:anywhere;max-width:100%}
+.v5-candidate-filters button {color:var(--v5-blue);font-size:.8rem;text-decoration:underline;cursor:pointer}
 .v5-overview label {display:grid;gap:4px;font-weight:650;font-size:13px}
 .v5-overview select {min-height:42px;max-width:100%;background:white;color:var(--v5-ink);border:1px solid #94a3b8;border-radius:6px;padding:5px 9px}
 .v5-overview small {display:block;color:var(--v5-muted);font-weight:400}

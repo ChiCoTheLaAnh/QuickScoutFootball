@@ -40,6 +40,7 @@ export default function LabWorkspace({data}:{data:Study}) {
   const search = useSearchParams();
   const params = new URLSearchParams(search.toString());
   const filters = readCohortFilters(params);
+  const carriedSearch = readAnalyticsState(params).query;
   const players = filterCohort(data.profiles, filters);
   const sorted = [...data.profiles].sort((a,b)=>a.name.localeCompare(b.name));
   const selected = data.profiles.find(p=>String(p.id)===params.get('player')) ?? data.profiles.find(p=>p.ranks?.category===1)!;
@@ -77,6 +78,7 @@ export default function LabWorkspace({data}:{data:Study}) {
   const maxCount = Math.max(1,...bins.map(b=>b.players.length));
   return <main className="qs-lab"><header className="lab-heading"><div className="lab-kicker">Wyscout / Big Five · 2017/18</div>
     <h1>Data Lab</h1><p>Explore how players compare across the released Salah study cohort.</p></header>
+    {carriedSearch && <p>Player and club search is carried back to Overview and Explorer. Data Lab uses the cohort controls below.</p>}
     <div className="lab-toolbar"><div className="lab-modes" aria-label="Chart type">{['Scatter','Distribution'].map((v,i)=>
       <button key={v} aria-pressed={distribution===Boolean(i)} onClick={()=>update('view',v.toLowerCase())}>{v}</button>)}</div>
     <details className="lab-filters"><summary>Cohort filters{activeFilters>0 ? ` (${activeFilters})` : ''}</summary><CohortFilterControls players={data.profiles} filters={filters} onChange={f=>{

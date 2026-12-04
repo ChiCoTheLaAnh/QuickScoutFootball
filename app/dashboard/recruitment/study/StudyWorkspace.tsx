@@ -1,5 +1,7 @@
 'use client';
 
+import { hasCustomCandidateFilters, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
+
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {useSearchParams} from 'next/navigation';
@@ -67,6 +69,7 @@ export default function StudyWorkspace({data,hash}:{data:Study,hash:string}){
   const sort=['rank','name','minutes','starts','wideShare'].includes(sortParam)?sortParam:'rank';
   const reverse=params.get('reverse')==='1';
   const query=params.get('search')??'';
+  const carriedFilters=hasCustomCandidateFilters(readAnalyticsState(new URLSearchParams(params)));
   const tab=invalid?'Overview':params.get('tab')==='comparison'?'Comparison':params.get('tab')==='statistics'?'Statistical Profile':'Overview';
   const showMethods=!invalid&&params.get('view')==='methods';
   const mobile=!invalid&&(Boolean(selected)||showMethods);
@@ -125,6 +128,7 @@ export default function StudyWorkspace({data,hash}:{data:Study,hash:string}){
   }
   return <main className="vthree" data-mobile-report={mobile}>
     <header className="brief"><strong>Salah · Big Five 2017/18</strong><span>Retrospective similarity study · Wyscout</span><small><Link href={'?'+listParams.toString()} scroll={false}>Methods</Link> · <Link href="/dashboard/recruitment/v3">V3 simulation →</Link></small></header>
+    {carriedFilters && <p>Overview and Explorer filters are carried in the link. This study uses the published Salah shortlist and its own search.</p>}
     <div className="layout"><aside className="study-controls"><h2>Shortlist</h2><label>Rank by <select value={method} onChange={e=>{update({method:e.target.value,sort:null,reverse:null})}}>{Object.entries(methods).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
     <p className="ranking-direction">{method==='npg'?'Higher scoring rates rank first.':'Lower distances indicate closer profiles.'}</p>
     <input type="search" aria-label="Search players or clubs" placeholder="Search player or club" value={query} onChange={e=>update({search:e.target.value})}/>

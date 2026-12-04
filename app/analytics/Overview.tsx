@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
-import { filterCohort } from '@/src/lib/recruitment/cohort';
+import { defaultCohortFilters, filterCohort } from '@/src/lib/recruitment/cohort';
 import {
-  analyticsHref, analyticsSessionKey, hasAnalyticsState, readAnalyticsState, writeAnalyticsState,
+  analyticsHref, analyticsSessionKey, hasAnalyticsState, hasCustomCandidateFilters, readAnalyticsState, writeAnalyticsState,
   type AnalyticsState, type HistoricalMetric,
 } from '@/src/lib/recruitment/analyticsState';
 import type { Study } from '@/src/lib/recruitment/wyscout';
@@ -23,10 +23,8 @@ export function Overview({ study }: { study: Study }) {
   const state = readAnalyticsState(params);
   const { profiles, metrics } = study;
   const selected = profiles.find(p => p.id === state.player);
-  const visible = filterCohort(profiles, state.filters).filter(p => {
-    const q = state.query.toLowerCase();
-    return p.name.toLowerCase().includes(q) || p.clubs.some(c => c.name.toLowerCase().includes(q));
-  });
+  const { filters, query } = state;
+  const visible = filterCohort(profiles, filters, query);
   const visibleIds = new Set(visible.map(p => p.id));
   const metric = metrics.find(m => m.key === state.metric)!;
   const x = metrics.find(m => m.key === state.x)!;
@@ -40,7 +38,15 @@ export function Overview({ study }: { study: Study }) {
     .sort((a,b) => b.values[metric.key]! - a.values[metric.key]! || a.id-b.id).slice(0, 6);
   const bins = histogram(profiles, profiles, metric.key);
   const maxBin = Math.max(1, ...bins.map(bin => bin.players.length));
-  const leagues = [...new Set(profiles.flatMap(p => p.clubs.map(c => c.league)))].sort();
+  const leagues = [...new Set([...profiles.flatMap(p => p.clubs.map(c => c.league)), filters.league])].filter(Boolean).sort();
+  const activeFilters = [
+    filters.league && `Competition: ${filters.league}`,
+    filters.club && `Club: ${filters.club}`,
+    query && `Search: “${query}”`,
+    `≥ ${format(filters.minMinutes)} minutes`,
+    `≥ ${format(filters.minWideShare)}% wide share`,
+    filters.completeOnly ? 'Complete observations only' : '',
+  ].filter(Boolean);
 
   useEffect(() => {
     const query = new URLSearchParams(search);
@@ -76,7 +82,11 @@ export function Overview({ study }: { study: Study }) {
         <option value="">All leagues</option>{leagues.map(league => <option key={league}>{league}</option>)}</select></label>
       <label>Minimum minutes<select value={state.filters.minMinutes} onChange={event => update({filters:{...state.filters,minMinutes:Number(event.target.value)}})}>
         {[...new Set([1200,1500,1800,2400,state.filters.minMinutes])].sort((a,b)=>a-b).map(minutes => <option key={minutes} value={minutes}>{format(minutes)}</option>)}</select></label>
-      <span role="status">{visible.length} in view</span>
+      <strong role="status">{visible.length} {visible.length === 1 ? 'candidate' : 'candidates'} in view</strong>
+      <div className="v5-candidate-filters">
+        <ul aria-label="Active candidate filters">{activeFilters.map(filter => <li key={filter}>{filter}</li>)}</ul>
+        {hasCustomCandidateFilters(state) && <button type="button" onClick={() => update({ filters: defaultCohortFilters, query: '' })}>Reset candidate filters</button>}
+      </div>
     </section>
 
     <div className="v5-analytics-grid">
@@ -108,7 +118,9 @@ export function Overview({ study }: { study: Study }) {
           {metrics.map(m => <option key={m.key} value={m.key}>{m.label} · {m.unit}</option>)}</select></label>
         {leaders.length ? <ol className="v5-leaders">{leaders.map(p => <li key={p.id}>
           <PlayerIdentity player={p} href={profile(p.id)} /><strong>{format(p.values[metric.key])}</strong>
-        </li>)}</ol> : <p>No candidates have an observed value under these filters.</p>}
+        </li>)}</ol> : <p>{visible.length
+          ? `None of the ${visible.length} matching candidates have an observed value for ${metric.label.toLowerCase()}. Choose another leader metric or broaden the filters.`
+          : <>No candidates match these filters. <Link href={analyticsHref(studyPath + '/explorer', state)}>Edit filters in Player Explorer</Link> or reset them above.</>}</p>}
       </section>
     </div>
 

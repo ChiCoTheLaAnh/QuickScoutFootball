@@ -215,6 +215,7 @@ Aligned with [README.md](README.md) provider integration plan.
 - [ ] Later phases require their own approval. Valuation implementation depends on the Phase 8.1 evidence and rights gates. [Master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)
 
 - [x] Phase 8.3A production shell and Overview implemented for independent review. [Validation and boundaries](docs/product/V5_PHASE_8_3A_OVERVIEW.md)
+- [x] Phase 8.3A review corrections for candidate filtering, filter transparency and analytical state regression coverage.
 - [ ] Phase 8.3B Player Analytics · multi-metric Explorer, richer profiles and clearer comparison selection.
 - [ ] Phase 8.3C Data Lab and Similarity · interactive analysis and published-fit evidence disclosure.
 - [ ] Phase 8.3D Integration and Quality · cross-route, responsive, accessibility and release validation.

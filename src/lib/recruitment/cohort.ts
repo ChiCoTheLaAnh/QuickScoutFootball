@@ -41,10 +41,20 @@ export function writeCohortFilters(params: URLSearchParams, filters: CohortFilte
   return params;
 }
 
-export function filterCohort(players: Player[], filters: CohortFilters) {
+export function normalizeCandidateQuery(text: string) {
+  return text.trim().replace(/\s+/g, ' ');
+}
+
+function searchKey(text: string) {
+  return normalizeCandidateQuery(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+export function filterCohort(players: Player[], filters: CohortFilters, query = '') {
+  const needle = searchKey(query);
   return players.filter(player =>
     player.clubs.some(stint => (!filters.league || stint.league === filters.league) &&
-      (!filters.club || stint.name === filters.club)) &&
+      (!filters.club || stint.name === filters.club) &&
+      (!needle || searchKey(player.name).includes(needle) || searchKey(stint.name).includes(needle))) &&
     player.minutes >= filters.minMinutes &&
     player.wideShare >= filters.minWideShare / 100 &&
     (!filters.completeOnly || Object.values(player.values).every(value => value !== null)));
