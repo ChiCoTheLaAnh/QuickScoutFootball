@@ -39,6 +39,8 @@ for (const [name, width, height] of [['desktop',1440,1000],['mobile',390,844]] a
     await expect(page.getByRole('heading',{name:'Player Explorer'})).toBeVisible();
     await page.goBack();
     await expect(page.getByRole('combobox',{name:'Minimum minutes',exact:true})).toHaveValue('1500');
+    await page.goto('/');
+    await expect(page.getByRole('combobox',{name:'Minimum minutes',exact:true})).toHaveValue('1500');
     await page.goto('/?av=1');
     await expect(page.getByRole('combobox',{name:'Competition',exact:true})).toHaveValue('');
     expect(errors).toEqual([]);
