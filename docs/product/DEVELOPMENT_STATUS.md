@@ -26,3 +26,5 @@ Local-only commitments and untracked research remain in the original checkout. T
 [Phase 8.1 provider comparison, empirical findings and purchase gates](../data/V5_PROVIDER_FEASIBILITY.md).
 
 [Phase 8.2A statistical foundation, Python/TypeScript parity and performance evidence](../data/V5_STATISTICAL_FOUNDATION.md).
+
+Phase 8.2A review corrections add exposure, weight and reference-size sensitivity evidence and reject truncated parity evidence. The historical study supports a provisional 75-observation percentile reference with at least 95% coverage. Shortlist membership can shift under weight perturbation even when overall ranks agree. Broader publication, tactical-role interpretation and recruitment effectiveness remain separate review gates.
