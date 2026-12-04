@@ -1,6 +1,6 @@
 # Project Roadmap
 
-The active V5 priority is Phase 8.3A implementation review. The Big Five season 2024 production proof remains a separate operational milestone. **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
+The active V5 priority is independent review of the synchronized Phase 8.3B draft. Phase 8.3A is integrated into GitHub main. The Big Five season 2024 production proof remains a separate operational milestone. **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
 
 ---
 
