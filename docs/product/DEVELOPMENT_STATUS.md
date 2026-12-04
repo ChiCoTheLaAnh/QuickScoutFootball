@@ -1,14 +1,14 @@
 # QuickScout V5 development status
 
-December 3, 2026. Phase 8.1 provider feasibility. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
+December 3, 2026. Phase 8.2A historical statistical foundation. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
 
 ## Verified baseline
 
 | Area | Available on GitHub main | V5 work required |
 | --- | --- | --- |
 | Player data | API-Football ingest and seed fallback. Wyscout 2017/18 research covers 2,571 player-season profiles. The frozen web release exposes 152 profiles. | Provider and rights evaluation, two recent-season snapshots, explicit provider/competition/season identity and coverage. |
-| Statistics | Reproducible Wyscout pipeline, reference percentiles and similarity-method sensitivity. Versioned public artifact with raw measurements and contributions. | Generalize position-specific references across validated roles and datasets. Define minimum evidence for each model and metric. |
-| Similarity and comparison | Seed/Supabase recommender accepts a selected target. Historical Explorer supports two released profiles and preserves its filters. Frozen rankings and contributions use Salah as the target. | Reuse the research methodology for arbitrary eligible references and publish score contributions on the pinned cohort. |
+| Statistics | Reproducible Wyscout pipeline, reference percentiles and similarity-method sensitivity. Versioned public artifact with raw measurements and contributions. | Phase 8.2A reproduces 2,571 research-only profiles with versioned definitions, position-specific percentiles and explicit evidence gaps. |
+| Similarity and comparison | Seed/Supabase recommender accepts a selected target. Historical Explorer supports two released profiles and preserves its filters. Frozen rankings and contributions use Salah as the target. | Phase 8.2A supports arbitrary eligible historical forwards and midfielders with three validated distances and feature contributions. Product exposure requires separate review. |
 | Charts and navigation | Historical radar, distributions and custom XY scatter, player inspector, Data Lab and shared workspace navigation. Synthetic V3 is separately labeled. | Add guided presets, accessible dense-chart interactions and a clear brief entry. |
 | Scout workflow | Recommendation history/replay, CSV, browser shortlist patterns and synthetic scoring evidence. | Bring brief, fit, confidence, evidence, notes and video questions together in a shareable shortlist. |
 | Financial evidence | Synthetic scenario with illustrative values. Separate offline transaction feasibility work exists on local main. | Verify real completed fees, time-safe features and rights before any model, budget constraint or value map. |
@@ -16,7 +16,7 @@ December 3, 2026. Phase 8.1 provider feasibility. The [recovery record](V5_BASEL
 
 ## Open gates
 
-1. **Review** the Phase 8.0 foundation PR and the dependent Phase 8.1 draft before integration. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
+1. **Review** Phase 8.2A independently before integration. Phase 8.0 and Phase 8.1 are merged in dependency order. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
 2. **Performance data** feasibility is documented. Historical open data was sampled. Modern Premier League feed completeness and publication rights still require an entitled sample and written scope. API-Football Pro is the conditional first pilot tier.
 3. **Transfer fees** were evaluated in parallel. No licensed training population, verified fee semantics or prediction publication rights are established. V5 scouting can proceed with valuation unavailable.
 4. **Recruitment outcomes** need independent testing. Existing test results establish software behavior and reproducible statistics. The first evaluation will measure unassisted brief-to-shortlist completion and shortlist relevance.
@@ -24,3 +24,5 @@ December 3, 2026. Phase 8.1 provider feasibility. The [recovery record](V5_BASEL
 Local-only commitments and untracked research remain in the original checkout. The audit carries forward public baseline artifacts, documentation and sanitized screenshots. Source code implementation, provider purchases, training and deployment remain future work.
 
 [Phase 8.1 provider comparison, empirical findings and purchase gates](../data/V5_PROVIDER_FEASIBILITY.md).
+
+[Phase 8.2A statistical foundation, Python/TypeScript parity and performance evidence](../data/V5_STATISTICAL_FOUNDATION.md).

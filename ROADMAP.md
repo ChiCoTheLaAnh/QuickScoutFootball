@@ -1,6 +1,6 @@
 # Project Roadmap
 
-The active V5 priority is Phase 8.1. The Big Five season 2024 production proof remains a separate operational milestone. **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
+The active V5 priority is Phase 8.2A review. The Big Five season 2024 production proof remains a separate operational milestone. **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
 
 ---
 
@@ -206,7 +206,9 @@ Aligned with [README.md](README.md) provider integration plan.
 
 ## QuickScout V5 — Modern recruitment data
 
-- [x] Phase 8.0 foundation audit delivered for review. [Baseline and evidence](docs/product/V5_BASELINE_RECOVERY.md)
-- [x] Phase 8.1 feasibility report delivered for draft review. [Provider feasibility and sample evidence](docs/data/V5_PROVIDER_FEASIBILITY.md)
+- [x] Phase 8.0 foundation audit merged. [Baseline and evidence](docs/product/V5_BASELINE_RECOVERY.md)
+- [x] Phase 8.1 feasibility report merged. [Provider feasibility and sample evidence](docs/data/V5_PROVIDER_FEASIBILITY.md)
+- [x] Phase 8.2A historical statistical foundation validated and delivered for draft review. [Schema, reproducibility and benchmarks](docs/data/V5_STATISTICAL_FOUNDATION.md)
+- [ ] Independently review Phase 8.2A before integration and assess publication rights for any future named-player surfaces.
 - [ ] Validate an entitled modern performance sample and written rights before a provider purchase or integration. Keep valuation gated on verified, licensed fee labels and point-in-time features.
 - [ ] Later phases require their own approval. Valuation implementation depends on the Phase 8.1 evidence and rights gates. [Master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)

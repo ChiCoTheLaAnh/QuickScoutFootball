@@ -1,5 +1,9 @@
 # Project Status
 
+## QuickScout V5
+
+Phase 8.2A delivers an offline historical statistical foundation on the merged Phase 8.0 and 8.1 baseline. Review the draft before integrating or exposing the broader dataset. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
+
 ## Current Phase
 
 **Final Big Five season 2024 production-proof rollout in progress; Analytics Phase 2 operations implementation awaits hosted validation**

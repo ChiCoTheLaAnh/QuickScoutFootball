@@ -1,0 +1,68 @@
+{
+  "version": "wyscout2017.metrics.v1",
+  "metrics": [
+    {
+      "id": "wyscout2017.npg90.v1",
+      "provider": "wyscout",
+      "definition": "Attributed non-penalty goals excluding own goals and goalkeeper mirror events.",
+      "unit": "events/90",
+      "denominator": "90 × qualifying goals / reliable regulation minutes",
+      "category": "scoring",
+      "missingness": "Withhold on unreconciled team score or unavailable/zero minutes."
+    },
+    {
+      "id": "wyscout2017.np_shots90.v1",
+      "provider": "wyscout",
+      "definition": "Attributed non-penalty shots, direct free-kick shots and goal-tagged corners, excluding own goals.",
+      "unit": "events/90",
+      "denominator": "90 × qualifying shots / reliable regulation minutes",
+      "category": "shooting",
+      "missingness": "Withhold on unavailable/zero minutes."
+    },
+    {
+      "id": "wyscout2017.sot90.v1",
+      "provider": "wyscout",
+      "definition": "Attributed shots on target by goal tag or in-goal location; includes penalties.",
+      "unit": "events/90",
+      "denominator": "90 × qualifying shots on target / reliable regulation minutes",
+      "category": "shooting",
+      "missingness": "Withhold on unavailable/zero minutes."
+    },
+    {
+      "id": "wyscout2017.key_passes90.v1",
+      "provider": "wyscout",
+      "definition": "Attributed events tagged 302, counted once per event.",
+      "unit": "events/90",
+      "denominator": "90 × tagged events / reliable regulation minutes",
+      "category": "creation",
+      "missingness": "Withhold on unavailable/zero minutes."
+    },
+    {
+      "id": "wyscout2017.progressive90.v1",
+      "provider": "wyscout",
+      "definition": "Attributed completed open-play passes moving at least 10 points forward on the provider x-axis.",
+      "unit": "events/90",
+      "denominator": "90 × qualifying passes / reliable regulation minutes",
+      "category": "progression",
+      "missingness": "Withhold on missing pass coordinates or unavailable/zero minutes."
+    },
+    {
+      "id": "wyscout2017.completion_pct.v1",
+      "provider": "wyscout",
+      "definition": "Provider-tagged completed event-type 8 passes as a share of event-type 8 attempts.",
+      "unit": "percent",
+      "denominator": "100 × completed passes / pass attempts",
+      "category": "passing-efficiency",
+      "missingness": "Withhold if no attempts; retain observed 0% where attempts exist."
+    },
+    {
+      "id": "wyscout2017.interceptions90.v1",
+      "provider": "wyscout",
+      "definition": "Attributed events tagged 1401 across event types.",
+      "unit": "events/90",
+      "denominator": "90 × tagged events / reliable regulation minutes",
+      "category": "defending",
+      "missingness": "Withhold on unavailable/zero minutes."
+    }
+  ]
+}

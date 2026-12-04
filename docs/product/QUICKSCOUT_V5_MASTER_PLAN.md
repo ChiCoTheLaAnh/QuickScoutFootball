@@ -84,7 +84,8 @@ If feasible, compare position-age median, regularized linear regression, Random 
 | --- | --- |
 | 8.0 · December | Reproducible baseline, observed UX audit, source comparison and roadmap in reviewed scope. Capture Git and regression evidence and preserve original checkout. |
 | 8.1 · Data feasibility | Evaluate completed 2025/26 and observed 2026/27 Premier League performance data and completed-transfer labels in parallel. Record sample coverage, source definitions, pricing and use rights. |
-| 8.2 · UX concepts | Validate dark and light concepts against the same brief task after approval. |
+| 8.2A · Statistical foundation | Rebuild and verify the historical snapshot, version metric definitions and validate role-specific percentile and similarity engines before product exposure. |
+| 8.2B · UX concepts | Validate dark and light concepts against the same brief task after approval. |
 | 8.3 · February | Presets and custom charts use validated definitions, keyboard/touch selection and comparison navigation. Missing axes omit observations transparently. Golden fixtures keep historical results and reference population stable. |
 | 8.4 · March | From brief entry, scouts can filter by hard constraints and independently inspect profile evidence. Experiment with same-cohort arbitrary-reference discovery. |
 | 8.5–8.6 · April | Use the Phase 8.1 dataset decision to gate valuation implementation, then evaluate held-out error and calibrated intervals, missingness and out-of-distribution evaluation, and publication rights. Deliver a model card and fee abstention state if approved. |
