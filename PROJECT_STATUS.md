@@ -2,7 +2,7 @@
 
 ## QuickScout V5
 
-Phase 8.2A delivers an offline historical statistical foundation on the merged Phase 8.0 and 8.1 baseline. Review the draft before integrating or exposing the broader dataset. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
+Phase 8.2A is merged. Phase 8.2B delivers an isolated light-first analytics and recruitment prototype on the public historical release. Review the concepts before starting product implementation. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
 
 ## Current Phase
 

@@ -1,6 +1,6 @@
 # QuickScout V5 development status
 
-December 3, 2026. Phase 8.2A historical statistical foundation. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
+December 3, 2026. Phase 8.2B approved product direction and UX revision. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
 
 ## Verified baseline
 
@@ -16,7 +16,7 @@ December 3, 2026. Phase 8.2A historical statistical foundation. The [recovery re
 
 ## Open gates
 
-1. **Review** Phase 8.2A independently before integration. Phase 8.0 and Phase 8.1 are merged in dependency order. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
+1. **Review** the analytics-first Phase 8.2B cobalt light prototype and its optional dark palette before product implementation. Phases 8.0, 8.1 and 8.2A are merged. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
 2. **Performance data** feasibility is documented. Historical open data was sampled. Modern Premier League feed completeness and publication rights still require an entitled sample and written scope. API-Football Pro is the conditional first pilot tier.
 3. **Transfer fees** were evaluated in parallel. No licensed training population, verified fee semantics or prediction publication rights are established. V5 scouting can proceed with valuation unavailable.
 4. **Recruitment outcomes** need independent testing. Existing test results establish software behavior and reproducible statistics. The first evaluation will measure unassisted brief-to-shortlist completion and shortlist relevance.
@@ -28,3 +28,7 @@ Local-only commitments and untracked research remain in the original checkout. T
 [Phase 8.2A statistical foundation, Python/TypeScript parity and performance evidence](../data/V5_STATISTICAL_FOUNDATION.md).
 
 Phase 8.2A review corrections add exposure, weight and reference-size sensitivity evidence and reject truncated parity evidence. The historical study supports a provisional 75-observation percentile reference with at least 95% coverage. Shortlist membership can shift under weight perturbation even when overall ranks agree. Broader publication, tactical-role interpretation and recruitment effectiveness remain separate review gates.
+
+Phase 8.2B revises PR #16 around the approved analytics-first hybrid. Overview and light theme are the defaults. Both standalone analytics and integrated recruitment passed internal desktop and mobile Chromium inspection on the public 152-player historical release. Prior concept evidence is retained. Independent product and accessibility review precede Phase 8.3 implementation. [Workflow, screenshots and evaluation](V5_RECRUITMENT_WORKFLOW.md)
+
+The final Phase 8.2B review establishes Football-native Analytics, makes Similarity candidate filters explicit and resettable, and adds tick labels to the shared scatter. The Phase 8.3 sequence separates essential production work from optional visual enhancements. [Production implementation plan](V5_PHASE_8_3_PLAN.md)
