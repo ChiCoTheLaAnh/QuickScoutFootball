@@ -1,60 +1,84 @@
-# QuickScout V5 recruitment workflow
+# QuickScout V5 product direction and recruitment workflow
 
-**Product mission.** From recruitment brief to evidence-backed shortlist.
+**Platform positioning.** Discover players. Understand performance. Make evidence-backed recruitment decisions.
 
-**Analyst and decision.** A football recruitment analyst has a positional need and wants to decide which eligible players merit targeted video review. The deliverable is a shortlist with a rationale, evidence gaps and questions for the next scout. Transaction value, recommendation grades and confidence probabilities are outside this decision.
+**Recruitment mission.** From recruitment brief to evidence-backed shortlist.
 
-## Prototype and evidence
+The approved architecture is an analytics-first hybrid. Overview and Cobalt Blue light are defaults, with an optional dark palette. Users can evaluate and save players without creating a recruitment brief. The recruitment module applies those analytical views to a sporting question and a shortlist for video review.
 
-Run from repository root with the existing Node dependencies and Python 3.9+. The prototype reads the public Wyscout release directly. The local server is bound to loopback.
+## Open the prototype
+
+From the repository root, start a loopback server. Run the evaluation command in a second terminal with the repository Node dependencies and Playwright Chromium installed.
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1
+python3 -m http.server 8766 --bind 127.0.0.1
+node research/recruitment-ux/evaluate.cjs
 ```
 
-- [Dark concept](http://127.0.0.1:8765/research/recruitment-ux/?theme=dark#brief)
-- [Light concept](http://127.0.0.1:8765/research/recruitment-ux/?theme=light#brief)
+[Light Overview, default](http://127.0.0.1:8766/research/recruitment-ux/) · [Optional dark](http://127.0.0.1:8766/research/recruitment-ux/?theme=dark) · [Earlier concept write-up and evidence](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/blob/b12e8558fee94d9eb3ced9e7534896826ed16db0/docs/product/V5_RECRUITMENT_WORKFLOW.md)
 
-With the server running and Playwright Chromium available, run `node research/recruitment-ux/evaluate.cjs` to reproduce the task inspection and screenshots. The theme control switches palettes while keeping the current session and route. The source is confined to [the research prototype](../../research/recruitment-ux/). The app retains its existing routes, including the separate Salah study at `/dashboard/recruitment`, Explorer at `/dashboard/recruitment/explorer`, Data Lab at `/dashboard/recruitment/lab`, and synthetic workspace at `/dashboard/recruitment/v3`.
+## Information architecture
 
-| Concept | Desktop | Mobile |
+| Area | Entry and surfaces | Context and evidence |
 | --- | --- | --- |
-| Dark | [Discovery](evidence/v5-recruitment-ux/dark-desktop-discovery.png) · [Comparison](evidence/v5-recruitment-ux/dark-desktop-comparison.png) · [Data Lab](evidence/v5-recruitment-ux/dark-desktop-lab.png) · [Shortlist](evidence/v5-recruitment-ux/dark-desktop-shortlist.png) | [Discovery](evidence/v5-recruitment-ux/dark-mobile-discovery.png) · [Shortlist](evidence/v5-recruitment-ux/dark-mobile-shortlist.png) |
-| Light | [Discovery](evidence/v5-recruitment-ux/light-desktop-discovery.png) · [Comparison](evidence/v5-recruitment-ux/light-desktop-comparison.png) · [Data Lab](evidence/v5-recruitment-ux/light-desktop-lab.png) · [Shortlist](evidence/v5-recruitment-ux/light-desktop-shortlist.png) | [Discovery](evidence/v5-recruitment-ux/light-mobile-discovery.png) · [Shortlist](evidence/v5-recruitment-ux/light-mobile-shortlist.png) |
+| Analytics | Overview → Explorer, player profile, comparison, Similarity Discovery or Data Lab | Dataset, season and positional scope are explicit. Explorer shares competition and exposure filters with Overview. Data Lab dims out-of-scope players while retaining the plotted reference, median and distributions. |
+| Recruitment | Brief → Candidate Discovery → shared player profile and evidence → Shortlist → video review | Replacement uses the published Salah comparison. Role-first starts with a broad historical position population and observed performance. Enter from primary nav or from a profile with its player context. |
+| Resources | Coverage and methodology, research cases | Coverage labels and links appear where decisions are made. The existing app's Salah research case and synthetic V3 simulation stay separate. |
 
-## Workflow specification
+**Overview.** Leads with the 2017/18 competition scope, coverage, an interactive performance scatter, selectable leaders, and a fixed-reference histogram. Only one dataset, season and positional reference is entitled, so those controls show a single supported option. Links lead to analysis, recruitment and saved work. Recently viewed profiles appear after exploration.
 
-| Surface | Analyst action and hierarchy | Decision evidence and fallback |
+**Shared analysis.** Explorer supports club and name search, competition and minimum minutes, a chosen metric and sort direction, raw values and percentiles, and selection for comparison or shortlist. Profiles show the highest and lowest available percentile measures as observed differences, not tactical claims. The three-player comparison shows raw and percentile rows, percentile-point differences and a radar for complete profiles. Radar series have distinct colors and line patterns. Similarity exposes only frozen Salah distances, with feature contributions and an unavailable state for other references. Data Lab offers preset and custom XY, a linked player inspector, an accessible observation list, missing-axis counts, and the fixed-reference Y median and histogram.
+
+**Recruitment.** The shared profile supports saving and returning to Discovery. Brief state is separate from Explorer scope. A saved shortlist shows selected player evidence, notes, video questions and unavailable valuation. Filters, metric choices, highlighted players, comparison selection, recent players and notes stay in the browser session. The prototype supports one editable brief and one shortlist. A production report should pin the brief, evidence version and selected candidates.
+
+## Visual system
+
+| Token | Light value | Application |
 | --- | --- | --- |
-| Brief | Choose replacement or role-first. Name the brief and set exposure and historical league filters. Show dataset and reference population before the first action. | Replacement mode offers the frozen Salah reference. Role-first begins without a player target. The historical prototype offers one wide-forward cohort. |
-| Discover | Review candidate count, pinned reference size, filters and evidence table. Open a player or save for review. Search by player or historical club. | Eligibility filters control candidates only. A clear no-results state returns the analyst to the filters. Default replacement sort is Salah distance. Role-first sorts by observed performance and removes distance from the table. |
-| Profile | Read historical club, minutes, observed values, eligible percentiles and field-specific denominators. | A supported field with missing player evidence displays “Unavailable.” Text and values carry the meaning of the percentile bars. A video question helps translate observations into the next task. |
-| Compare | In replacement mode, open the two-player comparison and inspect raw values alongside feature shares of squared distance. | A difference comes from observed statistical activity, with no implication of superior quality. Incomplete comparisons retain available raw values and show the distance gap. Arbitrary-reference publication is outside the frozen release. |
-| Guided Data Lab | Choose shooting/scoring or creation/progression, inspect the fixed reference plot, and open a point from the linked observations list. | The axis ranges and omission count are visible. The reference marker uses shape plus color, and the observation list provides an equivalent keyboard-accessible route. |
-| Shortlist & report | Review selected players, metrics, limitations and video questions. Add notes and reopen a profile. | The session holds one editable brief, shortlist and notes. A future production report should pin the brief, measurement versions, selected candidate evidence and user notes. Sharing or export would require its own product and rights review. |
-| Coverage & methodology | Open from the rail, discovery, profile or footer. Read eligibility before expanding definitions and source credits. | Show source period, scope, attribution and missingness. Preserve the separate historical research case. |
+| Primary / hover / subtle | `#2563EB` / `#1D4ED8` / `#EFF6FF` | Primary actions, link/selection emphasis and selected backgrounds |
+| Background / surface | `#F3F4F6` / `#FFFFFF` | Page and evidence surfaces |
+| Text / secondary / muted | `#111827` / `#475569` / `#64748B` | Core facts, supporting text and subdued metadata |
+| Border | `#E2E8F0` | Surface and table separation |
+| Success / warning / error | `#15803D` / `#B45309` / `#DC2626` | Meaningful status signals |
+| Comparison series | `#2563EB` / `#7E22CE` / `#9A3412` | Solid, dashed and dotted outlines respectively |
 
-**Navigation.** Brief → Discover → Player profile → Comparison or Shortlist. Data Lab is available from primary navigation and Discovery. Its point list returns to profiles. Shortlist links return to evidence, and coverage is available throughout the journey. A URL hash supports browser back and forward. Focus moves to the destination heading; native controls and the skip link support keyboard entry.
+Horizontal primary navigation gives Analytics, Recruitment and Resources equal access. Compact secondary navigation keeps related views nearby and can scroll within its own region on mobile. The prototype uses original QuickScout geometry and assets. FotMob informed readable navigation and hierarchy. Gradient Sports informed linked comparison and exploratory charts. [FotMob](https://www.fotmob.com/) · [Gradient Sports](https://www.gradientsports.com/) · [Gradient FC Data Lab](https://fc.gradientsports.com/lab)
 
-**Evidence policy.** The 152-player public 2017/18 cohort stays fixed when league, club search or minutes change. Percentiles require at least 75 observations and 95% coverage in this studied reference, with denominators shown as 151 or 152 of 152. The published similarity fit used 151 complete profiles. Historical clubs are affiliations, while metrics pool season activity across observed stints. Publisher Forward and the wide-forward origin rule describe observed groups. Tactical interpretation and recruitment effectiveness still require validation. Unknown evidence and valuation remain unavailable. The prototype never reads the broader research-only database. [Statistical validation and limitations](../data/V5_STATISTICAL_FOUNDATION.md)
+Representative light contrast ratios on white are 17.74:1 for core text, 7.58:1 for secondary text, 4.76:1 for muted text, and 6.70:1 for links. White on cobalt is 5.17:1. These checks cover selected token pairs, not full accessibility conformance. Tables provide raw alternatives to charts, focus is visible, and the browser inspection exercised skip-link activation and destination heading focus.
+
+## Screenshots
+
+| Surface | Desktop | Mobile |
+| --- | --- | --- |
+| Overview | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-overview.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-overview.png) |
+| Explorer | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-explorer.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-explorer.png) |
+| Player profile | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-profile.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-profile.png) |
+| Comparison | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-comparison.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-comparison.png) |
+| Similarity | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-similarity.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-similarity.png) |
+| Data Lab | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-lab.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-lab.png) |
+| Brief | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-brief.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-brief.png) |
+| Candidate discovery | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-candidates.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-candidates.png) |
+| Distance explanation | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-similarity-explanation.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-similarity-explanation.png) |
+| Shortlist report | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-shortlist.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-shortlist.png) |
+| Coverage | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-coverage.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-coverage.png) |
+| Research cases | [Desktop](evidence/v5-recruitment-ux/cobalt/desktop-research-cases.png) | [Mobile](evidence/v5-recruitment-ux/cobalt/mobile-research-cases.png) |
+
+[Optional dark Overview](evidence/v5-recruitment-ux/cobalt/dark-desktop-overview.png)
 
 ## Internal evaluation
 
-**Shared task.** Using the 2017/18 public release, create a Salah replacement brief for players associated with French clubs and at least 1,500 minutes. Open M. Depay, review his denominators and comparison differences, then save him. Use the creation/progression Data Lab to inspect and save K. Mbappé. Record a video note, reload, confirm both players and the note, then inspect data policy. As a separate check, switch to role-first and confirm the candidate and individual views omit Salah comparison controls.
-
-**Completion criteria.** Reach the evidence and shortlist from the brief, recover the result by returning through navigation, preserve 152 reference profiles when changing filters, retain two shortlist entries and the note after reload, and clearly disclose the lack of valuation and the historical scope.
-
-| Criterion | Dark, desktop / mobile | Light, desktop / mobile |
+| Journey | Success criteria | Observation in Chromium |
 | --- | --- | --- |
-| Shared task | Pass / pass · 36 candidates, two saved | Pass / pass · same results |
-| Unchanged reference and role-first behavior | Pass / pass · filters changed candidate counts and role-first omitted similarity controls | Pass / pass · same contract |
-| Navigation and persistence | Pass / pass · skip link, route focus, Lab links and notes reload | Pass / pass · same controls |
-| Layout | Pass / pass · no page-level overflow at 1440 × 1000 and 390 × 844 | Pass / pass · same geometry |
+| A · Independent analytics | Start at Overview, pick a metric leader, open their profile, compare another player, change XY metrics and save without a brief. | Passed at 1440 × 1000 and 390 × 844 in light and on desktop in dark. The selected key-pass leader matched the raw release. Wide-forward comparison retained both selected players after back/forward. The plot retained custom axes and player focus on return. Saving from analytics showed an independent shortlist. |
+| B · Recruitment | Start at Overview, create Salah replacement brief, filter historical France affiliations to at least 1,500 minutes, inspect profile and distance features, save two and retain a video question on reload. | Passed at both light viewports. The list returned 36 candidates against the fixed 152-player reference. M. Depay and K. Mbappé remained saved after reload with the video question. Switching to role-first removed Salah distance. |
 
-The first mobile inspection placed the results below the fold. The final design collapses filters on small screens and exposes the first candidate in the initial viewport. Wide tables remain in labeled, focusable horizontal scroll regions. Analysts can enter comparison and save from the profile without using the rightmost table columns.
+The scripted inspection tested browser navigation, skip link focus, session state, missing NPG, unsupported similarity, data requests, and lack of page-level horizontal overflow on inspected routes. Local screenshot inspection checked chart labels, evidence hierarchy and mobile column behavior. Horizontal table scroll is still required for full details on small screens. Keyboard selection has a text observation list. Real touch ergonomics, screen-reader behavior, task time, independent interpretation and recruitment outcomes require separate user testing. [Reproducible browser checks](../../research/recruitment-ux/evaluate.cjs)
 
-**Accessibility inspection.** Both themes use underlined evidence links, visible focus, semantically labeled controls and data tables, labeled scroll regions, and a textual plot alternative. Sampled contrast ratios for dark/light were 14.46/14.93 for primary text on the panel, 6.15/5.51 for panel-hero secondary text, and 10.69/6.81 for links on panels. This inspection used Chromium at two viewport sizes plus spot checks of the rendered screenshots. Screen-reader behavior, forced colors, user preference, task time and decision quality await independent testing.
+## Data boundaries and Phase 8.3 sequence
 
-**Recommendation.** Take the dark concept forward as the default in the next design review. In this inspection its links and focus accents differentiated actions more strongly across dense surfaces, and the reference marker was more distinct against the plot. The light palette has slightly higher primary text contrast and is an alternative to test for bright rooms and report reading. Both prototypes completed the task with identical information and navigation. This is an internal design recommendation, with no independent user evidence favoring either palette.
+The browser reads only the attributed 152-player public Wyscout release. It does not open the 2,571-profile research database. Reference populations stay fixed. Percentiles show only supported historical measures with at least 75 observations and 95% coverage, with 151 or 152 observations per field. Observed zero remains numeric and missing remains unavailable. Club filters select historical affiliations, while observed measures pool season activity across stints. The broad publisher role and wide-forward reference do not validate a tactical role. Similarity is statistical style distance. No modern data, financial estimates or confidence grades are presented. [Phase 8.2A validation](../data/V5_STATISTICAL_FOUNDATION.md)
 
-The design draws on the emphasis on comparison and exploratory evidence in professional sports analytics. The QuickScout palette, layout, components and wordmark are original to this prototype. [Gradient Sports](https://www.gradientsports.com/) · [Gradient FC Data Lab](https://fc.gradientsports.com/lab)
+1. After approval, build the navigation and Overview shell using the existing app's historical release loader, shared workspace shell and public scope labels.
+2. Reuse Explorer cohort filters, profile measurements, percentiles and comparison views. Move shared analytical selection and route state into an explicit, versioned contract. Keep the scoring and publication boundaries.
+3. Extend existing Data Lab presets, XY, scatter and distributions with keyboard point selection and fixed-reference labels. Wire profile/compare navigation before integrating brief and shortlist state.
+4. Validate both journeys independently with scouts and accessibility participants. Keep arbitrary-reference publication and valuation gated on their own evidence and rights decisions.

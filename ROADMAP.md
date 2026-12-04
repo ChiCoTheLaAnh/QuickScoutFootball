@@ -209,7 +209,7 @@ Aligned with [README.md](README.md) provider integration plan.
 - [x] Phase 8.0 foundation audit merged. [Baseline and evidence](docs/product/V5_BASELINE_RECOVERY.md)
 - [x] Phase 8.1 feasibility report merged. [Provider feasibility and sample evidence](docs/data/V5_PROVIDER_FEASIBILITY.md)
 - [x] Phase 8.2A historical statistical foundation validated and merged after review. [Schema, reproducibility and benchmarks](docs/data/V5_STATISTICAL_FOUNDATION.md)
-- [x] Phase 8.2B recruitment workflow and two isolated UX concepts delivered for draft review. [Prototype inspection](docs/product/V5_RECRUITMENT_WORKFLOW.md)
+- [x] Phase 8.2B analytics-first cobalt concept and integrated recruitment workflow delivered for draft review. [Prototype inspection](docs/product/V5_RECRUITMENT_WORKFLOW.md)
 - [ ] Review the Phase 8.2B concepts independently before implementing the product workflow. Assess publication rights before expanding named-player surfaces.
 - [ ] Validate an entitled modern performance sample and written rights before a provider purchase or integration. Keep valuation gated on verified, licensed fee labels and point-in-time features.
 - [ ] Later phases require their own approval. Valuation implementation depends on the Phase 8.1 evidence and rights gates. [Master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)

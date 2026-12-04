@@ -2,7 +2,7 @@
 
 ## QuickScout V5
 
-Phase 8.2A is merged. Phase 8.2B delivers isolated dark and light recruitment workflow concepts on the public historical release. Review the concepts before starting product implementation. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
+Phase 8.2A is merged. Phase 8.2B delivers an isolated light-first analytics and recruitment prototype on the public historical release. Review the concepts before starting product implementation. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
 
 ## Current Phase
 

@@ -1,86 +1,163 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { mkdir } = require('node:fs/promises');
+const release = require('../wyscout2017/release/wyscout-salah-2017-18.v1.json');
 
-const base = process.env.QUICKSCOUT_UX_URL || 'http://127.0.0.1:8765/research/recruitment-ux/';
-const evidence = 'docs/product/evidence/v5-recruitment-ux';
+const base = process.env.QUICKSCOUT_UX_URL || 'http://127.0.0.1:8766/research/recruitment-ux/';
+const evidence = 'docs/product/evidence/v5-recruitment-ux/cobalt';
 const devices = { desktop: { width: 1440, height: 1000 }, mobile: { width: 390, height: 844 } };
 
-async function inspect(browser, theme, device, viewport) {
+async function inspect(browser, device, viewport, task, dark = false) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: device === 'mobile', hasTouch: device === 'mobile' });
   try {
     const page = await context.newPage();
     const failures = [];
+    const requests = [];
     page.on('pageerror', error => failures.push(error.message));
     page.on('response', response => {
       if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) failures.push(response.url());
     });
+    page.on('request', request => {
+      if (request.resourceType() === 'fetch') requests.push(new URL(request.url()).pathname);
+    });
     const route = async heading => {
-      await page.getByRole('heading', { name: heading, level: 1 }).waitFor();
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Page-level horizontal overflow');
+      await page.getByRole('heading', { name: heading, level: 1, exact: true }).waitFor();
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), heading + ' has page overflow');
     };
-    const take = screen => page.screenshot({ path: evidence + '/' + theme + '-' + device + '-' + screen + '.png' });
-    await page.goto(base + '?theme=' + theme + '#brief');
-    await route('From brief to shortlist.');
-    assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+    const capture = async screen => {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: evidence + '/' + (dark ? 'dark-' : '') + device + '-' + screen + '.png' });
+    };
+    const browse = name => page.getByRole('navigation', { name: 'Section navigation' }).getByRole('link', { name, exact: true });
+    const save = name => page.getByRole('button', { name: 'Shortlist ' + name, exact: true });
+    const open = name => page.getByRole('link', { name, exact: true }).first();
+    await page.goto(base + (dark ? '?theme=dark' : ''));
+    await route('Performance overview');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), dark ? 'dark' : 'light');
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').textContent(), 'Skip to content');
-    await page.getByRole('textbox', { name: 'Brief name' }).fill('Salah replacement · video review');
-    await page.getByLabel('Historical league').selectOption('France');
-    await page.getByRole('button', { name: 'Discover players' }).click();
-    await route('Discover eligible players');
-    assert.equal(await page.locator(':focus').textContent(), 'Discover eligible players');
-    const count = await page.locator('tbody tr').count();
-    assert(count > 2 && count < 152);
-    await page.getByText('152 in fixed percentile cohort').waitFor();
-    assert((await page.locator('tbody tr').first().boundingBox()).y < viewport.height, 'First candidate must be discoverable in the initial viewport');
-    await take('discovery');
-    const filterToggle = page.getByText('Candidate filters', { exact: true });
-    if (device === 'mobile') await filterToggle.click();
-    await page.getByLabel('Historical league').selectOption('All leagues');
-    await page.getByRole('button', { name: 'Apply filters' }).click();
-    assert(await page.locator('tbody tr').count() > count);
-    await page.getByText('152 in fixed percentile cohort').waitFor();
-    if (device === 'mobile') await filterToggle.click();
-    await page.getByLabel('Historical league').selectOption('France');
-    await page.getByRole('button', { name: 'Apply filters' }).click();
-    assert.equal(await page.locator('tbody tr').count(), count);
-    await page.getByRole('link', { name: 'M. Depay', exact: true }).click();
-    await route('M. Depay');
-    await page.getByRole('cell', { name: '151 / 152', exact: true }).waitFor();
-    await page.getByRole('link', { name: 'Compare with Salah' }).click();
-    await route('M. Depay / Salah');
-    await page.getByRole('columnheader', { name: 'Share of squared distance' }).waitFor();
-    if (device === 'desktop') await take('comparison');
-    await page.getByRole('button', { name: 'Shortlist M. Depay' }).click();
-    await page.getByRole('link', { name: 'Data Lab', exact: true }).click();
-    await route('Test a scouting question');
-    await page.getByLabel('Scouting preset').selectOption('creation');
-    if (device === 'desktop') await take('lab');
-    await page.getByRole('region', { name: 'Scatter plot observations' }).getByRole('link', { name: /K. Mbappé/ }).click();
-    await route('K. Mbappé');
-    await page.getByRole('button', { name: 'Shortlist K. Mbappé' }).click();
-    await page.getByRole('link', { name: /^Shortlist/ }).click();
-    await route('Prepare for video review');
-    assert.equal(await page.locator('article').count(), 2);
-    await page.getByRole('textbox', { name: 'Video notes' }).first().fill('Review receiving angles against a settled block.');
-    await page.reload();
-    assert.equal(await page.getByRole('textbox', { name: 'Video notes' }).first().inputValue(), 'Review receiving angles against a settled block.');
-    await take('shortlist');
-    await page.getByRole('link', { name: 'Source & coverage' }).click();
-    await route('Know what the data supports');
-    await page.getByText('each row shows', { exact: false }).waitFor();
-    await page.getByRole('link', { name: 'Brief', exact: true }).click();
-    await route('From brief to shortlist.');
-    await page.getByLabel('Recruitment mode').selectOption('role');
-    await page.getByRole('button', { name: 'Discover players' }).click();
-    await route('Discover eligible players');
-    assert.equal(await page.getByRole('columnheader', { name: 'Salah distance' }).count(), 0);
-    await page.getByRole('link', { name: 'M. Depay', exact: true }).click();
-    await route('M. Depay');
-    assert.equal(await page.getByRole('link', { name: 'Compare with Salah' }).count(), 0);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator(':focus').getAttribute('id'), 'workspace');
+    await page.locator('main').evaluate(main => main.blur());
+    if (task === 'analytics') {
+      await capture('overview');
+      await page.getByLabel('Leader metric').selectOption('key_passes90');
+      const leader = page.locator('.leaders a').first();
+      const name = await leader.textContent();
+      const historicalLeader = [...release.profiles].sort((a,b) => b.values.key_passes90-a.values.key_passes90 || a.id-b.id)[0];
+      assert.equal(name, historicalLeader.name);
+      await leader.click();
+      await route(name);
+      assert.equal(await page.locator(':focus').textContent(), name);
+      await capture('profile');
+      await page.getByRole('button', { name: 'Select for comparison ' + name }).click();
+      await open('Open player comparison').click();
+      await route('Player comparison');
+      await page.getByLabel('Add player').selectOption(String(release.targetId));
+      await page.getByRole('columnheader', { name: 'Spread' }).waitFor();
+      assert.equal(await page.locator('.series').count(), 2);
+      await capture('comparison');
+      await page.goBack();
+      await route(name);
+      await page.goForward();
+      await route('Player comparison');
+      assert.equal(await page.locator('.series').count(), 2);
+      await browse('Player Explorer').click();
+      await route('Player Explorer');
+      await capture('explorer');
+      await page.getByLabel('Sort order').selectOption('ascending');
+      assert.equal(await page.locator('[aria-sort]').getAttribute('aria-sort'), 'ascending');
+      await page.getByLabel('Player or club').fill('Sterling');
+      await page.getByRole('button', { name: 'Apply filters' }).click();
+      await page.getByLabel('Explorer metric').selectOption('npg90');
+      await page.getByRole('cell', { name:'Unavailable', exact:true }).first().waitFor();
+      await open('R. Sterling').click();
+      await route('R. Sterling');
+      await page.goBack();
+      await route('Player Explorer');
+      assert.equal(await page.getByLabel('Player or club').inputValue(),'Sterling');
+      await browse('Similarity').click();
+      await route('Similarity Discovery');
+      await page.getByLabel('Published reference').selectOption(String(historicalLeader.id));
+      await page.getByRole('status').getByText('Similarity is unavailable', {exact:false}).waitFor();
+      await page.getByLabel('Published reference').selectOption(String(release.targetId));
+      await page.getByText('Reference fit remains fixed.', {exact:false}).waitFor();
+      await capture('similarity');
+      await browse('Data Lab').click();
+      await route('Data Lab');
+      await page.getByLabel('X metric').selectOption('progressive90');
+      await page.getByLabel('Y metric').selectOption('key_passes90');
+      await page.getByRole('button', { name: 'Highlight K. Mbappé' }).click();
+      await page.locator('#point-inspector').getByRole('link', { name: 'K. Mbappé' }).waitFor();
+      await capture('lab');
+      await page.locator('#point-inspector').getByRole('link', { name: 'K. Mbappé' }).click();
+      await route('K. Mbappé');
+      await save('K. Mbappé').click();
+      await page.goBack();
+      await route('Data Lab');
+      assert.equal(await page.getByLabel('X metric').inputValue(), 'progressive90');
+      assert.equal(await page.getByLabel('Y metric').inputValue(), 'key_passes90');
+      await page.getByRole('navigation', { name: 'Product areas' }).getByRole('link', { name: 'Analytics' }).click();
+      await route('Performance overview');
+      await page.getByRole('link', { name: 'Saved shortlist (1) →' }).click();
+      await route('Prepare for video review');
+      await page.getByText('Independent analytics', {exact:true}).waitFor();
+      assert.equal(await page.locator('article').count(), 1);
+    } else {
+      await page.getByRole('navigation', { name:'Product areas' }).getByRole('link', { name:'Recruitment', exact:true }).click();
+      await route('From brief to shortlist.');
+      await page.getByRole('textbox', { name:'Brief name' }).fill('Salah replacement · video review');
+      await page.getByLabel('Historical league').selectOption('France');
+      await capture('brief');
+      await page.getByRole('button', { name: 'Discover players' }).click();
+      await route('Discover eligible players');
+      assert.equal(await page.locator('tbody tr').count(), 36);
+      await page.getByText('152 in fixed percentile cohort').waitFor();
+      await capture('candidates');
+      await open('M. Depay').click();
+      await route('M. Depay');
+      await page.getByRole('cell', { name: '151 / 152', exact:true }).waitFor();
+      await open('Compare with Salah').click();
+      await route('M. Depay / Salah');
+      await page.getByRole('columnheader', { name: 'Share of squared distance' }).waitFor();
+      await capture('similarity-explanation');
+      await save('M. Depay').click();
+      await browse('Candidates').click();
+      await route('Discover eligible players');
+      assert.equal(await page.locator('tbody tr').count(), 36);
+      await open('K. Mbappé').click();
+      await route('K. Mbappé');
+      await save('K. Mbappé').click();
+      await browse('Shortlist').click();
+      await route('Prepare for video review');
+      const notes = page.getByRole('textbox', { name: 'Video notes' }).first();
+      await notes.fill('How often does he receive between lines against a settled block?');
+      await page.reload();
+      await route('Prepare for video review');
+      assert.match(await notes.inputValue(), /receive between lines/);
+      assert.equal(await page.locator('article').count(), 2);
+      await capture('shortlist');
+      await page.getByRole('navigation', { name:'Product areas' }).getByRole('link', {name:'Resources'}).click();
+      await route('Know what the data supports');
+      await page.getByText('Each row shows', {exact:false}).waitFor();
+      await capture('coverage');
+      await browse('Research cases').click();
+      await route('Research case studies');
+      await capture('research-cases');
+      await page.goBack();
+      await route('Know what the data supports');
+      await page.goBack();
+      await route('Prepare for video review');
+      await page.getByRole('navigation', { name:'Product areas' }).getByRole('link', {name:/Recruitment/}).click();
+      await route('From brief to shortlist.');
+      await page.getByLabel('Recruitment mode').selectOption('role');
+      await page.getByRole('button', { name: 'Discover players' }).click();
+      await route('Discover eligible players');
+      assert.equal(await page.getByRole('columnheader', {name:'Salah distance'}).count(), 0);
+    }
+    assert.deepEqual([...new Set(requests)], ['/research/wyscout2017/release/wyscout-salah-2017-18.v1.json']);
     assert.deepEqual(failures, []);
-    return { theme, device, filteredCount: count, shortlistCount: 2 };
+    console.log(JSON.stringify({ device, task, theme: dark ? 'dark' : 'light', result: 'pass' }));
   } finally {
     await context.close();
   }
@@ -90,11 +167,11 @@ async function inspect(browser, theme, device, viewport) {
   await mkdir(evidence, { recursive: true });
   const browser = await chromium.launch();
   try {
-    for (const theme of ['dark', 'light']) {
-      for (const [device, viewport] of Object.entries(devices)) {
-        console.log(JSON.stringify(await inspect(browser, theme, device, viewport)));
-      }
+    for (const [device, viewport] of Object.entries(devices)) {
+      await inspect(browser, device, viewport, 'analytics');
+      await inspect(browser, device, viewport, 'recruitment');
     }
+    await inspect(browser, 'desktop', devices.desktop, 'analytics', true);
   } finally {
     await browser.close();
   }

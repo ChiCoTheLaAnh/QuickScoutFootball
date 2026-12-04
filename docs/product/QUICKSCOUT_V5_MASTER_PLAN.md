@@ -4,25 +4,23 @@ Planning baseline verified December 3, 2026. Target milestone May 2027.
 
 ## Product and baseline
 
-QuickScout helps scouts and recruitment analysts turn a brief into an evidence-backed shortlist for further scouting. The [baseline audit](V5_BASELINE_RECOVERY.md) documents the released application. The [development status](DEVELOPMENT_STATUS.md) distinguishes verified behavior from proposed work.
+**Discover players. Understand performance. Make evidence-backed recruitment decisions.** QuickScout is an analytics-first hybrid for football analysts and scouts. Recruitment has its own mission, **from recruitment brief to evidence-backed shortlist**. The [baseline audit](V5_BASELINE_RECOVERY.md) documents the released application. The [development status](DEVELOPMENT_STATUS.md) distinguishes verified behavior from proposed work.
 
 Keep the historical study, release checksum, source attribution, frozen rankings, and separately labeled V3 simulation. Reuse the current workspace shell, Player Explorer, cohort filters, report tabs, comparison table, percentiles, radar, scatter and distributions. The existing recommender accepts arbitrary eligible targets under its seed/Supabase scoring rules. Historical pair comparison accepts any two released players, while published similarity contributions remain specific to Salah. Extend the validated methodology into a cohort-specific runtime for arbitrary targets. The 2,571 historical research profiles are broader than the 152-profile public release and must have their own publication review before exposure.
 
 ## UX and information architecture
 
-| Priority | Surface and audit finding | V5 acceptance |
+Default to the **Overview Dashboard** in **Cobalt Blue light**. Analytics works independently from a brief. Use horizontal product navigation with a compact secondary row, prioritizing contextual metrics and useful charts.
+
+| Area | Surfaces | Context |
 | --- | --- | --- |
-| P0 | Home and dashboard both expose recommendation forms. Recruitment navigation opens a historical study, so there is no single entry to a new brief. | One primary **Start recruitment brief** action. Preserve existing routes and keep the historical study clearly named. |
-| P0 | Historical results have a useful shortlist and player evidence, but the brief, sporting evidence, financial evidence and scouting notes do not travel together. | A saved or exported shortlist carries the brief, candidate evidence, limitations, notes and a video-review question per candidate. |
-| P1 | Explorer's mobile table places some evidence beyond the visible width. | Keep player, club and primary evidence visible. Make secondary columns reachable by touch and keyboard and identify the scroll region. |
-| P1 | Data Lab shows the raw X/Y selectors before giving the scout a football question. The plot uses small marks and long numeric labels in its inspector. | Lead with eligible presets and retain custom XY. Give keyboard and touch users a point list and persistent selection. Round display values to the metric's useful precision and retain full precision for calculation. |
-| P1 | The dashboard puts pipeline context above the brief. V3's simulated price and scoring are compelling but live next to the historical workspace. | Keep a compact source and freshness label near results and expose the operational detail on demand. Display synthetic provenance in all views and exports. |
-| P2 | Historical rank, sort, reference population and score explanation compete for attention on mobile. | Show next action, season, competition, reference count and missingness first. Place metric definitions and assumptions one interaction away. |
+| Analytics | Overview, Player Explorer, Player Profile, Player Comparison, Similarity Discovery, Data Lab | Overview connects leaderboards and the fixed performance landscape to profiles. Explorer filters discovery without refitting references. Comparison and Lab reuse player identities and selection across views. |
+| Recruitment | Recruitment Briefs, Candidate Discovery, Shortlists, Scouting Evidence and Notes | Brief → Discover → Analyze → Shortlist → Video review. Support replacement and role-first modes. Enter directly or carry player context from analytics. Reuse the same profile, comparison and Lab concepts. |
+| Resources | Research Case Studies, Data Coverage, Methodology | Keep Salah and V3 separate. Show source, vintage, rights, cohort definitions and unavailable evidence. |
 
-Use **Discover → Analyze → Shortlist** as the recruitment journey. Player Explorer and Data Lab remain independently reachable from Analyze. Methods, historical study, simulation and pipeline status remain linked from the workspace. Test the existing Gradient Sports, Epitome, Gradient FC and FotMob ideas at the pattern level. The public pages showed player-first navigation, a dedicated lab and concise competition labels. The Epitome landing page and its interactive-demo entry were accessible. The embedded product was not audited. Keep QuickScout's own brand and component geometry. [Gradient Sports](https://www.gradientsports.com/) · [Epitome](https://www.gradientsports.com/epitome) · [Gradient FC](https://fc.gradientsports.com/) · [Gradient FC Data Lab](https://fc.gradientsports.com/lab) · [FotMob](https://www.fotmob.com/)
+Use FotMob as a readability and navigation reference and Gradient Sports for exploratory analytics and comparison depth. QuickScout owns its layout, components and branding. Cobalt `#2563EB` anchors the visual language with white surfaces, gray page background, light separators, tabular numerals and an optional dark theme. Use explicit labels, shapes or line styles alongside color. [FotMob](https://www.fotmob.com/) · [Gradient Sports](https://www.gradientsports.com/) · [Gradient FC Data Lab](https://fc.gradientsports.com/lab)
 
-- **Dark direction, recommended.** Extend the current Inter and green identity with background `#111915`, surface `#19231D`, text `#EDF5EF`, text muted `#B5C3BA`, focus and selection `#78DBAC`, reference `#FFD08A`. Reserve outlines and amber for reference or uncertainty and use marker shapes as redundant cues.
-- **Light direction.** Test background `#F4F7F4`, surface `#FFFFFF`, text `#17251C`, muted `#4E6055`, selection `#146542`, reference `#85520F`. Use the same dense tables, tabular numerals, filters and evidence panels. Test both at 390 and 1440 pixels for hierarchy, contrast, navigation and print readability. Use the dark direction for the first interactive prototype and choose the release direction from task feedback.
+The historical prototype considers 75 nonmissing observations and 95% metric coverage for display within this studied reference. Keep candidate filters, reference populations and published similarity claims independent. Use only the frozen Salah similarity fit in the public prototype. The statistical research engine stays separate. [Approved prototype, tokens and inspection](V5_RECRUITMENT_WORKFLOW.md)
 
 ## Performance data and rights
 
@@ -85,7 +83,7 @@ If feasible, compare position-age median, regularized linear regression, Random 
 | 8.0 · December | Reproducible baseline, observed UX audit, source comparison and roadmap in reviewed scope. Capture Git and regression evidence and preserve original checkout. |
 | 8.1 · Data feasibility | Evaluate completed 2025/26 and observed 2026/27 Premier League performance data and completed-transfer labels in parallel. Record sample coverage, source definitions, pricing and use rights. |
 | 8.2A · Statistical foundation | Rebuild and verify the historical snapshot, version metric definitions and validate role-specific percentile and similarity engines before product exposure. |
-| 8.2B · UX concepts | Validate dark and light concepts against the same brief task after approval. |
+| 8.2B · UX concepts | Validate independent analytics and integrated recruitment journeys on the approved light-first cobalt concept. Preserve earlier evidence and an optional dark appearance. |
 | 8.3 · February | Presets and custom charts use validated definitions, keyboard/touch selection and comparison navigation. Missing axes omit observations transparently. Golden fixtures keep historical results and reference population stable. |
 | 8.4 · March | From brief entry, scouts can filter by hard constraints and independently inspect profile evidence. Experiment with same-cohort arbitrary-reference discovery. |
 | 8.5–8.6 · April | Use the Phase 8.1 dataset decision to gate valuation implementation, then evaluate held-out error and calibrated intervals, missingness and out-of-distribution evaluation, and publication rights. Deliver a model card and fee abstention state if approved. |

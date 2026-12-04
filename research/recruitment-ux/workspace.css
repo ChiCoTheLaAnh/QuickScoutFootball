@@ -111,3 +111,101 @@ summary {cursor:pointer;font-weight:650}
 
 .mobile-table-hint {display:none}
 @media(max-width:630px) {.mobile-table-hint{display:block;font-size:12px;margin:0 0 6px}}
+
+/* Phase 8.2B analytics-first concept. */
+:root[data-theme="light"] {
+  --bg:#f3f4f6; --rail:#fff; --panel:#fff; --raised:#eff6ff;
+  --text:#111827; --muted:#475569; --line:#e2e8f0; --accent:#1d4ed8;
+  --action:#2563eb; --on-action:#fff; --gold:#b45309; --hero:#f3f4f6;
+  --chart:#fbfdff; --track:#e2e8f0; --focus:#2563eb;
+  --secondary:#64748b; --success:#15803d; --error:#dc2626; --dot:#5c77a5;
+}
+:root[data-theme="dark"] {
+  --bg:#101623; --rail:#131b2b; --panel:#192335; --raised:#202e48;
+  --text:#edf3ff; --muted:#adbcd2; --line:#384967; --accent:#9cbcff;
+  --action:#2563eb; --on-action:#fff; --gold:#f4ca8d; --hero:#101623;
+  --chart:#172135; --track:#354966; --focus:#a9c7ff; --dot:#a1b5d3;
+}
+.shell {display:block}
+.product-header {
+  background:var(--rail);border-bottom:1px solid var(--line);display:grid;
+  grid-template-columns:auto 1fr auto;align-items:center;gap:28px;
+  padding:13px max(20px,calc((100vw - 1280px)/2));min-height:68px;
+}
+.brand {padding:0;white-space:nowrap;color:var(--text)}
+.brand-mark {border-radius:8px;font-size:18px;padding:7px 10px}
+.brand small {font-size:8px;letter-spacing:.08em}
+.primary-nav,.subbar nav {display:flex;align-items:center;gap:5px}
+.primary-nav a,.subbar a {color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;white-space:nowrap;border-radius:6px;font-weight:650}
+.primary-nav a[aria-current],.subbar a[aria-current] {color:var(--accent);background:var(--raised)}
+.primary-nav b {color:var(--accent)}
+.subbar {display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);padding:3px max(20px,calc((100vw - 1280px)/2));font-size:13px;color:var(--muted)}
+.subbar nav {overflow:auto;scrollbar-width:thin}
+.subbar a {min-height:38px;padding:7px 10px}
+.subbar>span {white-space:nowrap}
+main {max-width:1320px;padding:26px 20px 45px}
+.hero {background:transparent;border:0;border-radius:0;padding:0 0 20px;margin-bottom:0;align-items:center;grid-template-columns:minmax(0,1fr) 260px}
+.hero h1 {font-size:clamp(31px,3.8vw,51px);letter-spacing:-.048em;margin-bottom:10px}
+.hero .eyebrow {margin-bottom:8px}
+.hero-aside {border-left:1px solid var(--line);padding-left:17px}
+.hero-aside dl {font-size:12px;gap:3px 10px}
+.panel {border-radius:10px}
+a.button:hover,.primary:hover {background:#1d4ed8;color:#fff}
+button:not(.primary):hover {border-color:var(--accent)}
+.overview-controls {margin-bottom:14px;padding:12px 16px}
+.overview-controls .filters,.overview-controls .meta {margin-bottom:0}
+.overview-controls .meta {margin-top:9px}
+.overview-grid {display:grid;grid-template-columns:minmax(0,1.63fr) minmax(310px,1fr);gap:14px;margin-bottom:14px}
+.section-head {display:flex;gap:12px;justify-content:space-between;align-items:baseline;margin-bottom:9px;flex-wrap:wrap}
+.section-head h2,.section-head p {margin-bottom:0}
+.leaders {margin:10px 0 0;padding:0;list-style:none;counter-reset:leader}
+.leaders li {display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.leaders li::before {counter-increment:leader;content:counter(leader);color:var(--muted);font:600 11px/1 ui-monospace,monospace}
+.leaders a {font-weight:700}
+.leaders small,.club-line {display:block}
+.scatter .chart {height:290px;margin-left:0}
+.scatter.compact .chart {height:246px}
+.scatter .axis-x,.scatter .axis-y {padding-left:0;margin-bottom:6px}
+.scatter .dot {display:block;border:0;padding:0;min-height:0;min-width:0;width:10px;height:10px;background:var(--dot);opacity:.72}
+.scatter .dot.outside {opacity:.2}
+.scatter .dot:hover {z-index:2;background:var(--accent);opacity:1;outline:1px solid var(--text);outline-offset:2px}
+.scatter .dot.target {background:var(--action);outline:2px solid var(--panel);width:12px;height:12px;opacity:1}
+.reference-line {position:absolute;width:100%;border-top:1px dashed var(--muted);pointer-events:none}
+.point-inspector,.jump-links {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.point-inspector {min-height:45px;padding:5px 8px;background:var(--raised);font-size:13px}
+.point-inspector button {min-height:36px}
+.jump-links {margin:14px 0;gap:10px 20px}
+.distribution {margin-top:14px}
+.histogram {height:105px;display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:end;padding-top:15px;border-bottom:1px solid var(--line)}
+.histogram span {height:var(--bar);background:var(--action);position:relative}
+.histogram b {position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted)}
+.axis-range {display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:3px 0}
+.point-row {display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);font-size:13px}
+.point-row a {border:0;padding:6px 0}
+.point-row button {font-size:12px;min-height:44px;padding:3px 7px}
+.metric-selector {max-width:400px;margin-bottom:12px}
+.compact-actions {gap:4px;justify-content:flex-end}
+.compact-actions button {padding:4px 7px}
+.compare-controls {margin-bottom:14px}
+.compare-grid {grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr)}
+.compare-grid canvas {max-width:100%;height:auto}
+.series {display:flex;align-items:center;gap:8px;border-left:4px solid var(--series);padding-left:9px}
+.lab-grid {grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+@media(max-width:900px) {.overview-grid,.compare-grid,.lab-grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-aside{border:0;border-top:1px solid var(--line);padding:10px 0 0}}
+@media(max-width:630px) {
+  .product-header {grid-template-columns:1fr auto;padding:10px 13px 3px;gap:7px}
+  .product-header .theme {grid-column:2;grid-row:1}
+  .primary-nav {grid-column:1/-1}
+  .primary-nav a {padding:5px 12px;font-size:13px}
+  .subbar {padding:0 10px;display:block}
+  .subbar>span {display:none}
+  .subbar a {min-height:44px;font-size:12px}
+  main{padding:16px 12px 30px}
+  .hero{gap:7px;padding-bottom:13px}
+  .overview-controls .filters label{flex-basis:42%;font-size:12px}
+  .overview-controls .filters select{font-size:13px}
+  .scatter .chart,.scatter.compact .chart{height:210px}
+  .leader li{padding:7px 0}
+}
+
+.scatter .chart {overflow:visible;margin-right:4px}
