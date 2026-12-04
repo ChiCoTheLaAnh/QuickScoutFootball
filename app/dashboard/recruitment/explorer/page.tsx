@@ -7,6 +7,6 @@ export const metadata = {title: 'Player Explorer · QuickScout Football'};
 export default function ExplorerPage() {
   const study = loadStudy();
   return <Suspense fallback={<p>Loading cohort explorer…</p>}>
-    <Explorer players={study.profiles} targetId={study.targetId}/>
+    <Explorer study={study}/>
   </Suspense>;
 }

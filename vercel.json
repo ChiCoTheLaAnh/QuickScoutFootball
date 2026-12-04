@@ -3,7 +3,8 @@
   "fluid": true,
   "git": {
     "deploymentEnabled": {
-      "codex/v5-production-shell-overview": false
+      "codex/v5-production-shell-overview": false,
+      "codex/v5-player-analytics": false
     }
   }
 }
