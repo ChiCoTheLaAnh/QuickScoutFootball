@@ -1,5 +1,6 @@
 'use client';
 
+import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import Link from 'next/link';
 import StudyAttribution from '../StudyAttribution';
 import { useSearchParams } from 'next/navigation';
@@ -70,7 +71,7 @@ export default function LabWorkspace({data}:{data:Study}) {
     navigate(next);
   }
   function reportLink(p: Player) {
-    return '/dashboard/recruitment?player=' + p.id;
+    return analyticsHref('/dashboard/recruitment',readAnalyticsState(params),{player:p.id});
   }
   const measurementKeys = distribution ? [measure] : x.key===y.key ? [x] : [x,y];
   const maxCount = Math.max(1,...bins.map(b=>b.players.length));

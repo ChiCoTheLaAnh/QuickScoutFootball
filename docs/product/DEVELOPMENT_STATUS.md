@@ -1,6 +1,6 @@
 # QuickScout V5 development status
 
-December 3, 2026. Phase 8.2B approved product direction and UX revision. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
+December 3, 2026. Phase 8.3A production shell and historical Overview. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
 
 ## Verified baseline
 
@@ -16,7 +16,7 @@ December 3, 2026. Phase 8.2B approved product direction and UX revision. The [re
 
 ## Open gates
 
-1. **Review** the analytics-first Phase 8.2B cobalt light prototype and its optional dark palette before product implementation. Phases 8.0, 8.1 and 8.2A are merged. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
+1. **Review** the Phase 8.3A production shell and Overview draft before integration. Phases 8.0, 8.1 and 8.2A are merged. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
 2. **Performance data** feasibility is documented. Historical open data was sampled. Modern Premier League feed completeness and publication rights still require an entitled sample and written scope. API-Football Pro is the conditional first pilot tier.
 3. **Transfer fees** were evaluated in parallel. No licensed training population, verified fee semantics or prediction publication rights are established. V5 scouting can proceed with valuation unavailable.
 4. **Recruitment outcomes** need independent testing. Existing test results establish software behavior and reproducible statistics. The first evaluation will measure unassisted brief-to-shortlist completion and shortlist relevance.
@@ -32,3 +32,5 @@ Phase 8.2A review corrections add exposure, weight and reference-size sensitivit
 Phase 8.2B revises PR #16 around the approved analytics-first hybrid. Overview and light theme are the defaults. Both standalone analytics and integrated recruitment passed internal desktop and mobile Chromium inspection on the public 152-player historical release. Prior concept evidence is retained. Independent product and accessibility review precede Phase 8.3 implementation. [Workflow, screenshots and evaluation](V5_RECRUITMENT_WORKFLOW.md)
 
 The final Phase 8.2B review establishes Football-native Analytics, makes Similarity candidate filters explicit and resettable, and adds tick labels to the shared scatter. The Phase 8.3 sequence separates essential production work from optional visual enhancements. [Production implementation plan](V5_PHASE_8_3_PLAN.md)
+
+Phase 8.3A makes Overview the root screen, adds the scoped Cobalt light shell and carries historical measurement state between routes. The verified public release supplies all observations. [Implementation and validation](V5_PHASE_8_3A_OVERVIEW.md)

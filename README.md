@@ -1,5 +1,8 @@
 # QuickScout Football
 
+The application opens on the historical Performance Overview at `/`. The provider/seed recommender is available at `/recommender` and from Recruitment. The historical Salah study, Explorer, Data Lab, and the synthetic V3 workspace keep their URLs.
+
+
 **Which wide forwards played most like Mohamed Salah in 2017/18?** Salah scored 31 non-penalty league goals for Liverpool that season. Sorting forwards by goals would find other prolific scorers. A scout choosing whose matches to watch might also care how often a player shot, created chances for teammates, or moved the ball forward. QuickScout lets the scout follow those differences from the shortlist back to the recorded actions. [Explore the recruitment dashboard](https://quick-scout-football.vercel.app/dashboard/recruitment)
 
 ## From five leagues to 150 candidates

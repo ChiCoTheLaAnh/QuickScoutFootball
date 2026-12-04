@@ -7,7 +7,7 @@ const targetProviderPlayerId = process.env.E2E_TARGET_PROVIDER_PLAYER_ID?.trim()
 const escapedTargetName = targetName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 test('scout can search for a target player and see recommendations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/recommender');
   await page.evaluate(() => window.localStorage.clear());
   await page.reload();
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -63,7 +64,7 @@ export default function Explorer({ players, targetId }: { players: Player[]; tar
       {results.length === 0 ? <p className="cohort-empty">No players match these filters. Try a shorter search or reset the filters.</p> :
       <div className="cohort-table"><table><thead><tr><th>Player</th><th>Club stints · league</th><th>Minutes</th><th>Wide share</th><th>Metrics</th><th>Actions</th></tr></thead>
         <tbody>{results.map(player => {
-          const report = reportPath+'?player='+player.id;
+          const report = analyticsHref(reportPath,readAnalyticsState(new URLSearchParams(search)),{player:player.id});
           const available = Object.values(player.values).filter(value => value !== null).length;
           return <tr key={player.id}><th scope="row">{player.name}{player.id===targetId && <small>Study target</small>}</th>
             <td>{player.clubs.map(club => <span key={club.id+'-'+club.league}>{club.name} · {club.league}</span>)}</td>

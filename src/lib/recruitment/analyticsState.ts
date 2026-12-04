@@ -1,0 +1,66 @@
+import { readCohortFilters, writeCohortFilters } from './cohort';
+
+const metrics = ['npg90', 'np_shots90', 'sot90', 'key_passes90', 'progressive90', 'completion_pct', 'interceptions90'] as const;
+export type HistoricalMetric = typeof metrics[number];
+export const analyticsVersion = '1';
+export const analyticsSessionKey = 'quickscout.analytics.v1';
+
+export interface AnalyticsState {
+  version: typeof analyticsVersion;
+  dataset: 'wyscout-public';
+  season: '2017/18';
+  cohort: 'wide-forwards';
+  filters: ReturnType<typeof readCohortFilters>;
+  query: string;
+  player: number | null;
+  compare: number | null;
+  metric: HistoricalMetric;
+  x: HistoricalMetric;
+  y: HistoricalMetric;
+}
+
+const keys = ['av', 'league', 'club', 'q', 'minMinutes', 'minWideShare', 'completeOnly', 'player', 'compare', 'metric', 'x', 'y'];
+export function hasAnalyticsState(params: URLSearchParams) {
+  return keys.some(key => params.has(key));
+}
+
+function metric(value: string | null, fallback: HistoricalMetric): HistoricalMetric {
+  return metrics.find(item => item === value) ?? fallback;
+}
+
+function identity(value: string | null) {
+  const id = Number(value);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+export function readAnalyticsState(input: URLSearchParams): AnalyticsState {
+  const params = input.has('av') && input.get('av') !== analyticsVersion ? new URLSearchParams() : input;
+  const player = identity(params.get('player'));
+  const compare = identity(params.get('compare'));
+  const x = metric(params.get('x'), 'np_shots90');
+  const y = metric(params.get('y'), 'npg90');
+  return {
+    version: analyticsVersion, dataset: 'wyscout-public', season: '2017/18', cohort: 'wide-forwards',
+    filters: readCohortFilters(params), query: params.get('q')?.trim().slice(0,100) ?? '',
+    player, compare: compare === player ? null : compare, metric: metric(params.get('metric'), 'npg90'),
+    x, y: x === y ? x === 'npg90' ? 'np_shots90' : 'npg90' : y,
+  };
+}
+
+export function writeAnalyticsState(state: AnalyticsState) {
+  const params = writeCohortFilters(new URLSearchParams({ av: analyticsVersion }), state.filters);
+  const { player, compare, metric, x, y, query } = state;
+  if (player) params.set('player', String(player));
+  if (compare && compare !== player) params.set('compare', String(compare));
+  if (query) params.set('q', query);
+  params.set('metric', metric);
+  params.set('x', x);
+  params.set('y', y);
+  return params;
+}
+
+export function analyticsHref(path: string, state: AnalyticsState, options: { tab?: string; player?: number } = {}) {
+  const params = writeAnalyticsState({ ...state, player: options.player ?? state.player });
+  if (options.tab) params.set('tab', options.tab);
+  return path + '?' + params.toString();
+}
