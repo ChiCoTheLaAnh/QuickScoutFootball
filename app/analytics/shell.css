@@ -1,0 +1,81 @@
+.v5-shell, .v5-overview {
+  --v5-blue:#2563eb; --v5-link:#1d4ed8; --v5-ink:#111827; --v5-muted:#475569;
+  --v5-border:#e2e8f0; --v5-background:#f3f4f6; --v5-surface:#fff; --v5-selected:#eff6ff;
+  --v5-space:12px; --v5-radius:9px;
+  color-scheme:light;color:var(--v5-ink); background:var(--v5-surface); font-variant-numeric:tabular-nums;
+}
+.v5-shell {position:relative;z-index:20;border-bottom:1px solid var(--v5-border)}
+.v5-top,.v5-sections {margin:auto;max-width:1330px;padding:4px 20px;display:flex;align-items:center;gap:20px}
+.v5-top nav,.v5-sections {display:flex;gap:4px}
+.v5-top nav a,.v5-top summary,.v5-sections a {display:flex;align-items:center;min-height:42px;padding:6px 11px;color:var(--v5-muted);font-size:13px;font-weight:650;white-space:nowrap;border-radius:6px;cursor:pointer}
+.v5-top a[aria-current],.v5-top .v5-current,.v5-sections a[aria-current] {color:var(--v5-link);background:var(--v5-selected)}
+.v5-brand {font-weight:750;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.v5-brand span {background:var(--v5-blue);color:white;border-radius:7px;padding:5px 9px}
+.v5-sections {border-top:1px solid var(--v5-border);overflow:auto;scrollbar-width:thin}
+.v5-top details {position:relative}
+.v5-menu {position:absolute;top:100%;left:0;background:white;border:1px solid var(--v5-border);border-radius:8px;min-width:190px}
+.v5-menu a:hover,.v5-sections a:hover {background:var(--v5-selected)}
+.v5-skip {position:absolute;top:-100px;left:10px;background:white;color:var(--v5-link);padding:8px}
+.v5-skip:focus {top:5px;z-index:1}
+.v5-shell :focus-visible,.v5-overview :focus-visible {outline:3px solid var(--v5-blue);outline-offset:2px}
+.v5-overview {min-height:100vh;background:var(--v5-background);padding:20px max(16px,calc((100vw - 1290px)/2)) 32px;font-size:14px;line-height:1.45}
+.v5-overview a {color:var(--v5-link);text-decoration:underline;text-underline-offset:3px}
+.v5-overview h1 {font-size:clamp(27px,4vw,46px);font-weight:780;letter-spacing:-.045em;line-height:1.08;margin:3px 0 6px}
+.v5-overview h2 {font-size:19px;font-weight:730;letter-spacing:-.025em}
+.v5-overview-heading,.v5-section-head {display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
+.v5-overview-heading p,.v5-evidence {color:var(--v5-muted)}
+.v5-overview .v5-kicker {font-size:12px;font-weight:730;color:var(--v5-link)}
+.v5-surface {background:var(--v5-surface);border:1px solid var(--v5-border);border-radius:var(--v5-radius);padding:15px;min-width:0}
+.v5-scope,.v5-inspector {display:flex;align-items:end;gap:8px 14px;flex-wrap:wrap}
+.v5-scope {margin-bottom:12px}
+.v5-scope>div {margin-right:auto;align-self:center}
+.v5-candidate-filters {flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.v5-candidate-filters ul {display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0;padding:0;min-width:0}
+.v5-candidate-filters li {border:1px solid var(--v5-border);border-radius:4px;padding:2px 6px;font-size:.75rem;overflow-wrap:anywhere;max-width:100%}
+.v5-candidate-filters button {color:var(--v5-blue);font-size:.8rem;text-decoration:underline;cursor:pointer}
+.v5-overview label {display:grid;gap:4px;font-weight:650;font-size:13px}
+.v5-overview select {min-height:42px;max-width:100%;background:white;color:var(--v5-ink);border:1px solid #94a3b8;border-radius:6px;padding:5px 9px}
+.v5-overview small {display:block;color:var(--v5-muted);font-weight:400}
+.v5-analytics-grid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+.v5-leaders {padding:0;margin:6px 0 0;list-style:none}
+.v5-leaders li {display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid var(--v5-border);padding:8px 0}
+.v5-identity {display:flex;align-items:center;gap:8px}
+.v5-identity a {font-weight:700}
+.v5-initials {background:var(--v5-selected);color:var(--v5-link);font-size:12px;font-weight:750;min-width:32px;height:32px;display:grid;place-items:center;border-radius:7px;flex-shrink:0}
+.v5-plot {position:relative;height:250px;margin:9px 12px 23px 38px;background:#fbfdff;border:1px solid var(--v5-border)}
+.v5-y-caption,.v5-x-caption {font-size:12px;font-weight:650;color:var(--v5-muted)}
+.v5-y-caption {margin-left:38px}.v5-x-caption {text-align:center}
+.v5-x-tick,.v5-y-tick,.v5-median {position:absolute;pointer-events:none}
+.v5-x-tick {top:0;bottom:0;border-left:1px solid var(--v5-border)}
+.v5-y-tick {right:0;left:0;border-top:1px solid var(--v5-border)}
+.v5-x-tick span,.v5-y-tick span {position:absolute;font-size:11px;color:var(--v5-muted);white-space:nowrap}
+.v5-x-tick span {top:100%;transform:translateX(-50%);margin-top:4px}
+.v5-y-tick span {right:100%;transform:translateY(-50%);margin-right:6px}
+.v5-median {left:0;right:0;border-top:1px dashed var(--v5-muted)}
+.v5-point {position:absolute;width:10px;height:10px;transform:translate(-50%,50%);background:#536fa4;border-radius:50%;cursor:pointer;opacity:.76}
+.v5-point[data-in-view="false"] {opacity:.22}
+.v5-point[data-selected="true"],.v5-point:hover {background:var(--v5-blue);opacity:1;z-index:2}
+.v5-point[data-selected="true"] {border-radius:2px;outline:2px solid white}
+.v5-inspector {border-top:1px solid var(--v5-border);padding-top:8px}
+.v5-evidence {font-size:12px;margin:7px 0}
+.v5-distribution {margin-top:12px}
+.v5-bars {height:100px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:end;gap:4px;padding-top:16px;border-bottom:1px solid var(--v5-border)}
+.v5-bars span {background:var(--v5-blue);position:relative}
+.v5-bars small {position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px}
+.v5-bin-range {display:flex;justify-content:space-between;color:var(--v5-muted);font-size:12px}
+.v5-distribution details {margin-top:8px}
+@media(max-width:700px) {
+  .v5-top,.v5-sections {padding-inline:12px}
+  .v5-top {flex-wrap:wrap;gap:0 12px}
+  .v5-top nav a,.v5-top summary,.v5-sections a {min-height:40px;padding-inline:8px}
+  .v5-top details:last-child .v5-menu {left:auto;right:0}
+  .v5-analytics-grid {grid-template-columns:minmax(0,1fr)}
+  .v5-overview {padding:14px 12px 25px}
+  .v5-surface {padding:12px}
+  .v5-scope>div {flex-basis:100%}
+  .v5-plot {height:187px}
+}
+@media(max-width:430px) {
+  .v5-sections {padding-inline:8px;gap:2px}
+  .v5-sections a {font-size:12px;padding-inline:6px}
+}

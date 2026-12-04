@@ -23,6 +23,18 @@ describe('released cohort filters', () => {
     expect(writeCohortFilters(params,defaultCohortFilters).toString()).toBe('view=scatter');
   });
 
+  it('folds accents and whitespace and binds club search to the eligible stint', () => {
+    const sample = {
+      ...study.profiles[0],
+      name: 'João  Félix',
+      clubs: [{ id: 1, name: 'Atlético  Madrid', league: 'Spain' }, { id: 2, name: 'Paris Saint-Germain', league: 'France' }],
+    };
+    expect(filterCohort([sample], defaultCohortFilters, '  joao   felix ')).toEqual([sample]);
+    expect(filterCohort([sample], defaultCohortFilters, 'atletico madrid')).toEqual([sample]);
+    expect(filterCohort([sample], {...defaultCohortFilters, league:'France'}, 'atletico madrid')).toEqual([]);
+    expect(filterCohort([sample], {...defaultCohortFilters, league:'France', club:'Atlético  Madrid'}, 'felix')).toEqual([]);
+  });
+
   it('bounds malformed external query parameters to the released eligibility', () => {
     expect(readCohortFilters(new URLSearchParams('minWideShare=300&minMinutes=invalid')))
       .toEqual({...defaultCohortFilters,minWideShare:100});

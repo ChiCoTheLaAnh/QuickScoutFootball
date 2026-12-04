@@ -21,6 +21,14 @@ For V5, also read [Development Status](docs/product/DEVELOPMENT_STATUS.md), the 
 
 ---
 
+## Production release policy
+
+- GitHub `main` is the code integration baseline. Production releases require separate, explicit owner authorization for the reviewed commit.
+- Passing GitHub CI establishes integration readiness. Release approval is a separate decision.
+- Preserve `git.deploymentEnabled.main: false` in `vercel.json` on future branches. Verify the safeguard applies before integrating changes that could trigger production.
+- Before an authorized release, verify the exact reviewed commit, the Vercel project and production environment, and the current deployment and rollback target.
+- Verify the existing live deployment stays unchanged during ordinary PR integration. See [the manual production release policy](README.md#manual-production-release-policy).
+
 ## Project Summary
 
 QuickScout Football is an MVP scouting intelligence app. Users select a target player and filters; the app returns ranked replacement candidates with explainable scores. Data comes from seed files or Supabase; provider sync is staged for later phases.

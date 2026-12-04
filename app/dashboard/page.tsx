@@ -147,7 +147,7 @@ export default function DashboardPage() {
           <p className="mt-1 text-sm text-slate-600">Choose a target, review the shortlist, and check data reliability.</p>
         </div>
         <Link href="/dashboard/recruitment" className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white">Open historical Salah study</Link>
-        <Link href="/" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Player recommender</Link>
+        <Link href="/recommender" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Player recommender</Link>
       </div>
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Data status">

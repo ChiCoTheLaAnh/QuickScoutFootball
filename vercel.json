@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "fluid": true
+  "fluid": true,
+  "git": {
+    "deploymentEnabled": {
+      "main": false,
+      "codex/v5-production-shell-overview": false,
+      "codex/v5-player-analytics": false
+    }
+  }
 }
