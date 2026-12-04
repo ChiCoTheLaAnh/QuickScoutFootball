@@ -18,7 +18,7 @@ export function PercentileRadar({ players, metrics }: { players: Player[]; metri
   const polygon = (radius: (index: number) => number) => metrics.map((_,index)=>point(index,radius(index)).join(',')).join(' ');
   if (!series.length) return <p>Select a complete profile to display radar geometry.</p>;
   return <figure className="pa-radar">
-    <svg role="img" aria-label={`Fixed-reference percentile radar for ${series.map(player=>player.name).join(', ')}`} viewBox="0 0 420 270">
+    <svg role="img" aria-label={`Fixed-reference percentile radar for ${series.map(player=>player.name).join(', ')}`} viewBox="22 8 390 248">
       {[25,50,75,100].map(radius=><polygon key={radius} points={polygon(()=>radius)} fill="none" stroke="#cbd5e1"/>)}
       {metrics.map((metric,index)=>{
         const [x,y] = point(index,120), [endX,endY] = point(index,100);

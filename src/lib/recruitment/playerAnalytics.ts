@@ -7,20 +7,20 @@ export const profilePath = studyPath + '/profile';
 export const comparisonPath = studyPath + '/comparison';
 
 export const metricDefinitions: Record<HistoricalMetric, string> = {
-  npg90: 'Goals excluding penalties and own goals per 90 regulation minutes.',
-  np_shots90: 'Non-penalty shots, including direct free-kick attempts and scoring corners, per 90.',
-  sot90: 'Shots with a goal or an in-goal destination tag, including penalties, per 90.',
-  key_passes90: 'Events carrying Wyscout key-pass tag 302 per 90.',
-  progressive90: 'Completed passes advancing at least ten points on the attacking-direction 0–100 pitch axis per 90.',
-  completion_pct: 'Completed event-type 8 passes divided by all such attempts, times 100.',
-  interceptions90: 'Events carrying Wyscout interception tag 1401 per 90.',
+  npg90: 'Attributed non-penalty goals excluding own goals and goalkeeper mirror events.',
+  np_shots90: 'Attributed non-penalty shots, direct free-kick shots and goal-tagged corners, excluding own goals.',
+  sot90: 'Attributed shots on target by goal tag or in-goal location; includes penalties.',
+  key_passes90: 'Attributed events tagged 302, counted once per event.',
+  progressive90: 'Attributed completed open-play passes moving at least 10 points forward on the provider x-axis.',
+  completion_pct: 'Provider-tagged completed event-type 8 passes as a share of event-type 8 attempts.',
+  interceptions90: 'Attributed events tagged 1401 across event types.',
 };
 
 export const presetDetails: Record<AnalyticsState['preset'], {label: string; metrics: HistoricalMetric[]; scope?: string}> = {
   overview: {label:'Overview',metrics:['npg90','key_passes90','progressive90']},
   scoring: {label:'Scoring',metrics:['npg90','np_shots90','sot90'],scope:'Shots on target include penalties.'},
   creation: {label:'Creation',metrics:['key_passes90'],scope:'Creation coverage is limited to tagged key passes.'},
-  progression: {label:'Progression',metrics:['progressive90','completion_pct'],scope:'Progression covers completed forward-progress passes. Completion includes all event-type 8 passes.'},
+  progression: {label:'Progression',metrics:['progressive90','completion_pct'],scope:'Progression covers completed forward-progress passes from open play. Completion includes all event-type 8 passes.'},
   defending: {label:'Defending',metrics:['interceptions90'],scope:'Defensive coverage is limited to tagged interceptions.'},
   custom: {label:'Custom',metrics:[]},
 };

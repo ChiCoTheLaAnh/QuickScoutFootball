@@ -46,7 +46,9 @@
 .pa-metric-list dd {margin:0}
 .pa-metric-list details p {font-weight:400;color:var(--v5-muted)}
 .pa-profile-head p,.pa-profile-content p,.pa-comparison-section p {margin:6px 0 10px}
-.pa-profile-head h1 {margin:8px 0}
+.pa-profile-head .v5-identity {margin-top:8px}
+.pa-profile-head .v5-initials {width:42px;height:42px}
+.pa-profile-head h1 {margin:0 0 4px}
 .pa-tabs {display:flex;gap:6px;flex-wrap:wrap;padding:7px}
 .pa-tabs a {padding:7px 10px;border-radius:5px;font-weight:650;text-decoration:none}
 .pa-tabs a[aria-current] {background:var(--v5-selected);color:var(--v5-link)}
@@ -58,11 +60,15 @@
 .pa-selected {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;list-style:none;padding:0;margin:10px 0 0}
 .pa-selected li {display:grid;gap:4px;align-content:start;border:1px solid var(--v5-border);padding:8px;border-radius:6px;min-width:0}
 .pa-selected button {justify-self:start}
-.pa-radar {margin:4px 0;max-width:590px}
-.pa-radar>svg {display:block;width:100%;max-height:330px}
+.pa-comparison-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.pa-radar {margin:4px auto;max-width:360px}
+.pa-radar>svg {display:block;width:100%;max-height:220px}
 .pa-radar ul {list-style:none;padding:0;display:flex;gap:4px 14px;flex-wrap:wrap}
 .pa-radar li {display:flex;align-items:center;gap:5px}
 .pa-pair-table td {min-width:132px}
+@media(min-width:1200px){
+  .pa-comparison-grid {grid-template-columns:minmax(0,1fr) minmax(0,2.55fr)}
+}
 @media(max-width:850px){
   .pa-explorer-layout[data-inspecting=true] {grid-template-columns:minmax(0,1fr)}
   .pa-inspector {grid-row:1;position:static}
@@ -71,5 +77,6 @@
   .pa-tools label:has(input[type=search]) {width:100%}
   .pa-profile-summary {grid-template-columns:1fr;gap:12px}
   .pa-table tbody th {min-width:140px}
+  .pa-selected {grid-template-columns:repeat(2,minmax(0,1fr))}
   .pa-radar li {font-size:.8rem}
 }

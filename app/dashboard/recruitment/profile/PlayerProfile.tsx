@@ -28,8 +28,7 @@ export function PlayerProfile({ study }: { study: Study }) {
   return <main className="v5-overview pa-workspace">
     <header className="v5-surface pa-profile-head">
       <Link href={explorer}>← Player Explorer</Link>
-      <h1>{player.name}</h1>
-      <PlayerIdentity player={player}/>
+      <PlayerIdentity player={player} heading/>
       <p>{formatValue(player.minutes)} minutes · {player.starts} starts · {observed.length}/{study.metrics.length} measurements observed</p>
     </header>
     <nav className="v5-surface pa-tabs" aria-label="Profile sections">

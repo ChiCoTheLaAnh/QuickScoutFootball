@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { readAnalyticsState, writeAnalyticsState } from './analyticsState';
-import { sortPlayers } from './playerAnalytics';
+import registry from '../../../research/statistical-foundation/wyscout-registry.v1.json';
+import { metricDefinitions, sortPlayers } from './playerAnalytics';
 import { loadStudy } from './wyscout';
 
 it('round trips player analytics and discards invalid or excess selection', () => {
@@ -16,4 +17,13 @@ it('puts unavailable measurements last in both directions and breaks ties by ide
   const sample = [3,2,1,4].map(id => ({...p, id, values:{...p.values,npg90:id === 4 ? null : id === 3 ? 0 : 1}}));
   expect(sortPlayers(sample,{metric:'npg90',mode:'raw',direction:'asc'}).map(p=>p.id)).toEqual([3,1,2,4]);
   expect(sortPlayers(sample,{metric:'npg90',mode:'raw',direction:'desc'}).map(p=>p.id)).toEqual([1,2,3,4]);
+});
+
+
+it('uses the validated Wyscout definitions for all seven published measurements', () => {
+  const entries = Object.entries(metricDefinitions).map(([key,definition]) =>
+    [`wyscout2017.${key}.v1`, definition]);
+  expect(Object.fromEntries(entries)).toEqual(
+    Object.fromEntries(registry.metrics.map(metric=>[metric.id, metric.definition])),
+  );
 });

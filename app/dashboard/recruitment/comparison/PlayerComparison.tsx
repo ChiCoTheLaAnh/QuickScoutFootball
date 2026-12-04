@@ -50,7 +50,7 @@ export function PlayerComparison({ study }: {study:Study}) {
       {!selected.length && <p>Add up to five historical players here or from Explorer.</p>}
     </section>
 
-    {selected.length>0 && <>
+    {selected.length>0 && <div className="pa-comparison-grid">
       <section className="v5-surface pa-comparison-section" aria-label="Percentile profile">
         <h2>Percentile profile</h2>
         <p>Up to three complete profiles. Axes use the published reference percentiles.</p>
@@ -72,7 +72,7 @@ export function PlayerComparison({ study }: {study:Study}) {
               {selected.map(player=><td key={player.id}><Measurement player={player} metric={metric} reference={player.id===reference?.id?undefined:reference}/></td>)}</tr>)}</tbody></table>
         </div>
       </section>
-    </>}
+    </div>}
     <StudyAttribution/>
   </main>;
 }
