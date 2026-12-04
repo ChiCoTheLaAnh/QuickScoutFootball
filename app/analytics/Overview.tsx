@@ -67,7 +67,7 @@ export function Overview({ study }: { study: Study }) {
     if (next.toString() !== search) window.history.pushState(null, '', '/?' + next.toString());
   }
 
-  const profile = (player: number) => analyticsHref(studyPath, state, { player, tab: 'statistics' });
+  const profile = (player: number) => analyticsHref(studyPath + '/profile', { ...state, section:'performance' }, { player });
 
   return <main className="v5-overview">
     <header className="v5-overview-heading">

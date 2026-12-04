@@ -2,6 +2,7 @@
 
 import { hasCustomCandidateFilters, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 
+import { metricDefinitions as definitions } from '@/src/lib/recruitment/playerAnalytics';
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {useSearchParams} from 'next/navigation';
@@ -10,15 +11,6 @@ import type {Study,Player,Agreement} from '@/src/lib/recruitment/wyscout';
 const methods={category:'Category-weighted distance',npg:'Non-penalty goals /90',attack:'Attacking-output distance',euclidean:'Standardized Euclidean',cosine:'Cosine distance'};
 type Method=keyof typeof methods;
 const tabs=['Overview','Statistical Profile','Comparison'] as const;
-const definitions={
-  npg90:'Goals excluding penalties and own goals per 90 regulation minutes.',
-  np_shots90:'Non-penalty shots, including direct free-kick attempts and scoring corners, per 90.',
-  sot90:'Shots with a goal or an in-goal destination tag, including penalties, per 90.',
-  key_passes90:'Events carrying Wyscout key-pass tag 302 per 90.',
-  progressive90:'Completed passes advancing at least ten points on the attacking-direction 0–100 pitch axis per 90.',
-  completion_pct:'Completed event-type 8 passes divided by all such attempts, times 100.',
-  interceptions90:'Events carrying Wyscout interception tag 1401 per 90.',
-};
 const fmt=(v:number|null|undefined,d=2)=> v==null?'Unavailable':v.toFixed(d);
 const clubs=(p:Player)=>p.clubs.map(c=>c.name).join(' / ');
 const methodName=(s:string)=>methods[s as Method]??(s==='pca'?'Exploratory PCA':s);

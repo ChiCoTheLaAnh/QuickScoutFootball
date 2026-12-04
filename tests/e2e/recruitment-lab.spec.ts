@@ -17,7 +17,7 @@ for (const width of [390, 768, 1440]) {
     await expect(selectedRow).toContainText(String(selected.values.sot90));
     await expect(table.getByRole('row').filter({hasText:'R. Sterling'})).toContainText(/unavailable|missing/i);
     await page.getByRole('button', {name:'Distribution',exact:true}).click();
-    await page.getByLabel('Distribution metric').selectOption('npg90');
+    await expect(page.getByRole('combobox',{name:'Distribution metric'})).toHaveValue('npg90');
     await expect(page.getByText(/151 contributing · 1 omitted/)).toBeVisible();
     const bins = page.getByRole('button', {name:/to .+, [0-9]+ players/});
     await expect(bins).toHaveCount(10);

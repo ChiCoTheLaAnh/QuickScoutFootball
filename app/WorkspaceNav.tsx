@@ -18,8 +18,8 @@ export function WorkspaceNav() {
   const area = methods ? 'Resources' : recruitment ? 'Recruitment' : 'Analytics';
   const sections = [
     { name:'Overview', href:analyticsHref('/',state), active:path==='/' },
-    { name:'Player Explorer', href:analyticsHref(study+'/explorer',state), active:path===study+'/explorer' },
-    { name:'Comparison', href:analyticsHref(study,state,{tab:'comparison'}), active:path===study && tab==='comparison' && !methods && !demo },
+    { name:'Player Explorer', href:analyticsHref(study+'/explorer',state), active:path===study+'/explorer' || path===study+'/profile' },
+    { name:'Comparison', href:analyticsHref(study+'/comparison',state), active:path===study+'/comparison' || (path===study && tab==='comparison' && !methods && !demo) },
     { name:'Similarity', href:analyticsHref(study,state), active:path===study && !tab && !methods && !demo },
     { name:'Data Lab', href:analyticsHref(study+'/lab',state), active:path===study+'/lab' },
   ];

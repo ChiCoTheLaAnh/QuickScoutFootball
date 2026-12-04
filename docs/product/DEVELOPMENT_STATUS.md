@@ -1,6 +1,6 @@
 # QuickScout V5 development status
 
-December 4, 2026. PR #16 is integrated into GitHub main. The independent review accepted the core Phase 8.3A Overview and production shell at PR #17 head `26289b66aa089d1ee5e6cb53f728fc561d04bbdf` after CI run 47359358066. PR #17 remains in review with candidate filter transparency and state contract corrections. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
+December 4, 2026. PR #17 integrated into GitHub main at `d84cb742e1b86b9c81efc07ee4d79db45d381324` after CI run 47408597750 passed on the deployment safeguard commit. The production alias stayed on deployment `dpl_7VawDj9q8pjZXMVAhe7qKG13G97e`. PR #18 uses the new integration baseline and awaits independent review and separate merge approval. The [recovery record](V5_BASELINE_RECOVERY.md) pins the GitHub baseline and verification evidence. The [master plan](QUICKSCOUT_V5_MASTER_PLAN.md) is the source of scope and order for V5.
 
 ## Verified baseline
 
@@ -16,12 +16,12 @@ December 4, 2026. PR #16 is integrated into GitHub main. The independent review 
 
 ## Open gates
 
-1. **Review** the Phase 8.3A integration corrections before merge. Phases 8.0 through 8.2B are merged. The older Cloud workspace is unavailable. GitHub main is the integration baseline.
+1. **Review** the synchronized Phase 8.3B draft before merge. Phases 8.0 through 8.3A are integrated. GitHub main is the integration baseline. Production releases require separate owner authorization.
 2. **Performance data** feasibility is documented. Historical open data was sampled. Modern Premier League feed completeness and publication rights still require an entitled sample and written scope. API-Football Pro is the conditional first pilot tier.
 3. **Transfer fees** were evaluated in parallel. No licensed training population, verified fee semantics or prediction publication rights are established. V5 scouting can proceed with valuation unavailable.
 4. **Recruitment outcomes** need independent testing. Existing test results establish software behavior and reproducible statistics. The first evaluation will measure unassisted brief-to-shortlist completion and shortlist relevance.
 
-Local-only commitments and untracked research remain in the original checkout. The audit carries forward public baseline artifacts, documentation and sanitized screenshots. Provider purchases, training and deployment remain separate from the Phase 8.3A review.
+Local-only commitments and untracked research remain in the original checkout. The audit carries forward public baseline artifacts, documentation and sanitized screenshots. Provider purchases, training and deployment remain separate from the Phase 8.3B review.
 
 [Phase 8.1 provider comparison, empirical findings and purchase gates](../data/V5_PROVIDER_FEASIBILITY.md).
 
@@ -34,3 +34,5 @@ Phase 8.2B integrated PR #16 around the approved analytics-first hybrid. Overvie
 The final Phase 8.2B review establishes Football-native Analytics, makes Similarity candidate filters explicit and resettable, and adds tick labels to the shared scatter. The Phase 8.3 sequence separates essential production work from optional visual enhancements. [Production implementation plan](V5_PHASE_8_3_PLAN.md)
 
 Phase 8.3A makes Overview the root screen, adds the scoped Cobalt light shell and carries historical measurement state between routes. The verified public release supplies all observations. Phase 8.3B covers visual refinements, multi-metric Explorer, richer player profiles and comparison. [Implementation and validation](V5_PHASE_8_3A_OVERVIEW.md)
+
+Phase 8.3B adds the multi-metric Explorer, contextual Quick Inspector, hybrid profile and five-player comparison in the approved Football-native Analytics design. [Player Analytics implementation, state contract and evidence](V5_PHASE_8_3B_PLAYER_ANALYTICS.md).
