@@ -23,6 +23,8 @@ export interface AnalyticsState {
   metric: HistoricalMetric;
   x: HistoricalMetric;
   y: HistoricalMetric;
+  labView: 'scatter' | 'distribution';
+  labCustom: boolean;
   preset: typeof presets[number];
   columns: HistoricalMetric[];
   display: typeof displayModes[number];
@@ -32,7 +34,7 @@ export interface AnalyticsState {
   section: typeof profileSections[number];
 }
 
-const keys = ['av', 'league', 'club', 'q', 'minMinutes', 'minWideShare', 'completeOnly', 'player', 'compare', 'metric', 'x', 'y', 'preset', 'columns', 'display', 'metricSort', 'players', 'reference', 'section'];
+const keys = ['av', 'league', 'club', 'q', 'minMinutes', 'minWideShare', 'completeOnly', 'player', 'compare', 'metric', 'x', 'y', 'labView', 'labCustom', 'preset', 'columns', 'display', 'metricSort', 'players', 'reference', 'section'];
 export function hasAnalyticsState(params: URLSearchParams) {
   return keys.some(key => params.has(key));
 }
@@ -64,6 +66,8 @@ export function readAnalyticsState(input: URLSearchParams): AnalyticsState {
     filters: readCohortFilters(params), query: normalizeCandidateQuery(params.get('q') ?? '').slice(0, 100).trimEnd(),
     player, compare: compare === player ? null : compare, metric: metric(params.get('metric'), 'npg90'),
     x, y: x === y ? x === 'npg90' ? 'np_shots90' : 'npg90' : y,
+    labView: params.get('labView') === 'distribution' || params.get('view') === 'distribution' ? 'distribution' : 'scatter',
+    labCustom: params.get('labCustom') === '1',
     preset: presets.find(value => value === params.get('preset')) ?? 'overview',
     columns: [...new Set((params.get('columns') ?? '').split(',')
       .map(key => historicalMetrics.find(item => item === key)).filter(key => key !== undefined))],
@@ -90,6 +94,8 @@ export function writeAnalyticsState(state: AnalyticsState) {
   params.set('metric', metric);
   params.set('x', x);
   params.set('y', y);
+  if (state.labView === 'distribution') params.set('labView', state.labView);
+  if (state.labCustom) params.set('labCustom', '1');
   if (state.preset !== 'overview') params.set('preset', state.preset);
   if (state.columns.length) params.set('columns', state.columns.join(','));
   if (state.display !== 'both') params.set('display', state.display);

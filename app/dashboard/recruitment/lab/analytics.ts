@@ -27,3 +27,12 @@ export function histogram(reference: Player[], filtered: Player[], metric: Metri
   }
   return bins;
 }
+
+export function axisReference(reference: Player[], key: MetricKey) {
+  const observed = reference.flatMap(player => player.values[key] ?? []).sort((a, b) => a - b);
+  const count = observed.length;
+  return {
+    max: Math.max(1, Math.ceil(observed.at(-1) ?? 0)),
+    median: count ? (observed[Math.floor((count - 1) / 2)] + observed[Math.floor(count / 2)]) / 2 : null,
+  };
+}
