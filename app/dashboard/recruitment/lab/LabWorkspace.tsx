@@ -1,122 +1,154 @@
 'use client';
 
-import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import Link from 'next/link';
+import { Measurement, type Metric } from '@/app/analytics/Measurements';
+import { usePlayerAnalytics } from '@/app/analytics/usePlayerAnalytics';
+import { analyticsHref, hasCustomCandidateFilters, maxComparisonPlayers, type HistoricalMetric } from '@/src/lib/recruitment/analyticsState';
+import { defaultCohortFilters, filterCohort } from '@/src/lib/recruitment/cohort';
+import { comparisonPath, formatValue, profilePath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import type { Study } from '@/src/lib/recruitment/wyscout';
 import StudyAttribution from '../StudyAttribution';
-import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
-import type { Player, Study } from '@/src/lib/recruitment/wyscout';
-import { defaultCohortFilters, filterCohort, readCohortFilters, writeCohortFilters } from '@/src/lib/recruitment/cohort';
 import { CohortFilterControls } from '../explorer/CohortFilters';
-import { histogram, scatterRows, type MetricKey } from './analytics';
+import { LabDistribution, LabScatter, metricLabel } from './LabCharts';
+import { labPurposes } from './purposes';
 
-type Metric = Study['metrics'][number];
-const label = (m: Metric) => m.label + (m.unit === '%' ? ' (%)' : ' /90');
-const number = (n: number | null) => n === null ? 'Unavailable' : String(n);
-
-function MetricSelect({title, metric, metrics, onChange}: {title:string, metric:Metric, metrics:Metric[], onChange:(v:string)=>void}) {
-  return <label>{title}<select value={metric.key} onChange={e => onChange(e.target.value)}>
-    {metrics.map(m => <option key={m.key} value={m.key}>{label(m)}</option>)}
-  </select></label>;
-}
-
-function Scatter({data, players, x, y, selected, compare, inspect}: {
-  data:Study, players:Player[], x:Metric, y:Metric, selected:number, compare:number, inspect:(p:Player)=>void
+function MetricSelect({ title, metric, metrics, onChange }: {
+  title: string; metric: Metric; metrics: Metric[]; onChange: (key: HistoricalMetric) => void;
 }) {
-  const rows = scatterRows(players,x.key,y.key).sort((a,b) =>
-    Number([selected,compare,data.targetId].includes(a.player.id)) - Number([selected,compare,data.targetId].includes(b.player.id)));
-  const upper = (key: MetricKey) => Math.ceil(Math.max(...data.profiles.map(p => p.values[key] ?? 0)));
-  const xMax = upper(x.key), yMax = upper(y.key);
-  return <div className="lab-plot"><div className="lab-axis-y">{label(y)}</div>
-    <div className="lab-grid">{[0,1,2,3,4].map(i => <div key={i} className="lab-grid-line" style={{bottom:i*25+'%'}}><span>{+(yMax*i/4).toFixed(2)}</span></div>)}
-    {[0,1,2,3,4].map(i => <div key={i} className="lab-grid-v" style={{left:i*25+'%'}}><span>{+(xMax*i/4).toFixed(2)}</span></div>)}
-    {rows.map(({player:p,x:px,y:py}) => <button key={p.id} className={'lab-point '+[(p.id===selected?'selected':''),(p.id===compare?'comparison':''),(p.id===data.targetId?'target':'')].join(' ')}
-      style={{left:100*px/xMax+'%',bottom:100*py/yMax+'%'}} onClick={()=>inspect(p)} onFocus={()=>inspect(p)}
-      title={p.name+' · '+number(px)+' / '+number(py)} aria-label={p.name+', '+label(x)+' '+px+', '+label(y)+' '+py}/>)}</div>
-    <div className="lab-axis-x">{label(x)}</div></div>;
+  return <label>{title}
+    <select value={metric.key} onChange={event => onChange(event.target.value as HistoricalMetric)}>
+      {metrics.map(item => <option key={item.key} value={item.key}>{metricLabel(item)}</option>)}
+    </select>
+  </label>;
 }
 
-export default function LabWorkspace({data}:{data:Study}) {
-  const search = useSearchParams();
-  const params = new URLSearchParams(search.toString());
-  const filters = readCohortFilters(params);
-  const carriedSearch = readAnalyticsState(params).query;
-  const players = filterCohort(data.profiles, filters);
-  const sorted = [...data.profiles].sort((a,b)=>a.name.localeCompare(b.name));
-  const selected = data.profiles.find(p=>String(p.id)===params.get('player')) ?? data.profiles.find(p=>p.ranks?.category===1)!;
-  const compare = data.profiles.find(p=>String(p.id)===params.get('compare')) ?? data.profiles.find(p=>p.id===data.targetId)!;
-  const metric = (param:string, fallback:MetricKey) => data.metrics.find(m=>m.key===params.get(param)) ?? data.metrics.find(m=>m.key===fallback)!;
-  const x = metric('x','np_shots90');
-  const requestedY = metric('y','npg90');
-  const y = requestedY.key === x.key ? data.metrics.find(m=>m.key===(x.key==='npg90'?'np_shots90':'npg90'))! : requestedY;
-  const measure = metric('metric','npg90');
-  const activeFilters = (Object.keys(filters) as (keyof typeof filters)[]).filter(key=>filters[key]!==defaultCohortFilters[key]).length;
-  const distribution = params.get('view')==='distribution';
-  const bins = histogram(data.profiles,players,measure.key);
-  const [inspection,setInspection] = useState<{id:number,search:string}|null>(null);
-  const [binChoice,chooseBin] = useState<{index:number,search:string}|null>(null);
-  const inspected = inspection?.search===search.toString() ? data.profiles.find(p=>p.id===inspection.id)! : selected;
-  const binIndex = binChoice?.search===search.toString() ? binChoice.index : null;
-  const inspect = (p:Player) => setInspection({id:p.id,search:search.toString()});
-  const contributing = distribution ? bins.reduce((n,b)=>n+b.players.length,0) : scatterRows(players,x.key,y.key).length;
-  const omitted = players.length-contributing;
-  function navigate(next:URLSearchParams) {
-    const query = next.toString();
-    if (query !== window.location.search.slice(1)) window.history.replaceState(null,'',window.location.pathname+(query?'?'+query:''));
+export default function LabWorkspace({ data }: { data: Study }) {
+  const { state, update } = usePlayerAnalytics(data.profiles);
+  const { filters, query } = state;
+  const distribution = state.labView === 'distribution';
+  const filtered = hasCustomCandidateFilters(state);
+  const players = filterCohort(data.profiles, filters, query);
+  const matching = new Set(players.map(player => player.id));
+  const selected = data.profiles.find(player => player.id === state.player);
+  const inComparison = selected !== undefined && state.players.includes(selected.id);
+  const comparisonFull = state.players.length >= maxComparisonPlayers;
+
+  const getMetric = (key: HistoricalMetric) => data.metrics.find(metric => metric.key === key)!;
+  const x = getMetric(state.x);
+  const y = getMetric(state.y);
+  const measure = getMetric(state.metric);
+  const axisMetrics = [x, y];
+  const viewMetrics = distribution ? [measure] : axisMetrics;
+  const observed = players.filter(player => viewMetrics.every(metric => player.values[metric.key] !== null)).length;
+  const purpose = state.labCustom ? undefined : labPurposes.find(item => item.x === x.key && item.y === y.key);
+  const activeFilters = [
+    query && 'Search “' + query + '”',
+    filters.league,
+    filters.club,
+    filters.minMinutes !== defaultCohortFilters.minMinutes && '≥ ' + formatValue(filters.minMinutes) + ' minutes',
+    filters.minWideShare !== defaultCohortFilters.minWideShare && '≥ ' + formatValue(filters.minWideShare) + '% wide share',
+    filters.completeOnly && 'Complete observations only',
+  ].filter(Boolean);
+  const profile = (player: number) => analyticsHref(profilePath, { ...state, section: 'performance' }, { player });
+
+  function changePurpose(id: string) {
+    const choice = labPurposes.find(item => item.id === id);
+    update(choice ? { x: choice.x, y: choice.y, labCustom: false } : { labCustom: true });
   }
-  function update(key:string,value:string) {
-    const next=new URLSearchParams(window.location.search);
-    if (key==='x' && value===y.key) next.set('y',x.key);
-    if (key==='y' && value===x.key) next.set('x',y.key);
-    next.set(key,value);
-    navigate(next);
+
+  function changeAxis(axis: 'x' | 'y', key: HistoricalMetric) {
+    if (axis === 'x') update({ x: key, y: key === state.y ? state.x : state.y, labCustom: true });
+    else update({ x: key === state.x ? state.y : state.x, y: key, labCustom: true });
   }
-  function reportLink(p: Player) {
-    return analyticsHref('/dashboard/recruitment',readAnalyticsState(params),{player:p.id});
-  }
-  const measurementKeys = distribution ? [measure] : x.key===y.key ? [x] : [x,y];
-  const maxCount = Math.max(1,...bins.map(b=>b.players.length));
-  return <main className="qs-lab"><header className="lab-heading"><div className="lab-kicker">Wyscout / Big Five · 2017/18</div>
-    <h1>Data Lab</h1><p>Explore how players compare across the released Salah study cohort.</p></header>
-    {carriedSearch && <p>Player and club search is carried back to Overview and Explorer. Data Lab uses the cohort controls below.</p>}
-    <div className="lab-toolbar"><div className="lab-modes" aria-label="Chart type">{['Scatter','Distribution'].map((v,i)=>
-      <button key={v} aria-pressed={distribution===Boolean(i)} onClick={()=>update('view',v.toLowerCase())}>{v}</button>)}</div>
-    <details className="lab-filters"><summary>Cohort filters{activeFilters>0 ? ` (${activeFilters})` : ''}</summary><CohortFilterControls players={data.profiles} filters={filters} onChange={f=>{
-      const next = new URLSearchParams(window.location.search);
-      writeCohortFilters(next,f); navigate(next);
-    }}/>
-      {activeFilters > 0 && <button type="button" onClick={() => {
-        const next = new URLSearchParams(window.location.search);
-        navigate(writeCohortFilters(next, defaultCohortFilters));
-      }}>Reset filters</button>}
-    </details></div>
-    <div className="lab-layout"><section className="lab-card lab-chart"><div className="lab-card-head">
-      <h2>{distribution?'Metric distribution':'Player scatter'}</h2><p aria-live="polite">{contributing} contributing · {omitted} omitted · {players.length} filtered of {data.referenceSize} released</p></div>
-      <div className="lab-axis-controls">{distribution ? <MetricSelect title="Distribution metric" metric={measure} metrics={data.metrics} onChange={v=>update('metric',v)}/> : <>
-        <MetricSelect title="X-axis" metric={x} metrics={data.metrics} onChange={v=>update('x',v)}/>
-        <MetricSelect title="Y-axis" metric={y} metrics={data.metrics} onChange={v=>update('y',v)}/></>}</div>
-      {distribution ? <><div className="lab-hist-title">Players per bin</div><div className="lab-hist">{bins.map((b,i)=>{
-        const hasSelected=b.players.some(p=>p.id===selected.id), hasCompare=b.players.some(p=>p.id===compare.id), hasTarget=b.players.some(p=>p.id===data.targetId);
-        return <button key={i} aria-label={b.low+' to '+b.high+', '+b.players.length+' players'+(hasSelected?', includes selected player':'')+(hasCompare?', includes comparison player':'')+(hasTarget?', includes Salah':'')} aria-pressed={binIndex===i}
-          onClick={()=>chooseBin({index:i,search:search.toString()})}>
-          <span className={'lab-bar '+(hasSelected?'selected ':'')+(hasCompare?'comparison ':'')+(hasTarget?'target':'')} style={{height:(b.players.length/maxCount*77)+'%'}}><b>{b.players.length}</b></span>
-          <span className="lab-bin-label">{b.low.toFixed(1)}</span></button>;
-      })}</div><div className="lab-axis-x">{label(measure)} · bin lower bound</div>
-      {binIndex!==null&&<div className="lab-bin-detail" aria-live="polite">Bin {binIndex+1} · {bins[binIndex].low} ≤ value {binIndex===9?'≤':'<'} {bins[binIndex].high} · {bins[binIndex].players.length} players</div>}</> :
-      <Scatter data={data} players={players} x={x} y={y} selected={selected.id} compare={compare.id} inspect={inspect}/>}
-      <div className="lab-legend"><span><i/>Cohort</span><span><i/>Selected · {selected.name}</span>{compare.id!==data.targetId&&<span className="lab-compare-key"><i/>Comparison · {compare.name}</span>}<span className="lab-target-key"><i/>Target · Mohamed Salah</span></div>
-      {contributing===0&&<p className="lab-bin-detail">No profiles have the required measurements for these filters.</p>}
-    </section>
-    <aside className="lab-card lab-inspector"><h2>Player inspection</h2>
-      {([[selected,'Selected player','player'],[compare,'Comparison player','compare']] as const).map(([p,title,key])=>
-        <label key={String(key)}>{String(title)}<select value={p.id} onChange={e=>update(String(key),e.target.value)}>{sorted.map(v=><option key={v.id} value={v.id}>{v.name}</option>)}</select></label>)}
-      <div className="lab-readout" aria-live="polite"><h3>{inspected.name}</h3><p>{inspected.clubs.map(c=>c.name).join(' / ')} · {inspected.minutes.toLocaleString('en-US')} min</p>
-        {!players.some(v=>v.id===inspected.id)&&<p>Outside current filters</p>}
-        <dl>{measurementKeys.map(m=><div key={m.key}><dt>{label(m)}</dt><dd>{number(inspected.values[m.key])}</dd></div>)}</dl>
-        <Link href={reportLink(inspected)}>Open scouting report <span aria-hidden="true">↗</span></Link>
-      </div></aside></div>
-    <details className="lab-card lab-table"><summary>Player data table <span>{players.length} profiles</span></summary><div><table><thead><tr><th>Player</th>{measurementKeys.map(m=><th key={m.key}>{label(m)}</th>)}</tr></thead><tbody>
-      {players.map(p=><tr key={p.id}><th><Link href={reportLink(p)}>{p.name}</Link></th>{measurementKeys.map(m=><td key={m.key}>{number(p.values[m.key])}</td>)}</tr>)}</tbody></table></div></details>
-    <StudyAttribution/>
+
+  return <main className="qs-lab">
+    <header className="lab-heading">
+      <p className="v5-kicker">Wyscout · Big Five · 2017/18</p>
+      <h1>Data Lab</h1>
+      <p>{data.referenceSize} historical wide forwards in the fixed reference cohort</p>
+    </header>
+
+    <div className="lab-toolbar">
+      <div className="lab-modes" role="group" aria-label="Analytical view">
+        <button type="button" aria-pressed={!distribution} onClick={() => update({ labView: 'scatter' })}>Scatter</button>
+        <button type="button" aria-pressed={distribution} onClick={() => update({ labView: 'distribution' })}>Distribution</button>
+      </div>
+      <details className="lab-filters">
+        <summary>Candidate filters</summary>
+        <form className="lab-search" onSubmit={event => {
+          event.preventDefault();
+          update({ query: String(new FormData(event.currentTarget).get('query') ?? '').trim().replace(/\s+/g, ' ') });
+        }}>
+          <label>Search players or clubs<input key={query} name="query" type="search" defaultValue={query} maxLength={100} /></label>
+          <button type="submit">Apply search</button>
+        </form>
+        <CohortFilterControls players={data.profiles} filters={filters} onChange={next => update({ filters: next })} />
+      </details>
+      {filtered && <div className="v5-candidate-filters">
+        <ul aria-label="Active candidate filters">{activeFilters.map(filter => <li key={String(filter)}>{filter}</li>)}</ul>
+        <button type="button" onClick={() => update({ filters: defaultCohortFilters, query: '' })}>Reset filters</button>
+      </div>}
+    </div>
+
+    <div className="lab-layout">
+      <section className="v5-surface lab-chart" aria-label={distribution ? 'Metric distribution' : 'Player scatter'}>
+        {distribution ? <h2>Metric distribution</h2> : <>
+          <label>Analytical purpose<select value={purpose?.id ?? 'custom'} onChange={event => changePurpose(event.target.value)}>
+            {labPurposes.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            <option value="custom">Custom</option>
+          </select></label>
+          <h2>{purpose?.question ?? 'How do these two measurements vary across the cohort?'}</h2>
+          {purpose && <p>{purpose.interpretation}</p>}
+        </>}
+        <div className="lab-axis-controls">
+          {distribution ? <MetricSelect title="Distribution metric" metric={measure} metrics={data.metrics}
+            onChange={key => update({ metric: key })} /> : <>
+            <MetricSelect title="X-axis" metric={x} metrics={data.metrics} onChange={key => changeAxis('x', key)} />
+            <MetricSelect title="Y-axis" metric={y} metrics={data.metrics} onChange={key => changeAxis('y', key)} />
+          </>}
+        </div>
+        <p role="status">{players.length} matching · {observed} {distribution ? 'observed' : 'plotted'} · {players.length - observed} {distribution ? 'unavailable' : 'unplottable'}</p>
+        {players.length === 0 && <p>No candidates match these filters.</p>}
+        {distribution ? <LabDistribution key={measure.key} metric={measure} reference={data.profiles} matching={matching} filtered={filtered} />
+          : <LabScatter reference={data.profiles} x={x} y={y} matching={matching} filtered={filtered}
+            selected={selected?.id ?? null} inspect={player => update({ player })} />}
+      </section>
+
+      <aside id="lab-inspector" tabIndex={-1} className="v5-surface lab-inspector" aria-label="Player inspection">
+        <h2>Player inspection</h2>
+        {selected ? <div className="lab-readout">
+          <h3>{selected.name}</h3>
+          <p>{selected.clubs.map(club => club.name + ' · ' + club.league).join(' / ')}</p>
+          <p>{formatValue(selected.minutes)} minutes{matching.has(selected.id) ? '' : ' · Outside candidate filters'}</p>
+          <dl>{viewMetrics.map(metric => <div key={metric.key}>
+            <dt>{metricLabel(metric)} <small>Reference N = {metric.n}</small></dt>
+            <dd><Measurement player={selected} metric={metric} /></dd>
+          </div>)}</dl>
+          <div className="lab-actions">
+            <Link href={profile(selected.id)}>Open Player Profile</Link>
+            <button type="button" disabled={inComparison || comparisonFull}
+              onClick={() => update(toggleComparison(state, selected.id))}>
+              {inComparison ? 'Added to comparison' : 'Add to Comparison'}
+            </button>
+            {comparisonFull && !inComparison && <p>All {maxComparisonPlayers} comparison slots are in use.</p>}
+            {state.players.length > 0 && <Link href={analyticsHref(comparisonPath, state)}>Open Comparison ({state.players.length})</Link>}
+          </div>
+        </div> : <p>{distribution ? 'Choose a player from the observation table.' : 'Choose a point to inspect a player.'}</p>}
+      </aside>
+    </div>
+
+    <details className="v5-surface lab-table">
+      <summary>Player data table <span>{players.length} matching</span></summary>
+      <div><table>
+        <thead><tr><th scope="col">Player</th>{viewMetrics.map(metric => <th scope="col" key={metric.key}>{metricLabel(metric)}</th>)}</tr></thead>
+        <tbody>{players.map(player => <tr key={player.id}>
+          <th scope="row"><Link href={profile(player.id)}>{player.name}</Link>
+            <button type="button" className="lab-inspect" aria-label={'Inspect ' + player.name}
+              onClick={() => update({ player: player.id })}>Inspect</button></th>
+          {viewMetrics.map(metric => <td key={metric.key}>{formatValue(player.values[metric.key])}</td>)}
+        </tr>)}</tbody>
+      </table></div>
+    </details>
+    <StudyAttribution />
   </main>;
 }

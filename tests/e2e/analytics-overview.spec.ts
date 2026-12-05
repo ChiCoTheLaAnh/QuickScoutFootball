@@ -90,11 +90,11 @@ test('Explorer search and hidden filters survive navigation and reset only candi
   await expect(page.getByRole('combobox', { name: 'Leader metric' })).toHaveValue('interceptions90');
 });
 
-test('legacy routes carry candidate search while preserving their analytical scope', async ({ page }) => {
+test('Data Lab applies candidate search while the published study preserves its scope', async ({ page }) => {
   await page.goto('/?av=1&q=zzzz&league=France');
   await page.getByRole('link', { name: 'Open Data Lab →' }).click();
-  await expect(page.getByText(/Player and club search is carried back/)).toBeVisible();
-  await expect(page.getByText(/filtered of 152 released/)).toHaveText(/· [1-9][0-9]* filtered of 152 released/);
+  await expect(page.getByRole('status')).toHaveText('0 matching · 0 plotted · 0 unplottable');
+  await expect(page.locator('.lab-point')).toHaveCount(151);
   await page.getByRole('link', { name: 'Similarity', exact: true }).click();
   await expect(page.getByText(/This study uses the published Salah shortlist/)).toBeVisible();
   await expect(page.getByRole('searchbox')).toHaveValue('');

@@ -1,5 +1,9 @@
 # Project Status
 
+## V5 Phase 8.3C
+
+Phase 8.3C.1 Data Lab is an independent implementation milestone awaiting integration review. Phase 8.3C.2 Arbitrary-target Similarity Discovery requires statistical parity on the released data, ranking stability, and verified publication rights before implementation. Both milestones require their own CI and independent review. Merging either milestone does not authorize a production deployment.
+
 ## QuickScout V5
 
 Phase 8.2B is merged. Phase 8.3A introduces the light-first historical Overview at the root and shared analytical navigation. The legacy provider/seed recommender is available at `/recommender`. Review the Phase 8.3A draft before integration. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)

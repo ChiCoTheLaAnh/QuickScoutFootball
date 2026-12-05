@@ -217,5 +217,6 @@ Aligned with [README.md](README.md) provider integration plan.
 - [x] Phase 8.3A production shell and Overview implemented for independent review. [Validation and boundaries](docs/product/V5_PHASE_8_3A_OVERVIEW.md)
 - [x] Phase 8.3A review corrections for candidate filtering, filter transparency and analytical state regression coverage.
 - [x] Phase 8.3B Player Analytics implemented for independent review · multi-metric Explorer, Quick Inspector, hybrid profile and five-player comparison. [State and evidence](docs/product/V5_PHASE_8_3B_PLAYER_ANALYTICS.md)
-- [ ] Phase 8.3C Data Lab and Similarity · interactive analysis and published-fit evidence disclosure.
+- [ ] Phase 8.3C.1 Data Lab · guided scatter exploration, fixed reference context, optional distribution, and player handoffs. Implementation awaits integration review.
+- [ ] Phase 8.3C.2 Arbitrary-target Similarity Discovery · public historical cohort only, pending statistical parity, ranking stability, publication rights, and independent review. The published Salah study remains available.
 - [ ] Phase 8.3D Integration and Quality · cross-route, responsive, accessibility and release validation.

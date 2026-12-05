@@ -1,4 +1,5 @@
 import { expect, test } from './browser-checks';
+import { formatValue } from '../../src/lib/recruitment/playerAnalytics';
 import study from '../../research/wyscout2017/release/wyscout-salah-2017-18.v1.json';
 
 for (const width of [390, 768, 1440]) {
@@ -8,21 +9,23 @@ for (const width of [390, 768, 1440]) {
     await page.getByRole('combobox', {name:'X-axis', exact:true}).selectOption('npg90');
     await page.getByRole('combobox', {name:'Y-axis', exact:true}).selectOption('sot90');
     const selected = study.profiles.find(p => p.name === 'Cristiano Ronaldo')!;
-    await page.getByRole('combobox', {name:'Selected player', exact:true}).selectOption(String(selected.id));
-    await page.getByRole('combobox', {name:'Comparison player', exact:true}).selectOption('11066');
+    await page.getByRole('button', {name:/^Cristiano Ronaldo ·/}).press('Enter');
+    await expect(page.getByRole('heading',{name:selected.name})).toBeVisible();
     await page.locator('summary').filter({hasText:'Player data table'}).click();
     const table = page.getByRole('table');
     const selectedRow = table.getByRole('row').filter({hasText: selected.name});
-    await expect(selectedRow).toContainText(String(selected.values.npg90));
-    await expect(selectedRow).toContainText(String(selected.values.sot90));
+    await expect(selectedRow).toContainText(formatValue(selected.values.npg90));
+    await expect(selectedRow).toContainText(formatValue(selected.values.sot90));
     await expect(table.getByRole('row').filter({hasText:'R. Sterling'})).toContainText(/unavailable|missing/i);
     await page.getByRole('button', {name:'Distribution',exact:true}).click();
     await expect(page.getByRole('combobox',{name:'Distribution metric'})).toHaveValue('npg90');
-    await expect(page.getByText(/151 contributing · 1 omitted/)).toBeVisible();
-    const bins = page.getByRole('button', {name:/to .+, [0-9]+ players/});
+    await expect(page.getByRole('status')).toHaveText('152 matching · 151 observed · 1 unavailable');
+    const bins = page.getByRole('group', {name:'Fixed reference histogram'}).getByRole('button');
     await expect(bins).toHaveCount(10);
     await bins.first().press('Enter');
-    await expect(page.getByText(/Bin 1 ·/)).toBeVisible();
+    await expect(bins.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText(/≤ value/)).toBeVisible();
+    await expect(page.getByRole('heading',{name:selected.name})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
