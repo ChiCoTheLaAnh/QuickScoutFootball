@@ -6,7 +6,7 @@
   "syntheticSha256": "d0a279644b5a7026a693360ae9507b41b49d0a18f5a2db42af168f8ebc610d46",
   "metricKeys": ["npg90", "np_shots90", "sot90", "key_passes90", "progressive90", "completion_pct", "interceptions90"],
   "categories": ["scoring", "shooting", "shooting", "creation", "progression", "passing-efficiency", "defending"],
-  "releaseDimensionGroups": ["scoring", "shooting", "shooting", "creation", "progression", "passing-efficiency", "defending"],
+  "releaseDimensionGroups": ["Scoring", "Shooting", "Shooting", "Creation", "Forward passing", "Passing efficiency", "Defending"],
   "eligible": 152,
   "complete": 151,
   "minimumMinutes": 1200,
