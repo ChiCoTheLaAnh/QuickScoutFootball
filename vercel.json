@@ -6,7 +6,8 @@
       "main": false,
       "codex/v5-production-shell-overview": false,
       "codex/v5-player-analytics": false,
-      "codex/v5-data-lab": false
+      "codex/v5-data-lab": false,
+      "codex/v5-similarity-validation": false
     }
   }
 }

@@ -1,0 +1,20 @@
+{
+  "baseline": "27b119d0434d44ad3f440e0d8f623eed569d9501",
+  "releaseSha256": "08859017c024dd07261808506f801d704e63810b6d92bc7ba677cde5ea30a254",
+  "snapshotSha256": "dbb5a7d334c77e812f8162f3b7052b81eb83d11b7f8cef2f48871a263f6c8341",
+  "csvSha256": "6e37e395927a7550d87a4933ccc6713516b4625eb778ed9cbc2182ddff71af48",
+  "syntheticSha256": "d0a279644b5a7026a693360ae9507b41b49d0a18f5a2db42af168f8ebc610d46",
+  "metricKeys": ["npg90", "np_shots90", "sot90", "key_passes90", "progressive90", "completion_pct", "interceptions90"],
+  "categories": ["scoring", "shooting", "shooting", "creation", "progression", "passing-efficiency", "defending"],
+  "releaseDimensionGroups": ["scoring", "shooting", "shooting", "creation", "progression", "passing-efficiency", "defending"],
+  "eligible": 152,
+  "complete": 151,
+  "minimumMinutes": 1200,
+  "minimumOrigins": 100,
+  "minimumWideShare": 0.6,
+  "arithmeticTolerance": 1e-10,
+  "inputRoundingBound": 5e-7,
+  "publishedOutputRoundingBound": 5e-9,
+  "displayRank": "minimum rank for exact ties, numeric Wyscout ID orders tied rows",
+  "passCriteria": "Exact lineage, eligibility and ordered ranks. Same-input arithmetic within absolute or relative tolerance. Released versus research differences within the propagated input bound and published score/contribution rounding allowance. Report every rank movement and overlapping rounding interval without changing the tolerance or grouping near ties."
+}
