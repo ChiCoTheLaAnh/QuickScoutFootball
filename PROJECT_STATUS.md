@@ -2,7 +2,7 @@
 
 ## V5 Phase 8.3C
 
-Phase 8.3C.1 Data Lab is an independent implementation milestone awaiting integration review. Phase 8.3C.2 Arbitrary-target Similarity Discovery requires statistical parity on the released data, ranking stability, and verified publication rights before implementation. Both milestones require their own CI and independent review. Merging either milestone does not authorize a production deployment.
+Phase 8.3C.1 Data Lab is integrated through PR #19. Phase 8.3C.2A validation passed its published-cohort statistical and publication gates and awaits independent review. Phase 8.3C.2B implementation requires separate approval. Merging a milestone does not authorize a production deployment.
 
 ## QuickScout V5
 
