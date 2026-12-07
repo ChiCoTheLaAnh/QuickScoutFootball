@@ -8,7 +8,8 @@
       "codex/v5-player-analytics": false,
       "codex/v5-data-lab": false,
       "codex/v5-similarity-validation": false,
-      "codex/v5-similarity-discovery": false
+      "codex/v5-similarity-discovery": false,
+      "codex/v5-cross-route-quality": false
     }
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { RecruitmentHandoff } from '@/app/analytics/RecruitmentHandoff';
 import { hasCustomCandidateFilters, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 
 import { metricDefinitions as definitions } from '@/src/lib/recruitment/playerAnalytics';
@@ -119,7 +120,7 @@ export default function StudyWorkspace({data,hash}:{data:Study,hash:string}){
     return <>{m.label}: <strong>{fmt(p.values[m.key])}</strong> against Salah’s {fmt(target.values[m.key])} {m.unit}.</>;
   }
   return <main className="vthree" data-mobile-report={mobile}>
-    <header className="brief"><strong>Salah · Big Five 2017/18</strong><span>Retrospective similarity study · Wyscout</span><small><Link href={'?'+listParams.toString()} scroll={false}>Methods</Link> · <Link href="/dashboard/recruitment/v3">V3 simulation →</Link></small></header>
+    <header className="brief"><strong>Salah · Big Five 2017/18</strong><span>Retrospective similarity study · Wyscout</span><small><Link href={'?'+listParams.toString()} scroll={false}>Methods</Link> · <RecruitmentHandoff href="/dashboard/recruitment/v3">V3 simulation →</RecruitmentHandoff></small></header>
     {carriedFilters && <p>Overview and Explorer filters are carried in the link. This study uses the published Salah shortlist and its own search.</p>}
     <div className="layout"><aside className="study-controls"><h2>Shortlist</h2><label>Rank by <select value={method} onChange={e=>{update({method:e.target.value,sort:null,reverse:null})}}>{Object.entries(methods).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
     <p className="ranking-direction">{method==='npg'?'Higher scoring rates rank first.':'Lower distances indicate closer profiles.'}</p>

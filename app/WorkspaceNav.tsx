@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
+import { historicalStudyHref, readHistoricalStudyAnalyticsState } from '@/src/lib/recruitment/historicalStudyState';
 import './analytics/shell.css';
 
 const study = '/dashboard/recruitment';
@@ -10,16 +11,15 @@ const study = '/dashboard/recruitment';
 export function WorkspaceNav() {
   const path = usePathname();
   const search = useSearchParams();
-  const state = readAnalyticsState(new URLSearchParams(search.toString()));
-  const tab = search.get('tab');
-  const methods = search.get('view') === 'methods';
-  const demo = search.get('demo') === '1';
+  const params = new URLSearchParams(search);
+  const state = path === study ? readHistoricalStudyAnalyticsState(params) : readAnalyticsState(params);
+  const demo = path === study && search.get('demo') === '1';
   const recruitment = ['/dashboard','/recommender',study + '/v3'].includes(path) || demo;
-  const area = methods ? 'Resources' : recruitment ? 'Recruitment' : 'Analytics';
+  const area = recruitment ? 'Recruitment' : path === study ? 'Resources' : 'Analytics';
   const sections = [
     { name:'Overview', href:analyticsHref('/',state), active:path==='/' },
     { name:'Player Explorer', href:analyticsHref(study+'/explorer',state), active:path===study+'/explorer' || path===study+'/profile' },
-    { name:'Comparison', href:analyticsHref(study+'/comparison',state), active:path===study+'/comparison' || (path===study && tab==='comparison' && !methods && !demo) },
+    { name:'Comparison', href:analyticsHref(study+'/comparison',state), active:path===study+'/comparison' },
     { name:'Similarity', href:analyticsHref(study+'/similarity',state), active:path===study+'/similarity' },
     { name:'Data Lab', href:analyticsHref(study+'/lab',state), active:path===study+'/lab' },
   ];
@@ -30,11 +30,11 @@ export function WorkspaceNav() {
       <nav aria-label="Product areas">
         <Link href={analyticsHref('/',state)} aria-current={area==='Analytics' ? 'true' : undefined}>Analytics</Link>
         <details><summary className={area==='Recruitment' ? 'v5-current' : undefined}>Recruitment</summary>
-          <div className="v5-menu"><Link href="/recommender">Player recommender</Link><Link href="/dashboard">Scouting dashboard</Link>
-            <Link href={study+'?demo=1'}>Synthetic decision brief</Link><Link href={study+'/v3'}>Synthetic workspace V3</Link></div>
+          <div className="v5-menu"><Link href={analyticsHref('/recommender',state)}>Player recommender</Link><Link href={analyticsHref('/dashboard',state)}>Scouting dashboard</Link>
+            <Link href={historicalStudyHref(state)+'&demo=1'}>Synthetic decision brief</Link><Link href={analyticsHref(study+'/v3',state)}>Synthetic workspace V3</Link></div>
         </details>
         <details><summary className={area==='Resources' ? 'v5-current' : undefined}>Resources</summary>
-          <div className="v5-menu"><Link href={study}>Historical Salah study</Link><Link href={study+'?view=methods'}>Study methods and coverage</Link></div>
+          <div className="v5-menu"><Link href={historicalStudyHref(state)}>Historical Salah study</Link><Link href={historicalStudyHref(state,true)}>Study methods and coverage</Link></div>
         </details>
       </nav>
     </div>

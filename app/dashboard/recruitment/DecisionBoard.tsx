@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { RecruitmentHandoff } from '@/app/analytics/RecruitmentHandoff';
 import { useState } from 'react';
 import {
   brief,
@@ -140,7 +140,7 @@ export function DecisionBoard({ artifact }: { artifact: Artifact }) {
   return (
     <main className="recruit">
       <nav className="rc-nav">
-        <Link href="/dashboard">← Scouting dashboard</Link>
+        <RecruitmentHandoff href="/dashboard">← Scouting dashboard</RecruitmentHandoff>
         <span>{mode}</span>
       </nav>
       <header className="rc-brief">

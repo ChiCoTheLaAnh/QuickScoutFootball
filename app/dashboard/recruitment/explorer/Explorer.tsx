@@ -136,6 +136,6 @@ export default function Explorer({ study }: { study: Study }) {
         </div>
       </aside>}
     </div>
-    <StudyAttribution/>
+    <StudyAttribution state={state}/>
   </main>;
 }

@@ -1,7 +1,7 @@
 'use client';
 
+import { RecruitmentHandoff } from '@/app/analytics/RecruitmentHandoff';
 import { FormEvent, useEffect, useState } from 'react';
-import Link from 'next/link';
 
 import type { Recommendation, RecommendationMode } from '@/src/lib/types';
 import { MODE_WEIGHTS } from '@/src/lib/scoring';
@@ -146,8 +146,8 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-bold">QuickScout · Scouting Dashboard</h1>
           <p className="mt-1 text-sm text-slate-600">Choose a target, review the shortlist, and check data reliability.</p>
         </div>
-        <Link href="/dashboard/recruitment" className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white">Open historical Salah study</Link>
-        <Link href="/recommender" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Player recommender</Link>
+        <RecruitmentHandoff href="/dashboard/recruitment" className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white">Open historical Salah study</RecruitmentHandoff>
+        <RecruitmentHandoff href="/recommender" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Player recommender</RecruitmentHandoff>
       </div>
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Data status">
