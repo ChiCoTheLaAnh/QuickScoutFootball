@@ -31,10 +31,12 @@ export interface AnalyticsState {
   sort: MetricSort | null;
   players: number[];
   reference: number | null;
+  similarityReference: number | null;
+  similarityCandidate: number | null;
   section: typeof profileSections[number];
 }
 
-const keys = ['av', 'league', 'club', 'q', 'minMinutes', 'minWideShare', 'completeOnly', 'player', 'compare', 'metric', 'x', 'y', 'labView', 'labCustom', 'preset', 'columns', 'display', 'metricSort', 'players', 'reference', 'section'];
+const keys = ['av', 'league', 'club', 'q', 'minMinutes', 'minWideShare', 'completeOnly', 'player', 'compare', 'metric', 'x', 'y', 'labView', 'labCustom', 'preset', 'columns', 'display', 'metricSort', 'players', 'reference', 'similarityReference', 'similarityCandidate', 'section'];
 export function hasAnalyticsState(params: URLSearchParams) {
   return keys.some(key => params.has(key));
 }
@@ -76,6 +78,8 @@ export function readAnalyticsState(input: URLSearchParams): AnalyticsState {
       (direction === 'asc' || direction === 'desc') ? { metric: sortMetric, mode: sortMode, direction } : null,
     players,
     reference: reference !== null && players.includes(reference) ? reference : null,
+    similarityReference: identity(params.get('similarityReference')),
+    similarityCandidate: identity(params.get('similarityCandidate')),
     section: profileSections.find(value => value === params.get('section')) ?? 'overview',
   };
 }
@@ -102,6 +106,8 @@ export function writeAnalyticsState(state: AnalyticsState) {
   if (state.sort) params.set('metricSort', [state.sort.metric, state.sort.mode, state.sort.direction].join('.'));
   if (state.players.length || compare) params.set('players', state.players.join(','));
   if (state.reference !== null) params.set('reference', String(state.reference));
+  if (state.similarityReference != null) params.set('similarityReference', String(state.similarityReference));
+  if (state.similarityCandidate != null) params.set('similarityCandidate', String(state.similarityCandidate));
   if (state.section !== 'overview') params.set('section', state.section);
   return params;
 }

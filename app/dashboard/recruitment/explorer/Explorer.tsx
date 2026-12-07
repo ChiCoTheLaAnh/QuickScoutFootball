@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { analyticsHref, analyticsVersion, displayModes, maxComparisonPlayers, presets, type AnalyticsState, type HistoricalMetric } from '@/src/lib/recruitment/analyticsState';
 import { defaultCohortFilters, filterCohort } from '@/src/lib/recruitment/cohort';
-import { activeMetrics, comparisonPath, formatValue, presetDetails, profilePath, sortPlayers, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { activeMetrics, comparisonPath, formatValue, presetDetails, profilePath, similarityPath, sortPlayers, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { Measurement, MetricList } from '../../../analytics/Measurements';
 import { PlayerIdentity } from '../../../analytics/PlayerIdentity';
@@ -130,6 +130,9 @@ export default function Explorer({ study }: { study: Study }) {
           <Link href={analyticsHref(profilePath,{...state,section:'overview'},{player:selected.id})}>Open full profile</Link>
           <button type="button" disabled={!state.players.includes(selected.id) && state.players.length>=maxComparisonPlayers}
             onClick={()=>update(toggleComparison(state,selected.id))}>{state.players.includes(selected.id)?'Remove from comparison':'Add to comparison'}</button>
+          {Object.values(selected.values).every(value => value !== null) && <Link href={analyticsHref(similarityPath, {
+            ...state, similarityReference:selected.id, similarityCandidate:null,
+          })}>Find Similar Players</Link>}
         </div>
       </aside>}
     </div>

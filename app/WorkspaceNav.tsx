@@ -20,7 +20,7 @@ export function WorkspaceNav() {
     { name:'Overview', href:analyticsHref('/',state), active:path==='/' },
     { name:'Player Explorer', href:analyticsHref(study+'/explorer',state), active:path===study+'/explorer' || path===study+'/profile' },
     { name:'Comparison', href:analyticsHref(study+'/comparison',state), active:path===study+'/comparison' || (path===study && tab==='comparison' && !methods && !demo) },
-    { name:'Similarity', href:analyticsHref(study,state), active:path===study && !tab && !methods && !demo },
+    { name:'Similarity', href:analyticsHref(study+'/similarity',state), active:path===study+'/similarity' },
     { name:'Data Lab', href:analyticsHref(study+'/lab',state), active:path===study+'/lab' },
   ];
   return <header className="v5-shell">

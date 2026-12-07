@@ -96,6 +96,8 @@ test('Data Lab applies candidate search while the published study preserves its 
   await expect(page.getByRole('status')).toHaveText('0 matching · 0 plotted · 0 unplottable');
   await expect(page.locator('.lab-point')).toHaveCount(151);
   await page.getByRole('link', { name: 'Similarity', exact: true }).click();
+  await expect(page.getByRole('heading', { name:'Similarity Discovery' })).toBeVisible();
+  await page.getByRole('link', { name:'Historical Salah study', exact:true }).click();
   await expect(page.getByText(/This study uses the published Salah shortlist/)).toBeVisible();
   await expect(page.getByRole('searchbox')).toHaveValue('');
   await page.getByRole('link', { name: 'Overview', exact: true }).click();

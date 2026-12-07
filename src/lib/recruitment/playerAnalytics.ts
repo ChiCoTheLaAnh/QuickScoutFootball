@@ -5,6 +5,7 @@ export const studyPath = '/dashboard/recruitment';
 export const explorerPath = studyPath + '/explorer';
 export const profilePath = studyPath + '/profile';
 export const comparisonPath = studyPath + '/comparison';
+export const similarityPath = studyPath + '/similarity';
 
 export const metricDefinitions: Record<HistoricalMetric, string> = {
   npg90: 'Attributed non-penalty goals excluding own goals and goalkeeper mirror events.',
