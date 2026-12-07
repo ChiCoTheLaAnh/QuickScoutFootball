@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { analyticsHref, maxComparisonPlayers, profileSections } from '@/src/lib/recruitment/analyticsState';
-import { comparisonPath, explorerPath, formatValue, presetDetails, profilePath, studyPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, studyPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { MetricList } from '../../../analytics/Measurements';
 import { PlayerIdentity } from '../../../analytics/PlayerIdentity';
@@ -29,6 +29,9 @@ export function PlayerProfile({ study }: { study: Study }) {
     <header className="v5-surface pa-profile-head">
       <Link href={explorer}>← Player Explorer</Link>
       <PlayerIdentity player={player} heading/>
+      {observed.length === study.metrics.length && <Link href={analyticsHref(similarityPath, {
+        ...state, similarityReference:player.id, similarityCandidate:null,
+      })}>Find Similar Players</Link>}
       <p>{formatValue(player.minutes)} minutes · {player.starts} starts · {observed.length}/{study.metrics.length} measurements observed</p>
     </header>
     <nav className="v5-surface pa-tabs" aria-label="Profile sections">

@@ -2,7 +2,7 @@
 
 ## V5 Phase 8.3C
 
-Phase 8.3C.1 Data Lab is integrated through PR #19. Phase 8.3C.2A validation passed its published-cohort statistical and publication gates and awaits independent review. Phase 8.3C.2B implementation requires separate approval. Merging a milestone does not authorize a production deployment.
+Phase 8.3C.1 Data Lab is integrated through PR #19. Phase 8.3C.2A validation is integrated through PR #20. Phase 8.3C.2B implements arbitrary-target discovery on the same public historical cohort and awaits independent integration review. Merging a milestone does not authorize a production deployment.
 
 ## QuickScout V5
 

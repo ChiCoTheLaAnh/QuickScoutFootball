@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { analyticsHref, maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
-import { explorerPath, formatValue, profilePath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { comparisonPath, explorerPath, formatValue, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { Measurement } from '../../../analytics/Measurements';
 import { hasRadarEvidence, PercentileRadar, radarLimit } from '../../../analytics/PercentileRadar';
@@ -13,13 +13,19 @@ import StudyAttribution from '../StudyAttribution';
 import '../../../analytics/playerAnalytics.css';
 
 export function PlayerComparison({ study }: {study:Study}) {
-  const { state, update } = usePlayerAnalytics(study.profiles);
-  const selected = state.players.map(id=>study.profiles.find(player=>player.id===id)!);
-  const reference = selected.find(player=>player.id===state.reference);
+  const { state, params, update } = usePlayerAnalytics(study.profiles);
+  const focusReference = study.profiles.find(player => player.id === state.similarityReference);
+  const focusCandidate = study.profiles.find(player => player.id === state.similarityCandidate);
+  const pair = params.get('focus') === 'similarity' && focusReference && focusCandidate &&
+    focusReference.id !== focusCandidate.id &&
+    [focusReference, focusCandidate].every(player => study.metrics.every(({key}) => player.values[key] !== null))
+    ? [focusReference, focusCandidate] : null;
+  const selected = pair ?? state.players.map(id=>study.profiles.find(player=>player.id===id)!);
+  const reference = pair?.[0] ?? selected.find(player=>player.id===state.reference);
   const available = study.profiles.filter(player=>!state.players.includes(player.id)).sort((a,b)=>a.name.localeCompare(b.name,'en'));
   const eligible = selected.filter(player=>hasRadarEvidence(player,study.metrics));
   const [radarChoice,setRadarChoice] = useState<{ selection:string; ids:number[] }>();
-  const selection = state.players.join(',');
+  const selection = (pair ? 'focused:' : 'saved:') + selected.map(player => player.id).join(',');
   const visible = radarChoice?.selection===selection
     ? eligible.filter(player=>radarChoice.ids.includes(player.id))
     : eligible.slice(0,radarLimit);
@@ -27,11 +33,14 @@ export function PlayerComparison({ study }: {study:Study}) {
   return <main className="v5-overview pa-workspace">
     <header className="v5-overview-heading"><div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Player Comparison</h1>
       <p>Compare released season measurements against the fixed {study.referenceSize}-player reference.</p></div>
-      <Link href={analyticsHref(explorerPath,state)}>Player Explorer</Link>
+      {pair ? <div className="pa-actions">
+        <Link href={analyticsHref(similarityPath,state)}>Back to Similarity Discovery</Link>
+        <Link href={analyticsHref(comparisonPath,state)}>Restore previous comparison</Link>
+      </div> : <Link href={analyticsHref(explorerPath,state)}>Player Explorer</Link>}
       {study.profiles.some(player=>player.id===state.player) && <Link href={analyticsHref(profilePath,state)}>Back to player profile</Link>}
     </header>
     <section className="v5-surface" aria-label="Comparison players">
-      <div className="pa-tools">
+      {pair ? <p role="status">Focused comparison · {pair[0].name} is the baseline</p> : <div className="pa-tools">
         <label>Add player<select value="" disabled={selected.length>=maxComparisonPlayers} onChange={event=>{
           const id = Number(event.target.value);
           if (id) update(toggleComparison(state,id));
@@ -41,11 +50,11 @@ export function PlayerComparison({ study }: {study:Study}) {
           <option value="">No reference</option>{selected.map(player=><option key={player.id} value={player.id}>{player.name}</option>)}
         </select></label>
         <p role="status">{selected.length} of {maxComparisonPlayers} players selected</p>
-      </div>
+      </div>}
       <ul className="pa-selected">{selected.map(player=><li key={player.id}>
         <PlayerIdentity player={player} compact href={analyticsHref(profilePath,{...state,section:'overview'},{player:player.id})}/>
         <small>{formatValue(player.minutes)} minutes{reference?.id===player.id?' · Reference':''}</small>
-        <button type="button" aria-label={'Remove '+player.name} onClick={()=>update(toggleComparison(state,player.id))}>Remove</button>
+        {!pair && <button type="button" aria-label={'Remove '+player.name} onClick={()=>update(toggleComparison(state,player.id))}>Remove</button>}
       </li>)}</ul>
       {!selected.length && <p>Add up to five historical players here or from Explorer.</p>}
     </section>

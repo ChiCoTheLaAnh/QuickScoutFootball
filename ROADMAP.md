@@ -218,6 +218,6 @@ Aligned with [README.md](README.md) provider integration plan.
 - [x] Phase 8.3A review corrections for candidate filtering, filter transparency and analytical state regression coverage.
 - [x] Phase 8.3B Player Analytics implemented for independent review · multi-metric Explorer, Quick Inspector, hybrid profile and five-player comparison. [State and evidence](docs/product/V5_PHASE_8_3B_PLAYER_ANALYTICS.md)
 - [x] Phase 8.3C.1 Data Lab · integrated in PR #19 with passing post-merge CI.
-- [x] Phase 8.3C.2A Similarity Validation · statistical and publication evidence recorded. [Validation report](docs/data/V5_PUBLIC_SIMILARITY_VALIDATION.md). Independent review and integration pending.
-- [ ] Phase 8.3C.2B Arbitrary-target Similarity Discovery · implementation requires separate approval after validation review.
+- [x] Phase 8.3C.2A Similarity Validation · integrated in PR #20 with passing post-merge CI. [Validation report](docs/data/V5_PUBLIC_SIMILARITY_VALIDATION.md)
+- [x] Phase 8.3C.2B Arbitrary-target Similarity Discovery · implementation and verification delivered for independent integration review.
 - [ ] Phase 8.3D Integration and Quality · cross-route, responsive, accessibility and release validation.

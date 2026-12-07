@@ -1,0 +1,40 @@
+.similarity h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+.similarity :is(summary, .similarity-filters button) { cursor: pointer; }
+.similarity summary { font-weight: 650; }
+.similarity p { margin: 5px 0 9px; color: var(--v5-muted); }
+.similarity label { display: grid; gap: 4px; }
+.similarity-picker select { width: min(100%, 280px); }
+.similarity-reference, .similarity-evidence-identities {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-block: 12px;
+}
+.similarity-filters .cohort-filter-controls, .similarity-filters form { margin: 10px 0; }
+.similarity-filters .v5-candidate-filters { margin-top: 10px; }
+.similarity-results { min-width: 0; }
+.similarity-results-inspected { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 12px; align-items: start; }
+.similarity-table { max-height: 520px; }
+.similarity-table thead { position: sticky; top: 0; z-index: 1; }
+.similarity-table td { white-space: nowrap; min-width: 0; }
+.similarity-table tbody th { min-width: 0; }
+.similarity-table .v5-identity small { white-space: normal; }
+.similarity-evidence-identities > div > small { color: var(--v5-muted); }
+.similarity-actions { margin-bottom: 10px; }
+.similarity-inspector > a:last-child { display: inline-block; margin-top: 10px; }
+.similarity-unranked ul, .similarity-credits ul { margin-top: 8px; display: grid; gap: 6px; }
+.similarity .study-attribution a { color: var(--v5-link); }
+@media (max-width: 960px) {
+  .similarity-results-inspected { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 520px) {
+  .similarity-table :is(td,th) { padding-inline: 5px; }
+  .similarity-table .v5-initials { display: none; }
+}
+@media (max-width: 520px) {
+  .similarity-feature-table table { table-layout: fixed; }
+  .similarity-feature-table :is(th,td) { padding: 5px 4px; min-width: 0; font-size: .73rem; overflow-wrap: anywhere; }
+  .similarity-feature-table thead th:nth-child(1) { width: 25%; }
+  .similarity-feature-table thead th:nth-child(2),
+  .similarity-feature-table thead th:nth-child(3) { width: 18%; }
+  .similarity-feature-table thead th:nth-child(4) { width: 20%; }
+  .similarity-feature-table .pa-percentile { font-size: .67rem; gap: 2px; }
+  .similarity-feature-table .pa-bar { min-width: 8px; }
+}
