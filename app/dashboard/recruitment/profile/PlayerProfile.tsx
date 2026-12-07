@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { analyticsHref, maxComparisonPlayers, profileSections } from '@/src/lib/recruitment/analyticsState';
-import { comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, studyPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { historicalStudyHref } from '@/src/lib/recruitment/historicalStudyState';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { MetricList } from '../../../analytics/Measurements';
 import { PlayerIdentity } from '../../../analytics/PlayerIdentity';
@@ -19,6 +20,10 @@ export function PlayerProfile({ study }: { study: Study }) {
   if (!player) return <main className="v5-overview"><h1>Player Profile</h1><p>Choose a released player in <Link href={explorer}>Player Explorer</Link>.</p></main>;
 
   const observed = study.metrics.filter(metric=>player.values[metric.key]!==null);
+  const missing = study.metrics.filter(metric=>player.values[metric.key]===null);
+  const discovery = analyticsHref(similarityPath,{
+    ...state, similarityReference:player.id, similarityCandidate:null,
+  });
   const sorted = observed.filter(metric=>player.percentiles[metric.key]!==null)
     .sort((left,right)=>player.percentiles[right.key]!-player.percentiles[left.key]!);
   const highest = sorted[0], lowest = sorted.at(-1);
@@ -29,9 +34,7 @@ export function PlayerProfile({ study }: { study: Study }) {
     <header className="v5-surface pa-profile-head">
       <Link href={explorer}>← Player Explorer</Link>
       <PlayerIdentity player={player} heading/>
-      {observed.length === study.metrics.length && <Link href={analyticsHref(similarityPath, {
-        ...state, similarityReference:player.id, similarityCandidate:null,
-      })}>Find Similar Players</Link>}
+      {state.section !== 'similar' && !missing.length && <Link href={discovery}>Find Similar Players</Link>}
       <p>{formatValue(player.minutes)} minutes · {player.starts} starts · {observed.length}/{study.metrics.length} measurements observed</p>
     </header>
     <nav className="v5-surface pa-tabs" aria-label="Profile sections">
@@ -63,8 +66,10 @@ export function PlayerProfile({ study }: { study: Study }) {
           <ol className="pa-similar">{study.profiles.filter(item=>item.ranks).sort((a,b)=>a.ranks!.category-b.ranks!.category).slice(0,5).map(item=>
             <li key={item.id}><PlayerIdentity player={item} compact href={analyticsHref(profilePath,{...state,section:'overview'},{player:item.id})}/>
               <strong>{formatValue(item.scores?.category ?? null,3)}</strong></li>)}</ol>
-          <Link href={analyticsHref(studyPath,{...state,player:null,compare:null})}>Open the full Salah study</Link>
-        </> : <p>Arbitrary-target similarity is unavailable in this public release. <Link href={analyticsHref(profilePath,state,{player:study.targetId})}>View Mohamed Salah’s published results</Link>.</p>}
+          <Link href={historicalStudyHref(state)}>Open the full Salah study</Link>
+        </> : <p><Link href={analyticsHref(profilePath,state,{player:study.targetId})}>View Mohamed Salah’s published results</Link>.</p>}
+        {missing.length ? <p>Similarity is unavailable for this reference. Missing required measurements: {missing.map(metric=>metric.label).join(', ')}.</p>
+          : <p><Link href={discovery}>Find Similar Players</Link> across the historical wide-forward cohort.</p>}
       </>}
       {state.section==='comparison' && <>
         <h2>Compare measurements</h2>
@@ -74,6 +79,6 @@ export function PlayerProfile({ study }: { study: Study }) {
             onClick={()=>update(toggleComparison(state,player.id))}>{selected?'Remove from comparison':'Add to comparison'}</button></div>
       </>}
     </section>
-    <StudyAttribution/>
+    <StudyAttribution state={state}/>
   </main>;
 }

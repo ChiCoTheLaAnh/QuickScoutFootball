@@ -76,7 +76,7 @@ for (const width of [1440,390]) {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (evidence) await page.screenshot({path:evidence+`/profile-${width}.png`,fullPage:true});
     await page.getByRole('link',{name:'Similar Players'}).click();
-    await expect(page.getByText(/arbitrary-target similarity is unavailable/i)).toBeVisible();
+    await expect(page.getByText(/similarity is unavailable for this reference/i)).toBeVisible();
     await page.getByRole('link',{name:/Mohamed Salah’s published results/}).click();
     await expect(page.getByRole('link',{name:'Open the full Salah study'})).toBeVisible();
   });

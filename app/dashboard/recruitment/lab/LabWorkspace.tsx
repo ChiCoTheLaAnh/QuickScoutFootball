@@ -149,6 +149,6 @@ export default function LabWorkspace({ data }: { data: Study }) {
         </tr>)}</tbody>
       </table></div>
     </details>
-    <StudyAttribution />
+    <StudyAttribution state={state} />
   </main>;
 }

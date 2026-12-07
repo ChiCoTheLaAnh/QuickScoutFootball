@@ -82,6 +82,6 @@ export function PlayerComparison({ study }: {study:Study}) {
         </div>
       </section>
     </div>}
-    <StudyAttribution/>
+    <StudyAttribution state={state}/>
   </main>;
 }

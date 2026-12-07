@@ -1,5 +1,6 @@
 'use client';
 
+import { historicalStudyHref } from '@/src/lib/recruitment/historicalStudyState';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
@@ -73,7 +74,7 @@ export function Overview({ study }: { study: Study }) {
     <header className="v5-overview-heading">
       <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Performance overview</h1>
         <p>Explore published historical football evidence.</p></div>
-      <Link href={studyPath + '?view=methods'}>Coverage and methodology</Link>
+      <Link href={historicalStudyHref(state,true)}>Coverage and methodology</Link>
     </header>
 
     <section className="v5-surface v5-scope" aria-label="Historical scope">
