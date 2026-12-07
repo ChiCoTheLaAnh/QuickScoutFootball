@@ -21,20 +21,22 @@
 .similarity-inspector > a:last-child { display: inline-block; margin-top: 10px; }
 .similarity-unranked ul, .similarity-credits ul { margin-top: 8px; display: grid; gap: 6px; }
 .similarity .study-attribution a { color: var(--v5-link); }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .similarity-results-inspected { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 520px) {
   .similarity-table :is(td,th) { padding-inline: 5px; }
   .similarity-table .v5-initials { display: none; }
 }
-@media (max-width: 520px) {
-  .similarity-feature-table table { table-layout: fixed; }
-  .similarity-feature-table :is(th,td) { padding: 5px 4px; min-width: 0; font-size: .73rem; overflow-wrap: anywhere; }
-  .similarity-feature-table thead th:nth-child(1) { width: 25%; }
-  .similarity-feature-table thead th:nth-child(2),
-  .similarity-feature-table thead th:nth-child(3) { width: 18%; }
-  .similarity-feature-table thead th:nth-child(4) { width: 20%; }
-  .similarity-feature-table .pa-percentile { font-size: .67rem; gap: 2px; }
-  .similarity-feature-table .pa-bar { min-width: 8px; }
+ .similarity-number, .similarity-feature-table .pa-raw, .similarity-feature-cards .pa-raw,
+.similarity-feature-cards .pa-percentile { white-space: nowrap; }
+.similarity-feature-cards { display: none; }
+@media (max-width: 767px) {
+  .similarity-feature-table { display: none; }
+  .similarity-feature-cards { display: grid; gap: 8px; list-style: none; padding: 0; margin: 10px 0; }
+  .similarity-feature-cards li { border: 1px solid var(--v5-border); padding: 10px; border-radius: 6px; }
+  .similarity-feature-cards dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 0; }
+  .similarity-feature-cards h3 { margin: 0; }
+  .similarity-feature-cards dt { font-size: .75rem; color: var(--v5-muted); }
+  .similarity-feature-cards dd { margin: 2px 0 0; }
 }

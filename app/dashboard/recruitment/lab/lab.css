@@ -41,12 +41,12 @@
 .lab-point { position: absolute; height: 14px; width: 14px; transform: translate(-50%, 50%); border-radius: 50%; cursor: pointer; z-index: 1; }
 .lab-point::after { content: ''; display: block; margin: auto; width: 7px; height: 7px; background: var(--v5-blue); border-radius: 50%; }
 .lab-point[data-outside=true] { z-index: 0; }
-.lab-point[data-outside=true]::after { width: 5px; height: 5px; background: #94a3b8; }
+.lab-point[data-outside=true]::after { width: 5px; height: 5px; background: #64748b; }
 .lab-point[aria-pressed=true], .lab-point:focus-visible, .lab-point:hover { z-index: 2; outline: 2px solid var(--v5-link); outline-offset: 1px; }
 .lab-legend { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; }
 .lab-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .lab-legend i { background: var(--v5-blue); border-radius: 50%; width: 8px; height: 8px; }
-.lab-legend span + span i { background: #94a3b8; width: 6px; height: 6px; }
+.lab-legend span + span i { background: #64748b; width: 6px; height: 6px; }
 .lab-readout h3 { font-size: 1.05rem; font-weight: 700; margin-top: 14px; }
 .lab-readout dl { margin-block: 12px; }
 .lab-readout dl > div { border-top: 1px solid var(--v5-border); padding-block: 8px; }
@@ -83,3 +83,13 @@
 .lab-skip { color: var(--v5-link); text-decoration: underline; }
 .qs-lab .study-attribution { background: transparent; border-color: var(--v5-border); padding: 10px 0 0; }
 .qs-lab .study-attribution a { color: var(--v5-link); }
+.lab-plot .lab-grid { margin-left: 42px; }
+.lab-nearby { margin-block: 10px; padding: 10px; border: 1px solid var(--v5-border); border-radius: 8px; }
+.lab-nearby ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.lab-nearby button, .lab-return { min-height: 28px; cursor: pointer; color: var(--v5-link); text-align: left; }
+.lab-nearby button { padding: 4px 8px; border: 1px solid var(--v5-border); border-radius: 6px; }
+.lab-nearby li button { display: grid; gap: 3px; width: 100%; }
+.lab-return { text-decoration: underline; }
+@media (max-width: 520px) {
+  .lab-grid-v[data-origin=true] span { visibility: hidden; }
+}

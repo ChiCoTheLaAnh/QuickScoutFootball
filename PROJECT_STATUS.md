@@ -2,7 +2,7 @@
 
 ## V5 Phase 8.3C
 
-Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is delivered for independent review. Responsive accessibility, performance evidence and release readiness remain tracked as separate quality work. Production deployment requires separate authorization.
+Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is integrated through PR #22. Phase 8.3D.2 responsive and accessibility changes are delivered for independent review, with manual validation pending. Performance and release readiness remain separate. Production deployment requires separate authorization.
 
 ## QuickScout V5
 

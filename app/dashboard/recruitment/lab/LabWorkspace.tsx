@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import { Measurement, type Metric } from '@/app/analytics/Measurements';
 import { usePlayerAnalytics } from '@/app/analytics/usePlayerAnalytics';
 import { analyticsHref, hasCustomCandidateFilters, maxComparisonPlayers, type HistoricalMetric } from '@/src/lib/recruitment/analyticsState';
@@ -24,6 +25,25 @@ function MetricSelect({ title, metric, metrics, onChange }: {
 
 export default function LabWorkspace({ data }: { data: Study }) {
   const { state, update } = usePlayerAnalytics(data.profiles);
+  const inspector = useRef<HTMLElement>(null);
+  const pendingInspection = useRef<number | null>(null);
+  const [inspectionTrigger, setInspectionTrigger] = useState<{ player:number; id:string } | null>(null);
+
+  useEffect(() => {
+    if (pendingInspection.current !== null && pendingInspection.current === state.player) {
+      pendingInspection.current = null;
+      inspector.current?.focus();
+    }
+  }, [state.player]);
+
+  function inspect(player:number, trigger:string) {
+    setInspectionTrigger({player,id:trigger});
+    if (state.player === player) inspector.current?.focus();
+    else {
+      pendingInspection.current = player;
+      update({player});
+    }
+  }
   const { filters, query } = state;
   const distribution = state.labView === 'distribution';
   const filtered = hasCustomCandidateFilters(state);
@@ -111,13 +131,21 @@ export default function LabWorkspace({ data }: { data: Study }) {
         {players.length === 0 && <p>No candidates match these filters.</p>}
         {distribution ? <LabDistribution key={measure.key} metric={measure} reference={data.profiles} matching={matching} filtered={filtered} />
           : <LabScatter reference={data.profiles} x={x} y={y} matching={matching} filtered={filtered}
-            selected={selected?.id ?? null} inspect={player => update({ player })} />}
+            selected={selected?.id ?? null} inspect={inspect} />}
       </section>
 
-      <aside id="lab-inspector" tabIndex={-1} className="v5-surface lab-inspector" aria-label="Player inspection">
+      <aside ref={inspector} id="lab-inspector" tabIndex={-1} className="v5-surface lab-inspector" aria-label="Player inspection">
         <h2>Player inspection</h2>
         {selected ? <div className="lab-readout">
           <h3>{selected.name}</h3>
+          {inspectionTrigger?.player === selected.id && <button type="button" className="lab-return"
+            onClick={() => {
+              const trigger = document.getElementById(inspectionTrigger.id);
+              trigger?.focus();
+              if (!trigger || document.activeElement !== trigger) document.getElementById('lab-table-toggle')?.focus();
+            }}>
+            Return to inspection control
+          </button>}
           <p>{selected.clubs.map(club => club.name + ' · ' + club.league).join(' / ')}</p>
           <p>{formatValue(selected.minutes)} minutes{matching.has(selected.id) ? '' : ' · Outside candidate filters'}</p>
           <dl>{viewMetrics.map(metric => <div key={metric.key}>
@@ -138,13 +166,13 @@ export default function LabWorkspace({ data }: { data: Study }) {
     </div>
 
     <details className="v5-surface lab-table">
-      <summary>Player data table <span>{players.length} matching</span></summary>
-      <div><table>
+      <summary id="lab-table-toggle">Player data table <span>{players.length} matching</span></summary>
+      <div role="region" aria-label="Scrollable player data" tabIndex={0}><table>
         <thead><tr><th scope="col">Player</th>{viewMetrics.map(metric => <th scope="col" key={metric.key}>{metricLabel(metric)}</th>)}</tr></thead>
         <tbody>{players.map(player => <tr key={player.id}>
           <th scope="row"><Link href={profile(player.id)}>{player.name}</Link>
-            <button type="button" className="lab-inspect" aria-label={'Inspect ' + player.name}
-              onClick={() => update({ player: player.id })}>Inspect</button></th>
+            <button type="button" className="lab-inspect" id={'lab-table-player-' + player.id} aria-label={'Inspect ' + player.name}
+              onClick={event => inspect(player.id,event.currentTarget.id)}>Inspect</button></th>
           {viewMetrics.map(metric => <td key={metric.key}>{formatValue(player.values[metric.key])}</td>)}
         </tr>)}</tbody>
       </table></div>

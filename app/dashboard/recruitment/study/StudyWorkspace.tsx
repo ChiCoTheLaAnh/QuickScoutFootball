@@ -23,20 +23,27 @@ function Radar({data,p,target}:{data:Study,p:Player,target:Player}){
   const [overlay,setOverlay]=useState(true);
   const dims=[...new Set(data.metrics.map(m=>m.dimension))];
   const point=(i:number,r:number)=>[185+Math.cos(i*Math.PI/3-Math.PI/2)*r,124+Math.sin(i*Math.PI/3-Math.PI/2)*r];
-  function polygon(player:Player){
-    const radii=dims.map(dim=>{
-      const vals=data.metrics.filter(m=>m.dimension===dim).map(m=>player.percentiles[m.key]);
-      return vals.some(n=>n===null)?null:vals.reduce<number>((s,n)=>s+(n??0),0)/vals.length;
-    });
-    return radii.includes(null)?undefined:radii.map((r,i)=>point(i,r!).join(',')).join(' ');
-  }
+  const percentiles = (player:Player) => dims.map(dim => {
+    const values = data.metrics.filter(metric=>metric.dimension===dim).map(metric=>player.percentiles[metric.key]);
+    return values.some(value=>value===null) ? null : values.reduce<number>((sum,value)=>sum+(value??0),0)/values.length;
+  });
+  const candidateAxes = percentiles(p);
+  const targetAxes = percentiles(target);
+  const polygon = (axes:(number|null)[]) => axes.includes(null) ? undefined
+    : axes.map((radius,index)=>point(index,radius!).join(',')).join(' ');
   return <><label><input type="checkbox" checked={overlay} onChange={e=>setOverlay(e.target.checked)}/> Show {target.name} · dashed outline</label>
     <svg role="img" aria-label="Six dimensions, mean metric percentile by dimension" viewBox="0 0 370 254">
     {[25,50,75,100].map(r=><polygon key={r} points={dims.map((_,i)=>point(i,r)).join(' ')} fill="none" stroke="#43564c"/>)}
-    {overlay&&<polygon points={polygon(target)} fill="none" stroke="#efac76" strokeDasharray="4 3"/>}
-    {polygon(p)&&<polygon points={polygon(p)} stroke="#77dfa9" fill="#77dfa933"/>}
+    {overlay&&<polygon points={polygon(targetAxes)} fill="none" stroke="#efac76" strokeDasharray="4 3"/>}
+    {polygon(candidateAxes)&&<polygon points={polygon(candidateAxes)} stroke="#77dfa9" fill="#77dfa933"/>}
     {dims.map((dim,i)=><text key={dim} x={point(i,114)[0]} y={point(i,114)[1]} textAnchor="middle">{dim}</text>)}</svg>
-    <p>Axes show mean reference percentiles. Shooting averages two measures. {polygon(p)?'':'Candidate outline unavailable because scoring is missing.'}</p></>;
+    <p>Axes show mean reference percentiles. Shooting averages two measures. {polygon(candidateAxes)?'':'Candidate outline unavailable because scoring is missing.'}</p>
+    <details><summary>Radar values</summary>
+      <ul>{dims.map((dim,index)=><li key={dim}>
+        {dim} · {p.name}: {candidateAxes[index] === null ? 'Unavailable' : fmt(candidateAxes[index],2) + ' percentile'}
+        {overlay && <> · {target.name}: {targetAxes[index] === null ? 'Unavailable' : fmt(targetAxes[index],2) + ' percentile'}</>}
+      </li>)}</ul>
+    </details></>;
 }
 function Credits({data,hash}:{data:Study,hash:string}){
   const a=data.attribution;

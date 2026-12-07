@@ -112,7 +112,7 @@ for (const [device,width,height] of [['desktop',1440,1000],['mobile',390,844]] a
     await expect(results).toBeVisible();
     await snapshot('ranked');
     await results.getByRole('button', {name:'Cristiano Ronaldo'}).press('Enter');
-    await expect(page.getByRole('table', {name:'Feature evidence'})).toBeVisible();
+    await expect(page.getByRole(width<768 ? 'list' : 'table', {name:'Feature evidence'})).toBeVisible();
     await expect(page.locator('#quick-inspector')).toBeFocused();
     await snapshot('evidence');
     await page.getByText('Candidate filters', {exact:true}).click();

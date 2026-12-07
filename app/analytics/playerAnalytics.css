@@ -80,3 +80,10 @@
   .pa-selected {grid-template-columns:repeat(2,minmax(0,1fr))}
   .pa-radar li {font-size:.8rem}
 }
+
+.pa-table:focus-visible { outline-offset: 2px; }
+.pa-table .pa-raw, .pa-table .pa-percentile { white-space: nowrap; }
+@media(max-width:767px) {
+  .pa-pair-table tbody th { min-width: 136px; }
+  .pa-pair-table td { min-width: 116px; }
+}
