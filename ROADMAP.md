@@ -221,6 +221,6 @@ Aligned with [README.md](README.md) provider integration plan.
 - [x] Phase 8.3C.2A Similarity Validation · integrated in PR #20 with passing post-merge CI. [Validation report](docs/data/V5_PUBLIC_SIMILARITY_VALIDATION.md)
 - [x] Phase 8.3C.2B Arbitrary-target Similarity Discovery · integrated in PR #21 with passing post-merge CI.
 - [ ] Phase 8.3D Integration and Quality · cross-route, responsive, accessibility and release validation.
-  - [x] 8.3D.1 cross-route acceptance delivered for independent integration review. [State ownership and journeys](docs/product/V5_CROSS_ROUTE_ACCEPTANCE.md)
-  - [ ] 8.3D.2 responsive evidence, accessible scatter and shared UX.
+  - [x] 8.3D.1 cross-route acceptance integrated in PR #22 with passing post-merge CI. [State ownership and journeys](docs/product/V5_CROSS_ROUTE_ACCEPTANCE.md)
+  - [x] 8.3D.2 responsive evidence, accessible scatter and shared UX delivered for independent review. [Evidence and manual validation](docs/product/V5_RESPONSIVE_ACCESSIBILITY.md)
   - [ ] 8.3D.3 measured performance and release readiness.

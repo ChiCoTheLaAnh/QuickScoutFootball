@@ -29,11 +29,11 @@ for (const [name, width, height] of [['desktop',1440,1000],['mobile',390,844]] a
     await expect(page.getByRole('combobox',{name:'Minimum minutes',exact:true})).toHaveValue('1200');
     await page.goForward();
     await expect(page.getByRole('combobox',{name:'Minimum minutes',exact:true})).toHaveValue('1500');
-    await page.getByRole('combobox',{name:'Inspect a plotted player',exact:true}).selectOption({ label:'R. Sterling' });
+    await page.getByRole('combobox',{name:'Inspect a player',exact:true}).selectOption({ label:'R. Sterling' });
     await expect(page.getByText('Non-penalty goals: Unavailable',{exact:false})).toBeVisible();
     await page.reload();
     await expect(page.getByRole('combobox',{name:'Competition',exact:true})).toHaveValue('France');
-    await expect(page.getByRole('combobox',{name:'Inspect a plotted player',exact:true})).not.toHaveValue('');
+    await expect(page.getByRole('combobox',{name:'Inspect a player',exact:true})).not.toHaveValue('');
     await page.getByRole('link',{name:'Player Explorer →'}).click();
     await expect(page).toHaveURL(/league=France/);
     await expect(page.getByRole('heading',{name:'Player Explorer'})).toBeVisible();

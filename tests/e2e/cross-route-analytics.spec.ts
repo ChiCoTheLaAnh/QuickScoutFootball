@@ -125,7 +125,7 @@ test('restores saved Comparison after a filtered arbitrary-target journey', asyn
   const first = ranked.getByRole('row').nth(1);
   const name = await first.getByRole('button').innerText();
   await first.getByRole('button').press('Enter');
-  await expect(page.getByRole('table',{name:'Feature evidence'})).toBeVisible();
+  await expect(page.getByRole('list',{name:'Feature evidence'})).toBeVisible();
   await page.getByText('Candidate filters',{exact:true}).click();
   await page.getByRole('searchbox',{name:'Search candidates'}).fill('not-a-player');
   await page.getByRole('button',{name:'Apply search'}).click();
@@ -142,7 +142,7 @@ test('restores saved Comparison after a filtered arbitrary-target journey', asyn
   await expect(headers.nth(2)).toContainText('Reference');
   await page.goBack();
   await page.getByRole('link',{name:'Back to Similarity Discovery'}).click();
-  await expect(page.getByRole('table',{name:'Feature evidence'})).toBeVisible();
+  await expect(page.getByRole('list',{name:'Feature evidence'})).toBeVisible();
 });
 
 test('preserves the saved comparison through synthetic recruitment handoffs', async ({page}) => {

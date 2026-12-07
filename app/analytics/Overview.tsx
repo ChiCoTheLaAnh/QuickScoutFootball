@@ -105,12 +105,12 @@ export function Overview({ study }: { study: Study }) {
             onClick={() => update({player:row.player.id})} />)}
         </div>
         <div className="v5-x-caption">{x.label} · {x.unit}</div>
-        <p className="v5-evidence">Dashed line: fixed-reference Y median ({format(median)} {y.unit}). {profiles.length-rows.length} omitted for missing axes. Faded points are outside the candidate filters.</p>
-        <div className="v5-inspector"><label>Inspect a plotted player<select value={selected?.id ?? ''} onChange={event => update({player:Number(event.target.value) || null})}>
+        <p className="v5-evidence">Dashed line: fixed-reference Y median ({format(median)} {y.unit}). {profiles.length-rows.length} omitted for missing axes. Smaller gray points are outside the candidate filters.</p>
+        <div className="v5-inspector"><label>Inspect a player<select value={selected?.id ?? ''} onChange={event => update({player:Number(event.target.value) || null})}>
           <option value="">Choose a player</option>{profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           {selected && <PlayerIdentity player={selected} href={profile(selected.id)} />}
         </div>
-        {selected && <p className="v5-evidence">{x.label}: {format(selected.values[x.key])} · {y.label}: {format(selected.values[y.key])}</p>}
+        <div aria-live="polite">{selected && <p className="v5-evidence">{selected.name} · {x.label}: {format(selected.values[x.key])} · {y.label}: {format(selected.values[y.key])}</p>}</div>
       </section>
 
       <section className="v5-surface">

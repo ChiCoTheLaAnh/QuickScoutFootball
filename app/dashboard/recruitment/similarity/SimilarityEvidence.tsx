@@ -5,6 +5,25 @@ import { formatDelta, formatValue } from '@/src/lib/recruitment/playerAnalytics'
 import { similarityEvidence, type SimilarityCandidate } from '@/src/lib/recruitment/publicSimilarity';
 import type { Player, Study } from '@/src/lib/recruitment/wyscout';
 
+function Reading({ value, percentile }: { value:number | null; percentile:number | null }) {
+  return <>
+    <span className="pa-raw">{formatValue(value,6)}</span>
+    {percentile === null ? 'Percentile unavailable' : <Percentile value={percentile} />}
+  </>;
+}
+
+type EvidenceRow = ReturnType<typeof similarityEvidence>[number];
+
+function RawDifference({row}: {row:EvidenceRow}) {
+  if (row.difference === null) return <>Unavailable</>;
+  return <><span className="similarity-number">{formatDelta(row.difference,6)}</span>{' '}
+    {row.metric.unit === '%' ? 'percentage points' : row.metric.unit}</>;
+}
+
+function Contribution({value}: {value:number}) {
+  return <span className="similarity-number">{value === 0 ? '0' : Number(value.toPrecision(5)).toString()}</span>;
+}
+
 export function SimilarityEvidence({ reference, candidate, ranked, metrics, profileHref, focusHref, add, comparisonState }: {
   reference:Player; candidate:Player; ranked:SimilarityCandidate; metrics:Study['metrics'];
   profileHref:string; focusHref:string; add:() => void; comparisonState:'available'|'added'|'full';
@@ -34,15 +53,24 @@ export function SimilarityEvidence({ reference, candidate, ranked, metrics, prof
           <th scope="col">Raw difference</th><th scope="col">Contribution <small>to distance²</small></th></tr></thead>
         <tbody>{features.map(row => <tr key={row.metric.key}>
           <th scope="row">{row.metric.label} <small>{row.metric.unit} · Reference N = {row.metric.n}</small></th>
-          <td><span className="pa-raw">{formatValue(row.referenceValue,6)}</span>
-            {row.referencePercentile === null ? 'Percentile unavailable' : <Percentile value={row.referencePercentile} />}</td>
-          <td><span className="pa-raw">{formatValue(row.candidateValue,6)}</span>
-            {row.candidatePercentile === null ? 'Percentile unavailable' : <Percentile value={row.candidatePercentile} />}</td>
-          <td>{row.difference === null ? 'Unavailable' :
-            `${formatDelta(row.difference,6)} ${row.metric.unit === '%' ? 'percentage points' : row.metric.unit}`}</td>
-          <td>{row.contribution === 0 ? '0' : Number(row.contribution.toPrecision(5)).toString()}</td>
+          <td><Reading value={row.referenceValue} percentile={row.referencePercentile}/></td>
+          <td><Reading value={row.candidateValue} percentile={row.candidatePercentile}/></td>
+          <td><RawDifference row={row}/></td>
+          <td><Contribution value={row.contribution}/></td>
         </tr>)}</tbody>
       </table>
     </div>
+    <ul className="similarity-feature-cards" aria-label="Feature evidence">
+      {features.map(row => <li key={row.metric.key}>
+        <h3>{row.metric.label}</h3>
+        <p>{row.metric.unit} · Reference N = {row.metric.n}</p>
+        <dl>
+          <div><dt>Reference</dt><dd><Reading value={row.referenceValue} percentile={row.referencePercentile}/></dd></div>
+          <div><dt>Candidate</dt><dd><Reading value={row.candidateValue} percentile={row.candidatePercentile}/></dd></div>
+          <div><dt>Raw difference</dt><dd><RawDifference row={row}/></dd></div>
+          <div><dt>Contribution to distance²</dt><dd><Contribution value={row.contribution}/></dd></div>
+        </dl>
+      </li>)}
+    </ul>
   </>;
 }
