@@ -127,11 +127,12 @@ test('Explorer and Overview match accented names and honor the same historical s
 });
 
 test('sets the active Analytics section after shell hydration and keeps it current', async ({page,request}) => {
-  const source = await request.get('/?av=1&q=zzzz&league=France');
+  // The dynamic study route renders the shell in both dev and production.
+  const source = await request.get('/dashboard/recruitment');
   expect(source.ok()).toBe(true);
-  const navigation = (await source.text()).match(/<nav[^>]+aria-label="Analytics navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-  expect(navigation).toContain('Overview');
-  expect(navigation).not.toContain('aria-current=');
+  const areas = (await source.text()).match(/<nav[^>]+aria-label="Product areas"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  expect(areas).toContain('Resources');
+  expect(areas).not.toContain('v5-current');
 
   await page.goto('/?av=1&q=zzzz&league=France');
   const nav = page.getByRole('navigation', {name:'Analytics navigation'});
