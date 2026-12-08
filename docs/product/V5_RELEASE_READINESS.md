@@ -51,7 +51,7 @@ Commit `601626eebc9abcb5133a8bbf4b47a457fd1373c0` on Apple M4, Darwin 25.5.0, No
 
 The final run recorded 722 measured attempts and 11 failed or diagnostically flagged samples. The first pass stopped early on the throttled mobile observation table and Explorer sort. Both scenarios were repeated with a longer setup timeout and idle sleep prevented. Sort collected a clean 30-sample series. The table series still saw Chromium network changes and setup timeouts, so its timings are provisional and require a clean repeat.
 
-Warm navigation exceeded both Playwright wall-clock budgets. A separate five-trial browser check timed the click to the destination heading and paint at 370–385 ms on desktop and 505–527 ms on mobile. That indicates substantial test-driver polling overhead. Use a full series of browser-timed trials before treating navigation as an app bottleneck. Mobile Explorer sorting reached 592 ms p95 against the 300 ms ceiling in a clean run. Profile sorting and rendering before changing the Explorer.
+Warm navigation exceeded both Playwright wall-clock budgets. A separate five-trial browser check timed the click to the destination heading and paint at 370–385 ms on desktop and 505–527 ms on mobile. That indicates substantial test-driver polling overhead. Use a full series of browser-timed trials before treating navigation as an app bottleneck. Mobile Explorer sorting reached 592 ms p95 against the 300 ms ceiling in a clean wall-clock run. Five separate browser-timed change-to-paint trials were 158–206 ms. Repeat both interactions with full browser-timed series before deciding whether to change the app.
 
 ## Regression gates
 
