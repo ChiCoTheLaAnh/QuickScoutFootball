@@ -2,7 +2,11 @@
 
 Historical Analytics includes Overview, Explorer, Profile, Comparison, Data Lab, Similarity Discovery and the archived Salah study. PR #23 delivered and passed independent review for responsive evidence, chart alternatives, and keyboard and emulated touch interaction. It merged at `601626eebc9abcb5133a8bbf4b47a457fd1373c0`. The production alias was verified on `dpl_7VawDj9q8pjZXMVAhe7qKG13G97e` at `2cb40a8c9fcf57217276da506d29d15cb9a1c999` after that merge. The Phase 8.3D.3 changes are for integration review. [PR #23](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/pull/23) · [Responsive evidence](V5_RESPONSIVE_ACCESSIBILITY.md)
 
-## Performance baseline
+## Verified integration baseline
+
+On December 8, 2026, [draft PR #24](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/pull/24) was clean and mergeable at `cd979ac15ae6666dea449cb14bf3071140dba5fc` against live `main` at `601626eebc9abcb5133a8bbf4b47a457fd1373c0`. Application and dbt CI passed for that starting head. `vercel.json` disables Git builds for `main`, this branch and the previously listed branches. The linked project's saved Ignored Build Step exits 0 in Production and 1 for Preview. The production target remained `dpl_7VawDj9q8pjZXMVAhe7qKG13G97e`. [Starting-head CI](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47971607874)
+
+## Performance verification
 
 Use Node 22, the locked npm tree, and a seed-only environment. From the recorded commit run:
 
@@ -14,9 +18,11 @@ npm run start -- --hostname 127.0.0.1 --port 3193
 node scripts/benchmark-analytics.mjs
 ```
 
-The benchmark uses Chromium with one active sample, a warmed local server, and fresh browser contexts. It records 30 samples per scenario and profile and discards three warm-action warmups. The desktop viewport is 1440 × 900. The mobile profile is 390 × 844, with touch emulation, 4× CPU slowdown, 1.6 Mbps down, 750 Kbps up, and 150 ms added latency. Warm actions use the cache and prefetches from the same sample's source page. Keep the viewport, host load, browser, fixtures and instrumentation fixed for comparisons. The report records desktop and mobile distributions, failed samples and deduplicated JavaScript transfer and decoded sizes. Traces, long tasks, and Event Timing entries live in ignored `.tmp/analytics-performance/`. Archive that directory before another baseline or comparison run. For an interrupted run, set `QS_PERF_RESUME=1` on the same commit, machine and browser to repeat incomplete or failed scenarios.
+The benchmark uses one active Chromium sample on a warmed seed-only server, fresh browser contexts and 30 measured trials per scenario and profile. Warm series include three separate warmups. The desktop viewport is 1440 × 900. Mobile uses the Pixel 7 touch profile at 390 × 844, with 4× CPU slowdown, 1.6 Mbps down, 750 Kbps up and 150 ms latency. Warm pages settle to network idle before preparation and the measured action. Chromium applies throttling per request and the runner verifies a matching rule was actually used. The original legacy CDP mode is available for diagnosis with `QS_PERF_NETWORK=legacy`. [Chromium network emulation protocol](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-emulateNetworkConditionsByRule)
 
-Cold elapsed time starts at browser navigation and ends when the route-specific content is visible and a double animation frame completes. It is a rendered-content proxy for readiness. Warm elapsed time includes Playwright action dispatch and assertion time and ends after the resulting UI has painted. Use trace events to diagnose budget misses. JS transfer counts resources completed by the sample's observation cutoff and can include prefetched scripts. Cached resources can have zero transfer size. These are local lab measurements.
+Cold browser timing uses the navigation performance origin. Warm browser timing starts from the captured action event timestamp. Both stop at the second animation frame after the scenario-specific outcome is observable, using a browser-side observer. This measures rendered content or action completion. Playwright wall time separately includes driver dispatch and assertion polling. Cold LCP is reported independently. JS transfer is deduplicated at the sample cutoff and may include prefetch. These are local lab measurements.
+
+Final reports, traces and append-only trial logs are under ignored `.tmp/analytics-browser-timing/`. Earlier wall-clock reports and traces remain under ignored `.tmp/analytics-performance/`. Archive the directories for comparisons. `QS_PERF_SCENARIO=mobile-table` selects a single series, and `QS_PERF_RESUME=1` reuses complete, clean series on the same commit and runtime. Replaced series and their failures remain in the report history and trial logs.
 
 | Scenario | Desktop p95 ceiling | Mobile p95 ceiling |
 | --- | ---: | ---: |
@@ -27,7 +33,7 @@ Cold elapsed time starts at browser navigation and ends when the route-specific 
 
 Require zero unexpected failed application requests, console errors, hydration errors, or uncaught exceptions. Cap per-route JS transfer growth at the smaller of 5% and 25 KiB. Keep a performance change only if the affected p95 improves by at least 15% and by more than run-to-run variation, with no repeatable regression over 10% elsewhere. Keep findings and measured fixes in separate reviews.
 
-### Recorded baseline
+### Preserved initial wall-clock baseline
 
 Commit `601626eebc9abcb5133a8bbf4b47a457fd1373c0` on Apple M4, Darwin 25.5.0, Node v22.23.5 and Chromium 148.0.7778.96. Timing cells are median / p95 / interquartile range in milliseconds. Transfer sizes are p95 KiB.
 
@@ -49,9 +55,56 @@ Commit `601626eebc9abcb5133a8bbf4b47a457fd1373c0` on Apple M4, Darwin 25.5.0, No
 | Expand 152 observations | 150 / 169 / 18 | 223 / 478 / 24 |
 | Sort 152 Explorer rows | 154 / 199 / 29 | 528 / 592 / 15 |
 
-The final run recorded 722 measured attempts and 11 failed or diagnostically flagged samples. The first pass stopped early on the throttled mobile observation table and Explorer sort. Both scenarios were repeated with a longer setup timeout and idle sleep prevented. Sort collected a clean 30-sample series. The table series still saw Chromium network changes and setup timeouts, so its timings are provisional and require a clean repeat.
+The final run recorded 722 measured attempts and 11 failed or diagnostically flagged samples. The first pass stopped early on the throttled mobile observation table and Explorer sort. Both scenarios were repeated with a longer setup timeout and idle sleep prevented. Sort collected a clean 30-sample series. The original mobile table attempt had two flagged records across 23 recorded rows, including `net::ERR_NETWORK_IO_SUSPENDED`. Its follow-up had 11 flagged records across 32 recorded rows, including failed warmups, `net::ERR_NETWORK_CHANGED` and setup timeouts. Mobile Sort had one initial setup timeout in nine recorded rows. These Chromium transport errors and timeouts occurred on the loopback test path. The evidence does not identify an application HTTP error or establish what changed in the host network.
 
 Warm navigation exceeded both Playwright wall-clock budgets. A separate five-trial browser check timed the click to the destination heading and paint at 370–385 ms on desktop and 505–527 ms on mobile. That indicates substantial test-driver polling overhead. Use a full series of browser-timed trials before treating navigation as an app bottleneck. Mobile Explorer sorting reached 592 ms p95 against the 300 ms ceiling in a clean wall-clock run. Five separate browser-timed change-to-paint trials were 158–206 ms. Repeat both interactions with full browser-timed series before deciding whether to change the app.
+
+### Final browser-timed verification
+
+Measured app baseline `cd979ac15ae6666dea449cb14bf3071140dba5fc` on Apple M4, Darwin 25.5.0, Node v22.23.5 and Chromium 148.0.7778.96. Timing cells show median / p95 / minimum–maximum in milliseconds. Warm LCP describes the source page and is omitted from the action table. JS columns show transfer / decoded p95 KiB.
+
+| Profile and route | Browser render | Browser LCP | Playwright | JS KiB | Valid / attempted | Failed | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Desktop Overview | 39 / 42 / 34–73 | 68 / 72 / 64–116 | 65 / 70 / 63–129 | 231 / 821 | 30 / 30 | 0 | PASS |
+| Desktop Explorer | 152 / 179 / 143–189 | 124 / 180 / 88–192 | 157 / 198 / 152–198 | 228 / 812 | 30 / 30 | 0 | PASS |
+| Desktop Profile | 69 / 73 / 64–337 | 60 / 72 / 60–344 | 70 / 75 / 67–348 | 231 / 821 | 30 / 30 | 0 | PASS |
+| Desktop Comparison | 70 / 73 / 64–356 | 68 / 76 / 64–364 | 77 / 87 / 73–364 | 231 / 821 | 30 / 30 | 0 | PASS |
+| Desktop Data Lab | 73 / 90 / 70–108 | 72 / 92 / 68–100 | 81 / 96 / 77–147 | 228 / 812 | 30 / 30 | 0 | PASS |
+| Desktop Similarity | 86 / 103 / 80–104 | 92 / 104 / 84–104 | 94 / 110 / 89–128 | 231 / 821 | 30 / 30 | 0 | PASS |
+| Mobile Overview | 551 / 560 / 527–563 | 550 / 564 / 524–1556 | 552 / 561 / 529–570 | 139 / 460 | 30 / 30 | 0 | PASS |
+| Mobile Explorer | 1730 / 1761 / 1722–1793 | 1728 / 1760 / 1720–1792 | 2291 / 2344 / 2273–2406 | 140 / 464 | 30 / 30 | 0 | PASS |
+| Mobile Profile | 1568 / 1596 / 1554–1610 | 1568 / 1600 / 1556–1612 | 2035 / 2052 / 2020–2076 | 139 / 460 | 30 / 30 | 0 | PASS |
+| Mobile Comparison | 1588 / 1604 / 1574–1626 | 1590 / 1608 / 1576–1628 | 2046 / 2061 / 2033–2080 | 139 / 462 | 30 / 30 | 0 | PASS |
+| Mobile Data Lab | 1660 / 1682 / 1652–1695 | 1660 / 1684 / 1648–1700 | 2078 / 2094 / 2072–2166 | 142 / 470 | 30 / 30 | 0 | PASS |
+| Mobile Similarity | 1961 / 1994 / 1955–1994 | 1960 / 1988 / 1956–1996 | 2032 / 2052 / 2027–2083 | 209 / 759 | 30 / 30 | 0 | PASS |
+
+| Profile and action | Browser event to paint | Playwright | Valid / attempted | Failed trials / warmups | Verdict |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Desktop Overview → Explorer | 433 / 441 / 398–444 | 934 / 949 / 913–950 | 30 / 30 | 0 / 0 | PASS |
+| Desktop Change reference | 59 / 61 / 25–61 | 79 / 82 / 75–104 | 30 / 30 | 0 / 0 | PASS |
+| Desktop Filter to empty | 32 / 33 / 30–33 | 60 / 100 / 54–101 | 30 / 30 | 0 / 0 | PASS |
+| Desktop Inspect scatter | 27 / 35 / 22–35 | 67 / 70 / 64–71 | 30 / 30 | 0 / 0 | PASS |
+| Desktop Expand 152 observations | 78 / 84 / 59–88 | 141 / 151 / 124–153 | 30 / 30 | 0 / 0 | PASS |
+| Desktop Sort 152 rows | 44 / 46 / 36–46 | 138 / 157 / 126–185 | 30 / 30 | 0 / 0 | PASS |
+| Mobile Overview → Explorer | 601 / 633 / 568–708 | 1019 / 1102 / 1011–1122 | 30 / 30 | 0 / 0 | PASS |
+| Mobile Change reference | 199 / 208 / 71–212 | 247 / 261 / 240–331 | 30 / 30 | 0 / 0 | PASS |
+| Mobile Filter to empty | 34 / 39 / 30–40 | 113 / 145 / 86–147 | 30 / 30 | 0 / 0 | PASS |
+| Mobile Inspect scatter | 66 / 70 / 64–72 | 150 / 160 / 145–190 | 30 / 30 | 0 / 0 | PASS |
+| Mobile Expand 152 observations | 66 / 73 / 55–100 | 240 / 295 / 226–300 | 30 / 30 | 0 / 0 | PASS |
+| Mobile Sort 152 rows | 185 / 198 / 180–200 | 549 / 567 / 536–737 | 30 / 30 | 0 / 0 | PASS |
+
+#### Failed trials and network investigation
+
+- Preserved prior desktop Overview had 1 failed trials including warmups. No LCP observation.
+- Preserved prior desktop Overview had 2 failed trials including warmups. No LCP observation.
+
+The final matrix contains 720 valid measured trials across 24 series. The desktop Overview row uses a 30-trial repeat after waiting for the first LCP entry independently of the route-ready paint. That wait changes the browser resource observation cutoff when an LCP entry arrives late. The interrupted series and the two missing-LCP attempts remain recorded above and in the raw logs. A short legacy-CDP mobile table control also completed five measured trials and three warmups without a transport error. The clean 30-trial request-rule result recovered the mobile table acceptance gate. It could not isolate what produced the previous Chromium network notifications.
+
+#### Sort investigation
+
+The first full run measured mobile sort at 642 ms browser p95 with Playwright URL and row assertions active during paint. In five independent CPU profiles, the URL changed within 0.7–1.0 ms, the ordered table DOM appeared in 68–77 ms, and paint completed in 165–178 ms. The hottest sampled application frame was number formatting in the table render. In the controlled 30-trial repeat, moving the existing assertions after the browser paint mark brought mobile browser p95 to 198 ms while Playwright still measured 567 ms. Desktop sort passed the matching 30-trial repeat at 46 ms browser p95. Both original series remain in `.tmp/analytics-browser-timing/request-rule-report.json`. The measured app met the existing budget without a runtime change.
+
+All 20 generated static JavaScript chunks were byte-identical to the saved PR #23 production build. The cold desktop Overview transport p95 rose from 167 KiB to 231 KiB in the revised collection, where the post-LCP cutoff sometimes included prefetch. The two figures have different observation cutoffs. A paired comparison at the same network-idle cutoff transferred exactly the same bytes in all 40 route and device pairs, including five Overview pairs per device and three pairs per device for each other route. The paired desktop Overview was 236,704 bytes on both builds. The original transfer cap passes with zero observed growth. Raw pairs are retained in `.tmp/analytics-browser-timing/paired-js-transfer.json`.
 
 ## Regression gates
 
@@ -59,25 +112,59 @@ Warm navigation exceeded both Playwright wall-clock budgets. A separate five-tri
 - Run the [checksum-backed public similarity protocol](../data/V5_PUBLIC_SIMILARITY_VALIDATION.md) against the checksum-pinned private inputs. Require zero parity failures and rank changes across 22,650 directed comparisons, 158,550 contributions and 906 filter checks. Verify frozen Salah and synthetic V3 SHA-256 values. Keep the 2,571-profile research corpus and raw traces outside public routes, Git and Vercel.
 - Require exact-head CI and independent review for each integration. Record the merged SHA separately from the release candidate and live SHA.
 
-Local Node 22 lint, production build and seed-only smoke passed. Vitest passed 180 tests with three skips. The offline parity protocol independently verified both frozen hashes and reported zero parity failures or rank changes.
+Final Node 22 lint, production build, seed-only smoke, 50 Chromium browser tests and nine separately run cross-route cases passed. Vitest passed 180 tests with three skips. Offline parity verified zero failures and zero rank changes across 22,650 directed comparisons, 158,550 contributions and 906 filter checks. The two frozen artifacts matched their published hashes.
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| Salah study release | `08859017c024dd07261808506f801d704e63810b6d92bc7ba677cde5ea30a254` |
+| Synthetic V3 fixture | `d0a279644b5a7026a693360ae9507b41b49d0a18f5a2db42af168f8ebc610d46` |
 
 ## Owner manual checklist and known limitations
 
-Record commit, device, OS, browser, assistive technology version, expected and actual result, and severity. Mark tests as pass, fail, pending, or unavailable. Use only consented, anonymized scout notes.
+Use the reviewed local build or an explicitly approved test URL. Prepend its origin to each path below. Record the tested SHA, date, device, OS, browser and assistive technology versions, exact URL, action, expected behavior, actual behavior and severity. Save screenshots or speech notes without personal information. Use PASS, FAIL, or UNRESOLVED. If a platform is unavailable, record the reason. Use consented, anonymized scout notes.
 
-| Check | Steps and acceptance | Status |
+| Check | Actions and expected outcomes | Verdict |
 | --- | --- | --- |
-| VoiceOver and Safari | Reach all product areas, choose a Similarity reference, read names and contribution units, navigate table headers, use the chart alternative, and return focus from the Lab inspector. | Pending |
-| NVDA and Chrome or Firefox | Repeat the VoiceOver journey with speech and keyboard. Check status announcements, table headers and focus return after closing evidence. | Availability unverified |
-| Physical touch | On an actual phone, tap near isolated, overlapping and edge points. Choose and cancel. Scroll over the chart and verify no accidental selection. Verify the observation-table alternative. | Pending |
-| Scaling and reflow | Use 200% text sizing and 400% zoom from a 1280 CSS-pixel viewport. Verify visible focus, full values, usable localized table scrolling, and reachable controls. | Pending |
-| Independent scout | Ask the participant to pick a reference, explain a rank and contribution, identify unavailable evidence, compare the pair and restore the saved comparison. Record unaided completion and interpretation errors. | Pending |
+| macOS VoiceOver with Safari | Open `/dashboard/recruitment/similarity?av=1&similarityReference=120353&similarityCandidate=3322`. Use VoiceOver and keyboard to reach Candidate filters and the ranked table. Read a row with header context, open candidate evidence, and read a measurement, denominator, signed difference and contribution. Open `/dashboard/recruitment/lab`, Tab to the plot, use arrows then Enter, and activate Return to inspection control. Speech identifies the controls and measurements, focus returns to the same point, and the observation table offers equivalent player values. | UNRESOLVED |
+| Windows NVDA with Chrome or Firefox | Repeat the Similarity and Lab steps above with NVDA. Use focus mode for chart controls if needed. Apply a nonsense candidate search and hear or discover the resulting zero-match status. In `/dashboard/recruitment/comparison?players=120353,3322,118,8278,19392`, check header association while navigating across the measurement table. | UNRESOLVED |
+| Physical touchscreen | On a phone, open `/dashboard/recruitment/lab`. Tap an isolated point, near an overlap and near the plot edge. Verify the correct inspector or nearby-player chooser appears. Choose, cancel and scroll through the plot. Verify scrolling does not select a player and the observation table remains usable. Open the Similarity URL above and read the same contribution in the narrow evidence cards. | UNRESOLVED |
+| Zoom and text scaling | At a 1280 CSS-pixel desktop viewport, open the Similarity, Lab and Comparison URLs above. Test 200% text scaling and 400% browser zoom. Tab through navigation, filters, table regions and Lab inspector return. Require visible focus, all controls reachable, intact evidence and horizontal scrolling confined to designated table regions. Record the effective CSS viewport and any clipped content. | UNRESOLVED |
+| Independent scout | Give the scout `/dashboard/recruitment/similarity?av=1&players=120353,3322,118,8278,19392&reference=3322`. Ask them to choose a reference, filter candidates, explain an overall rank and one contribution, locate an unavailable measure via the incomplete-profile path at `/dashboard/recruitment/profile?player=11066&section=performance`, open focused Comparison and restore the saved five players. Record elapsed time, unaided completion per task, interpretation errors and any help requested. | UNRESOLVED |
 
-Post-merge CI on `601626e` failed in the filtered Overview-to-Lab journey. React reported a hydration mismatch in the navigation's `aria-current` attribute. Rerunning the failed job on the same SHA passed. A separate local production-mode run passed 49 of 50 browser tests and timed out on the Lab inspector's Add to Comparison after returning from Profile. Track these as separate findings until reproduction establishes a shared cause. A two-worker rerun against the production build passed all 50 cases, including the same Lab test. Keep the original failures open for investigation before release. [Post-merge CI](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47935011713)
+### Intermittent browser failures
+
+| Observation | Original evidence | Controlled reproduction | Verdict |
+| --- | --- | --- | --- |
+| Navigation hydration | The failed dev-mode CI attempt on `601626e` reported React hydration mismatch on `WorkspaceNav` `aria-current`. The captured markup shows an Overview-active server DOM and Lab-active client expectation. The same GitHub run passed on rerun. This localizes the mismatch to route state during hydration, with the initiating timing condition unknown. | 0/20 production serial failures, 0/20 production four-worker failures, 0/20 CI-style dev four-worker failures. | UNRESOLVED |
+| Profile → Back → Lab inspector | The original local production-mode attempt had 49/50 passes. It observed the Lab inspector after Back, resolved Add to Comparison, then reported unstable and detached DOM. The timeout snapshot showed the Profile heading. This identifies a route or DOM transition during interaction. It does not establish a shared cause with the hydration mismatch or indicate a transport error. | 0/20 production serial failures, 0/20 production four-worker failures, 0/20 CI-style dev four-worker failures. | UNRESOLVED |
+
+Each repeat used the existing assertions and zero retries. No app patch was justified by the reproduction data. The original CI failure log, baseline local transcript excerpt and repro logs are retained under ignored `.tmp/phase-8-3d3-original/` and `.tmp/phase-8-3d3-repro/`. The local excerpt is retained from the original transcript because the subsequent Playwright run replaced the original output directory. [Original CI attempt](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47935011713/attempts/1)
+
 
 Chromium and axe cover representative states. They do not establish WCAG conformance. Dense tables require local horizontal scrolling on narrow screens. The 2017/18 reference has 152 published profiles, of which 151 fit the complete-case distance. The study supports statistical proximity within that cohort. Recruitment effectiveness remains unestablished and weight sensitivity reached 60% top-five overlap in the worst case.
 
 An unusable required journey, inaccessible evidence without an equivalent, persistent budget misses, parity or attribution failure, and unverified safeguards block release readiness. Escalate unavailable manual evidence to the owner before a release decision.
+
+## Final acceptance verdicts
+
+| Gate | Verdict | Evidence or action |
+| --- | --- | --- |
+| Starting SHA, base and mergeability | PASS | Verified the live base and clean starting draft against GitHub. Independent review of the updated draft remains required. |
+| GitHub application and dbt CI | PASS | Verified the starting run. Latest exact-head evidence is tracked in the [PR checks](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/pull/24/checks) and final PR handoff. |
+| Deployment restrictions and production target | PASS | Checked the saved Vercel Ignored Build Step, branch restrictions and the production deployment ID. |
+| Lint, unit, build and seed-only smoke | PASS | Node 22 final local checks passed, with 180 unit tests and three explicit skips. |
+| Full Chromium and cross-route acceptance | PASS | 50 production-mode browser tests and nine separate cross-route cases passed. |
+| Frozen artifacts and offline parity | PASS | Both SHA-256 values matched. Zero numerical parity failures and rank changes. |
+| Browser timed render, LCP and interactions | PASS | 24 complete series at original timing ceilings after the documented instrument controls. The throttled-mobile Lab table had 30 valid trials and zero failures. |
+| Static JavaScript growth | PASS | 20 of 20 generated JavaScript chunks matched byte for byte. |
+| Like-for-like route transfer growth | PASS | All 40 desktop and mobile pairs matched at the same network-idle cutoff. |
+| Earlier navigation hydration mismatch | UNRESOLVED | 0/60 controlled reproductions. Original React evidence remains available. |
+| Earlier Data Lab handoff timeout | UNRESOLVED | 0/60 controlled reproductions. The prior DOM detachment remains unexplained. |
+| Earlier Chromium network interruptions | UNRESOLVED | Clean final mobile data and short legacy control. The historic transport trigger remains unknown. |
+| Owner accessibility, physical touch and scaling | UNRESOLVED | Execute the owner checklist and record platform availability and evidence. |
+| Independent scout testing | UNRESOLVED | Execute and record the consented scout tasks. |
+| Integration recommendation | PASS | The evidence PR is suitable for independent integration review. Merge requires owner authorization. |
+| Production release recommendation | UNRESOLVED | Hold for manual evidence and disposition of the open reliability findings. No release SHA has owner authorization. |
 
 ## Manual release and rollback
 
