@@ -125,3 +125,21 @@ test('Explorer and Overview match accented names and honor the same historical s
   await page.getByRole('link', { name: 'Overview', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('1 candidate in view');
 });
+
+test('sets the active Analytics section after shell hydration and keeps it current', async ({page,request}) => {
+  const source = await request.get('/?av=1&q=zzzz&league=France');
+  expect(source.ok()).toBe(true);
+  const navigation = (await source.text()).match(/<nav[^>]+aria-label="Analytics navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  expect(navigation).toContain('Overview');
+  expect(navigation).not.toContain('aria-current=');
+
+  await page.goto('/?av=1&q=zzzz&league=France');
+  const nav = page.getByRole('navigation', {name:'Analytics navigation'});
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Overview');
+  await page.getByRole('link', {name:'Open Data Lab →'}).click();
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Data Lab');
+  await nav.getByRole('link', {name:'Player Explorer'}).click();
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Player Explorer');
+  await page.goBack();
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Data Lab');
+});
