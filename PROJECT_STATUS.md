@@ -1,12 +1,12 @@
 # Project Status
 
-## V5 Phase 8.3C
+## V5 Phase 8.3D.3
 
-Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is integrated through PR #22. Phase 8.3D.2 responsive and accessibility changes are delivered for independent review, with manual validation pending. Performance and release readiness remain separate. Production deployment requires separate authorization.
+Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is integrated through PR #22. Phase 8.3D.2 was independently reviewed and integrated through PR #23 at `601626eebc9abcb5133a8bbf4b47a457fd1373c0`. Phase 8.3D.3 records performance and regression evidence. Manual accessibility and scout evaluation are pending. [Release-readiness record](docs/product/V5_RELEASE_READINESS.md) Production deployment requires separate authorization.
 
 ## QuickScout V5
 
-Phase 8.2B is merged. Phase 8.3A introduces the light-first historical Overview at the root and shared analytical navigation. The legacy provider/seed recommender is available at `/recommender`. Review the Phase 8.3A draft before integration. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
+Phase 8.2B is merged. Phase 8.3A introduces the light-first historical Overview at the root and shared analytical navigation. The legacy provider/seed recommender is available at `/recommender`. The historical Analytics workspace now includes Explorer, Profile, Comparison, Data Lab and arbitrary-target Similarity Discovery. The historical Big Five operational work below retains its own gates. [Development status](docs/product/DEVELOPMENT_STATUS.md)
 
 ## Current Phase
 

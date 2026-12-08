@@ -222,5 +222,5 @@ Aligned with [README.md](README.md) provider integration plan.
 - [x] Phase 8.3C.2B Arbitrary-target Similarity Discovery · integrated in PR #21 with passing post-merge CI.
 - [ ] Phase 8.3D Integration and Quality · cross-route, responsive, accessibility and release validation.
   - [x] 8.3D.1 cross-route acceptance integrated in PR #22 with passing post-merge CI. [State ownership and journeys](docs/product/V5_CROSS_ROUTE_ACCEPTANCE.md)
-  - [x] 8.3D.2 responsive evidence, accessible scatter and shared UX delivered for independent review. [Evidence and manual validation](docs/product/V5_RESPONSIVE_ACCESSIBILITY.md)
-  - [ ] 8.3D.3 measured performance and release readiness.
+  - [x] 8.3D.2 responsive evidence, accessible scatter and shared UX reviewed and integrated through PR #23. Manual checks are pending. [Evidence and manual validation](docs/product/V5_RESPONSIVE_ACCESSIBILITY.md)
+  - [ ] 8.3D.3 measured performance and release readiness. [Baseline and acceptance gates](docs/product/V5_RELEASE_READINESS.md)

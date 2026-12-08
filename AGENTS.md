@@ -50,7 +50,7 @@ When working on the repository:
 
 ### Current Priority Guidance
 
-For V5, prioritize modern performance data and completed-transfer fee feasibility in parallel. Phase 8.1 permits documentation and authorized read-only sampling. Implementation, spending, training and deployment require separate approval. For legacy MVP maintenance, prefer scout workflow improvements before auth or provider expansion:
+For the approved V5 Phase 8.3D.3 milestone, prioritize measured historical Analytics performance, regression coverage, and release evidence. Follow the [release-readiness record](docs/product/V5_RELEASE_READINESS.md). Modern performance and transfer fee feasibility retain their separate gates. Phase 8.1 permits documentation and authorized read-only sampling. Implementation, spending, training and deployment require separate approval. For legacy MVP maintenance, prefer scout workflow improvements before auth or provider expansion:
 
 - Build on existing recommendation-run APIs and Supabase fallback patterns
 - Prioritize recommendation history, run detail/replay, and candidate export UX

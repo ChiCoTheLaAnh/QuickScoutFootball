@@ -2,7 +2,7 @@
 
 **Direction.** Football-native Analytics. Default entry is Overview in Cobalt Blue light. Independent analytics remains available without a brief. Recruitment applies the same evidence to a defined brief and shortlist.
 
-**Starting scope.** The existing 152-player public 2017/18 release. The broader research cohort, modern data, new valuation work, scoped ingestion changes and arbitrary-target public similarity are outside this implementation. This plan starts after independent review and separate implementation approval.
+**Starting scope.** The existing 152-player public 2017/18 release. The broader research cohort, modern data, new valuation work, and scoped ingestion changes remain outside this implementation. Phase 8.3C integrated validated arbitrary-target similarity for the released cohort. This plan starts after independent review and separate implementation approval.
 
 ## Essential work in dependency order
 
@@ -15,7 +15,9 @@
 | 5 · Data Lab | Extend preset and custom XY charts with numerical axes, metric units, pointer tooltips and equivalent keyboard selection, linked player inspector, reference median and distributions. | Reuse [Data Lab workspace](../../app/dashboard/recruitment/lab/LabWorkspace.tsx). Test identical reference geometry and medians before and after a candidate filter. Preserve nulls, point identity, and left/right axes through route transitions. |
 | 6 · Recruitment integration and accessibility | Connect brief, discovery, shared profile/comparison and shortlist within the production shell. Retain standalone analysis. Exercise dense responsive layouts and basic screen-reader navigation on each major route. | Build on the existing [decision board](../../app/dashboard/recruitment/DecisionBoard.tsx) and accessible interaction patterns verified in the isolated prototype. Run app, artifact and benchmark regressions, both desk/mobile journeys and independent workflow testing before release. |
 
-**Evidence contract.** Keep the public dataset and attribution via the existing verified loader. Restrict the 75-observation and 95% display policy to the studied reference. Preserve observed zero, unavailable values, denominator labels, source period, historical affiliations and pooled season metrics. Report similarity as measured style distance and retain the Salah-only public fit. Keep frozen Salah and synthetic V3 release checks as regression gates. [Statistical validation](../data/V5_STATISTICAL_FOUNDATION.md)
+**Evidence contract.** Keep the public dataset and attribution via the existing verified loader. Restrict the 75-observation and 95% display policy to the studied reference. Preserve observed zero, unavailable values, denominator labels, source period, historical affiliations and pooled season metrics. Report similarity as measured style distance and retain the frozen Salah study and fixed 151-profile complete-case fit for Similarity Discovery. Keep frozen Salah and synthetic V3 release checks as regression gates. [Statistical validation](../data/V5_STATISTICAL_FOUNDATION.md)
+
+Phase 8.3D.3 verifies the integrated Analytics journeys and manual release gates. [Release-readiness record](V5_RELEASE_READINESS.md)
 
 ## Optional enhancements after essentials
 

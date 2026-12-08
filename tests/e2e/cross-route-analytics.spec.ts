@@ -80,7 +80,7 @@ test('carries Data Lab axes and selected player through profile and comparison',
   await expect(page.getByRole('heading',{name:'M. Depay'})).toBeVisible();
 });
 
-test('explains an incomplete profile across Discovery and Comparison', async ({page}) => {
+test('explains an incomplete profile across Discovery, Comparison and Data Lab', async ({page}) => {
   await page.goto(base+'/profile?av=1&player=999999&section=performance');
   await expect(page.getByRole('heading',{name:'Player Profile'})).toBeVisible();
   await page.goto(base+'/profile?av=1&player=11066&section=performance');
@@ -99,6 +99,12 @@ test('explains an incomplete profile across Discovery and Comparison', async ({p
   const evidence = page.getByRole('region',{name:'Comparison measurements'});
   await expect(evidence.getByRole('row').filter({hasText:'Non-penalty goals'})).toContainText('Unavailable');
   await expect(evidence.getByRole('row').filter({hasText:'Pass completion'})).not.toContainText('Unavailable');
+  await nav.getByRole('link',{name:'Data Lab'}).click();
+  await expect(page.getByRole('status')).toContainText('1 unplottable');
+  await expect(page.getByRole('complementary',{name:'Player inspection'})).toContainText('Unavailable');
+  await page.getByText('Player data table').click();
+  const observations = page.getByRole('region',{name:'Scrollable player data'});
+  await expect(observations.getByRole('row').filter({hasText:'R. Sterling'})).toContainText('Unavailable');
 });
 
 test('keeps recruitment forms separate while carrying analytics state through their links', async ({page}) => {
@@ -118,7 +124,7 @@ test('keeps recruitment forms separate while carrying analytics state through th
 
 test('restores saved Comparison after a filtered arbitrary-target journey', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
-  await page.goto(similarity+'?av=1&players=120353,3322&reference=3322');
+  await page.goto(similarity+'?av=1&players=120353,3322,118,8278,19392&reference=3322');
   await page.getByLabel('Search reference players').fill('depay');
   await page.getByRole('combobox',{name:'Reference player',exact:true}).selectOption('118');
   const ranked = page.getByRole('table',{name:'Ranked candidates'});
@@ -129,7 +135,7 @@ test('restores saved Comparison after a filtered arbitrary-target journey', asyn
   await page.getByText('Candidate filters',{exact:true}).click();
   await page.getByRole('searchbox',{name:'Search candidates'}).fill('not-a-player');
   await page.getByRole('button',{name:'Apply search'}).click();
-  await expect(page.getByRole('status')).toContainText('0 matching ranked');
+  await expect(page.getByRole('status')).toContainText(/\b0 matching ranked\b/);
   await page.getByRole('button',{name:'Reset filters to show this player'}).click();
   await page.getByRole('link',{name:'Compare with Reference'}).click();
   const headers = page.getByRole('region',{name:'Comparison measurements'}).getByRole('columnheader');
@@ -138,7 +144,11 @@ test('restores saved Comparison after a filtered arbitrary-target journey', asyn
   await expect(headers.nth(1)).toContainText('Reference');
   await expect(headers.nth(2)).toHaveText(name);
   await page.getByRole('link',{name:'Restore previous comparison'}).click();
+  await expect(headers).toHaveCount(6);
   await expect(headers.nth(2)).toContainText('Cristiano Ronaldo');
+  await expect(headers.nth(2)).toContainText('Reference');
+  await page.reload();
+  await expect(headers).toHaveCount(6);
   await expect(headers.nth(2)).toContainText('Reference');
   await page.goBack();
   await page.getByRole('link',{name:'Back to Similarity Discovery'}).click();

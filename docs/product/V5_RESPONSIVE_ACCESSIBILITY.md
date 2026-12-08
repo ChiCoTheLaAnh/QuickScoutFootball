@@ -13,7 +13,7 @@ Baseline `d4f4210231fe4792e7e84352fe7c7ebc14869f79` integrated PR #22 with [pass
 
 Chromium checks cover the principal routes at 320, 390, 768, 1024, and 1440 CSS pixels, mobile evidence, keyboard inspection and focus return, and emulated touch disambiguation. The axe scan uses applicable WCAG 2.0, 2.1, and 2.2 A/AA rules on representative Discovery, Lab, Comparison, Explorer, Profile, and Overview content states. Existing acceptance tests cover shared URL state, published rankings, and legacy workflows. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
-Manual verification remains pending. On a real touch device, check crowded-point selection, cancellation, and scroll gestures. In VoiceOver with Safari and NVDA with Chrome or Firefox, check announcements, chart controls and alternatives, table headers, and return focus. With keyboard and zoom, check visible and unobscured focus, 200% text resizing, contrast and non-color cues, and 320 px reflow. Record browser, device, criterion, and outcome before making a conformance claim.
+PR #23 is integrated. The operator checklist and release gate are tracked in the [release-readiness record](V5_RELEASE_READINESS.md). Manual verification remains pending. On a real touch device, check crowded-point selection, cancellation, and scroll gestures. In VoiceOver with Safari and NVDA with Chrome or Firefox, check announcements, chart controls and alternatives, table headers, and return focus. With keyboard and zoom, check visible and unobscured focus, 200% text resizing, contrast and non-color cues, and 320 px reflow. Record browser, device, criterion, and outcome before making a conformance claim.
 
 ## Screenshot evidence
 

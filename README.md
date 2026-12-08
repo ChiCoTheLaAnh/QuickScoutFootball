@@ -409,6 +409,10 @@ npm run perf:review
 
 ## Deploy to Vercel
 
+### Historical Analytics quality checks
+
+See the [V5 release-readiness record](docs/product/V5_RELEASE_READINESS.md) for the lab benchmark, regression gates, manual accessibility protocol and release checklist.
+
 ### Manual production release policy
 
 GitHub `main` is the integration baseline. Keep `git.deploymentEnabled.main` set to `false` in the project-root `vercel.json` and preserve it on future branches. CI success qualifies a reviewed commit for integration. Production deployment requires explicit owner authorization for the release.
