@@ -38,7 +38,8 @@ export function PlayerComparison({ study }: {study:Study}) {
         <p>Changes here apply to this comparison only.</p>
       </div>}
       {pair ? <div className="pa-actions">
-        <Link href={href(similarityPath,state)}>Back to Similarity Discovery</Link>
+        {/* This return must also work during browser history restoration. */}
+        <a href={href(similarityPath,state)}>Back to Similarity Discovery</a>
         <Link href={href(comparisonPath,state)}>Restore previous comparison</Link>
       </div> : <Link href={href(explorerPath,state)}>Player Explorer</Link>}
       {study.profiles.some(player=>player.id===state.player) && <Link href={href(profilePath,state)}>Back to player profile</Link>}
