@@ -2,20 +2,26 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
 import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import { historicalStudyHref, readHistoricalStudyAnalyticsState } from '@/src/lib/recruitment/historicalStudyState';
 import './analytics/shell.css';
 
 const study = '/dashboard/recruitment';
+const subscribeToHydration = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
 
 export function WorkspaceNav() {
+  // A sibling link can change the route before this Suspense boundary hydrates.
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const path = usePathname();
   const search = useSearchParams();
   const params = new URLSearchParams(search);
   const state = path === study ? readHistoricalStudyAnalyticsState(params) : readAnalyticsState(params);
   const demo = path === study && search.get('demo') === '1';
   const recruitment = ['/dashboard','/recommender',study + '/v3'].includes(path) || demo;
-  const area = recruitment ? 'Recruitment' : path === study ? 'Resources' : 'Analytics';
+  const area = hydrated ? (recruitment ? 'Recruitment' : path === study ? 'Resources' : 'Analytics') : null;
   const sections = [
     { name:'Overview', href:analyticsHref('/',state), active:path==='/' },
     { name:'Player Explorer', href:analyticsHref(study+'/explorer',state), active:path===study+'/explorer' || path===study+'/profile' },
@@ -39,7 +45,7 @@ export function WorkspaceNav() {
       </nav>
     </div>
     <nav className="v5-sections" aria-label="Analytics navigation">
-      {sections.map(({name,href,active}) => <Link key={name} href={href} aria-current={active ? 'page' : undefined}>{name}</Link>)}
+      {sections.map(({name,href,active}) => <Link key={name} href={href} aria-current={hydrated && active ? 'page' : undefined}>{name}</Link>)}
     </nav>
   </header>;
 }
