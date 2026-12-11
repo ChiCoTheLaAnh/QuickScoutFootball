@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { historicalMetrics } from './analyticsState';
+import { historicalMetrics, maxComparisonPlayers } from './analyticsState';
 import { defaultCohortFilters, filterCohort } from './cohort';
 import type { Player } from './wyscout';
 
@@ -27,7 +27,7 @@ export const briefSchema = z.object({
   version: z.literal(1),
   evidence: z.string(),
   criteria,
-  comparison: z.array(z.number().int().positive()).max(5).default([]),
+  comparison: z.array(z.number().int().positive()).max(maxComparisonPlayers).default([]),
   shortlist: z.array(z.object({
     id: z.number().int().positive(),
     savedCriteria: criteria,
@@ -49,6 +49,23 @@ export function newBrief(evidence: string, reference: number | null): Brief {
       sortMetric: 'np_shots90', metrics: [], feasibility: '', mandatoryFeasibility: false,
     },
   };
+}
+
+export function restoreBrief(value: unknown, evidence: string, players: Player[]): Brief {
+  const ids = new Set(players.map(player => player.id));
+  const stored = z.looseObject({comparison: z.unknown().optional()}).parse(value);
+  const comparison = Array.isArray(stored.comparison) ? stored.comparison : [];
+  const selection = [...new Set(comparison.filter(
+    (id): id is number => typeof id === 'number' && ids.has(id),
+  ))].slice(0, maxComparisonPlayers);
+  const brief = briefSchema.parse({...stored, comparison: selection});
+  if (brief.evidence !== evidence || brief.shortlist.some(entry => !ids.has(entry.id))) {
+    throw new Error('Saved evidence is unavailable');
+  }
+  if (brief.criteria.reference !== null && !ids.has(brief.criteria.reference)) {
+    brief.criteria.reference = null;
+  }
+  return brief;
 }
 
 export function evaluateBrief(players: Player[], brief: BriefCriteria) {

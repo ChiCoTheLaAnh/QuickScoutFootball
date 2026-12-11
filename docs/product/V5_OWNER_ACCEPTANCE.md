@@ -34,4 +34,8 @@ Capture time, completion, interpretation errors, help and shortlist relevance. T
 
 The exact baseline passed lint, production build, seed-only smoke, 180 Vitest tests with three skips, 51 Chromium tests and nine separate cross-route cases. Offline parity reported zero failures and zero rank changes, and both frozen hashes matched. The historical Data Lab handoff completed 20/20 runs in each mode, production serial, production four-worker and CI-style dev four-worker. This result leaves the originating timeout unresolved.
 
+The throttled mobile Data Lab table qualification on the integrated SHA had 27 valid measured trials out of 30 and one failed warmup. Chromium reported `ERR_NETWORK_CHANGED` and `ERR_NETWORK_IO_SUSPENDED`. An unthrottled desktop control and a legacy-CDP mobile control each passed five measured trials and three warmups. The ten affected resources later returned HTTP 200. The transport trigger remains unresolved.
+
+The earlier PR #25 Similarity Back-navigation timeout is a separate incident. Its preserved Playwright snapshot shows focused Comparison still displayed when the mobile Feature evidence assertion timed out after the return-link click. The original head `f2d6d15` passed 20 serial and 20 four-worker zero-retry repeats. The snapshot is retained in ignored local evidence under `.tmp/phase-8-4-first-full-suite/`. The initiating cause remains unresolved.
+
 Hold release for manual evidence and an owner disposition of both intermittent reliability findings. Require exact-SHA green CI, protected publication boundaries, evidence and attribution checks, and verified Vercel safeguards. Follow the [staged promotion and rollback procedure](V5_RELEASE_READINESS.md#manual-release-and-rollback) after separate release authorization.

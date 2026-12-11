@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { analyticsHref, maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
+import { maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
 import { briefPath, comparisonPath, explorerPath, formatValue, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { Measurement } from '../../../analytics/Measurements';
@@ -13,7 +13,7 @@ import StudyAttribution from '../StudyAttribution';
 import '../../../analytics/playerAnalytics.css';
 
 export function PlayerComparison({ study }: {study:Study}) {
-  const { state, params, update } = usePlayerAnalytics(study.profiles);
+  const { state, params, update, href } = usePlayerAnalytics(study.profiles);
   const focusReference = study.profiles.find(player => player.id === state.similarityReference);
   const focusCandidate = study.profiles.find(player => player.id === state.similarityCandidate);
   const pair = params.get('focus') === 'similarity' && focusReference && focusCandidate &&
@@ -33,12 +33,15 @@ export function PlayerComparison({ study }: {study:Study}) {
   return <main className="v5-overview pa-workspace">
     <header className="v5-overview-heading"><div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Player Comparison</h1>
       <p>Compare released season measurements against the fixed {study.referenceSize}-player reference.</p></div>
-      {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
+      {params.get('from') === 'brief' && <div>
+        <Link href={briefPath}>Back to recruitment brief</Link>
+        <p>Changes here apply to this comparison only.</p>
+      </div>}
       {pair ? <div className="pa-actions">
-        <Link href={analyticsHref(similarityPath,state)}>Back to Similarity Discovery</Link>
-        <Link href={analyticsHref(comparisonPath,state)}>Restore previous comparison</Link>
-      </div> : <Link href={analyticsHref(explorerPath,state)}>Player Explorer</Link>}
-      {study.profiles.some(player=>player.id===state.player) && <Link href={analyticsHref(profilePath,state)}>Back to player profile</Link>}
+        <Link href={href(similarityPath,state)}>Back to Similarity Discovery</Link>
+        <Link href={href(comparisonPath,state)}>Restore previous comparison</Link>
+      </div> : <Link href={href(explorerPath,state)}>Player Explorer</Link>}
+      {study.profiles.some(player=>player.id===state.player) && <Link href={href(profilePath,state)}>Back to player profile</Link>}
     </header>
     <section className="v5-surface" aria-label="Comparison players">
       {pair ? <p role="status">Focused comparison · {pair[0].name} is the baseline</p> : <div className="pa-tools">
@@ -53,7 +56,7 @@ export function PlayerComparison({ study }: {study:Study}) {
         <p role="status">{selected.length} of {maxComparisonPlayers} players selected</p>
       </div>}
       <ul className="pa-selected">{selected.map(player=><li key={player.id}>
-        <PlayerIdentity player={player} compact href={analyticsHref(profilePath,{...state,section:'overview'},{player:player.id})}/>
+        <PlayerIdentity player={player} compact href={href(profilePath,{...state,section:'overview'},{player:player.id})}/>
         <small>{formatValue(player.minutes)} minutes{reference?.id===player.id?' · Reference':''}</small>
         {!pair && <button type="button" aria-label={'Remove '+player.name} onClick={()=>update(toggleComparison(state,player.id))}>Remove</button>}
       </li>)}</ul>

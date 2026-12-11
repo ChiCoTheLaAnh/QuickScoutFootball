@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { PlayerIdentity } from '@/app/analytics/PlayerIdentity';
-import { analyticsHref, readAnalyticsState, type HistoricalMetric } from '@/src/lib/recruitment/analyticsState';
-import { briefSchema, briefSessionKey, evaluateBrief, newBrief, type Brief, type BriefCriteria } from '@/src/lib/recruitment/brief';
+import { analyticsHref, maxComparisonPlayers, readAnalyticsState, type HistoricalMetric } from '@/src/lib/recruitment/analyticsState';
+import { briefSessionKey, evaluateBrief, newBrief, restoreBrief, type Brief, type BriefCriteria } from '@/src/lib/recruitment/brief';
 import { briefPath, comparisonPath, formatValue, metricDefinitions, profilePath, similarityPath, sortPlayers } from '@/src/lib/recruitment/playerAnalytics';
 import { createPublicSimilarity, distanceLabels, type SimilarityCandidate } from '@/src/lib/recruitment/publicSimilarity';
 import type { Player, Study } from '@/src/lib/recruitment/wyscout';
@@ -29,12 +29,7 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
       try {
         const stored = sessionStorage.getItem(briefSessionKey);
         const initial = stored === null ? newBrief(evidence, target?.id ?? null)
-          : briefSchema.parse(JSON.parse(stored));
-        if (initial.evidence !== evidence ||
-            (initial.criteria.reference !== null && !study.profiles.some(player => player.id === initial.criteria.reference)) ||
-            initial.shortlist.some(({id}) => !study.profiles.some(player => player.id === id))) {
-          throw new Error('Saved evidence is unavailable');
-        }
+          : restoreBrief(JSON.parse(stored), evidence, study.profiles);
         setDraft(initial);
       } catch {
         setError('The saved brief cannot be opened. Start a new brief to replace it.');
@@ -65,6 +60,8 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
     ...performanceOrder.filter(player => !ranking.has(player.id)),
   ] : performanceOrder;
   const eligible = ordered.filter(player => byId.get(player.id)?.status === 'eligible');
+  const rankedEligible = eligible.filter(player => ranking.has(player.id));
+  const performanceEligible = eligible.filter(player => !ranking.has(player.id));
   const unresolved = ordered.filter(player => byId.get(player.id)?.status === 'unresolved');
   const clubNames = [...new Set(study.profiles.flatMap(player => player.clubs
     .filter(club => !criteria?.league || club.league === criteria.league).map(club => club.name)))].sort();
@@ -95,6 +92,15 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
     }]});
   }
 
+  function toggleSelection(id: number) {
+    if (!draft) return;
+    if (selected.includes(id)) {
+      save({...draft, comparison: selected.filter(item => item !== id)});
+    } else if (selected.length < maxComparisonPlayers) {
+      save({...draft, comparison: [...selected, id]});
+    }
+  }
+
   function candidateCard(player: Player) {
     const rank = ranking.get(player.id);
     const evaluation = byId.get(player.id);
@@ -120,8 +126,8 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
       <p>Feasibility · Unavailable{criteria?.mandatoryFeasibility ? ' · Required evidence unresolved' : ''}</p>
       <div className="brief-actions">
         <Link href={analyticsHref(profilePath, {...analytics, section: 'performance'}, {player: player.id}) + '&from=brief'}>Profile for {player.name}</Link>
-        <label><input type="checkbox" checked={checked} disabled={!checked && selected.length >= 5}
-          onChange={() => { if (draft) save({...draft, comparison: checked ? selected.filter(id => id !== player.id) : [...selected, player.id]}); }}/>
+        <label><input type="checkbox" checked={checked} disabled={!checked && selected.length >= maxComparisonPlayers}
+          onChange={() => toggleSelection(player.id)}/>
           Compare {player.name}</label>
         <button type="button" aria-label={saved ? player.name + ' is shortlisted' : 'Shortlist ' + player.name}
           disabled={saved || evaluation?.status !== 'eligible'} onClick={() => shortlist(player)}>{saved ? 'Shortlisted' : 'Add to shortlist'}</button>
@@ -202,16 +208,41 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
       <section className="brief-panel" id="brief-candidates" aria-labelledby="brief-discovery">
         <h2 id="brief-discovery">Candidate discovery</h2>
         {!ready && <p>Enter an objective{criteria.mode === 'replacement' ? ' and choose a reference player' : ''} to see candidates.</p>}
+        <section className="v5-surface brief-panel" aria-labelledby="brief-comparison">
+          <h3 id="brief-comparison">Saved comparison selection</h3>
+          <p>{selected.length} of {maxComparisonPlayers} selected for comparison.</p>
+          {selected.length > 0 && <ul className="brief-selection">
+            {selected.map(id => {
+              const player = study.profiles.find(item => item.id === id)!;
+              return <li key={id}>
+                <Link href={analyticsHref(profilePath, {...analytics, section: 'performance'}, {player: id}) + '&from=brief'}>{player.name}</Link>
+                <span>{byId.get(id)?.status ?? (reference === id ? 'Current reference' : 'Outside current filters')}</span>
+                <button type="button" aria-label={'Remove ' + player.name + ' from brief comparison'} onClick={() => toggleSelection(id)}>Remove</button>
+              </li>;
+            })}
+          </ul>}
+          {selected.length >= 2 && <>
+            <Link href={analyticsHref(comparisonPath, {...analytics, players:selected, reference:selected[0]}) + '&from=brief'}>Open selected comparison</Link>
+            <p>Edits in Comparison stay with that view. Your saved selection stays here.</p>
+          </>}
+        </section>
         {ready && <>
           <p role="status">{eligible.length} eligible · {unresolved.length} unresolved · {comparisons.length - eligible.length - unresolved.length} excluded by required measures · {comparisons.length} in scope</p>
           {!comparisons.length && <p>No released profiles match these filters.</p>}
           {criteria.mode === 'replacement' && ranked?.status !== 'ok' && <p>Similarity is unavailable for this reference. Choose a complete reference or switch to role-first discovery.</p>}
           {ranked?.status === 'ok' && comparisons.length > 0 && !comparisons.some(({player,status}) => status !== 'excluded' && ranking.has(player.id)) &&
             <p>No matching candidates have available similarity evidence.</p>}
-          <p>{selected.length} of 5 selected for comparison. {selected.length >= 2 &&
-            <Link href={analyticsHref(comparisonPath, {...analytics, players:selected, reference:selected[0]}) + '&from=brief'}>Open selected comparison</Link>}</p>
-          <ul className="brief-list">{(showAll ? eligible : eligible.slice(0,12)).map(candidateCard)}</ul>
-          {eligible.length > 12 && <button type="button" onClick={() => setShowAll(all => !all)}>{showAll ? 'Show first 12 candidates' : 'Show all eligible candidates'}</button>}
+          {rankedEligible.length > 0 && <section aria-labelledby="brief-ranked">
+            <h3 id="brief-ranked">Similarity-ranked eligible candidates</h3>
+            <ul className="brief-list">{(showAll ? rankedEligible : rankedEligible.slice(0,12)).map(candidateCard)}</ul>
+          </section>}
+          {performanceEligible.length > 0 && <section aria-labelledby="brief-performance">
+            <h3 id="brief-performance">{criteria.mode === 'replacement' ? 'Performance evidence only' : 'Performance-ranked eligible candidates'}</h3>
+            {criteria.mode === 'replacement' && <p>These eligible candidates have no similarity distance. Their order follows the selected performance measure.</p>}
+            <ul className="brief-list">{(showAll ? performanceEligible : performanceEligible.slice(0,12)).map(candidateCard)}</ul>
+          </section>}
+          {Math.max(rankedEligible.length, performanceEligible.length) > 12 &&
+            <button type="button" onClick={() => setShowAll(all => !all)}>{showAll ? 'Show fewer candidates' : 'Show all eligible candidates'}</button>}
           {unresolved.length > 0 && <details><summary>Unresolved candidates ({unresolved.length})</summary>
             <ul className="brief-list">{unresolved.map(candidateCard)}</ul></details>}
         </>}
@@ -231,7 +262,7 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
               <p>{entry.savedCriteria.objective} · {entry.savedCriteria.mode} · Wyscout 2017/18</p>
               <p>{entry.savedCriteria.profile}</p>
               <p>{entry.savedCriteria.league || 'All competitions'} · {entry.savedCriteria.club || 'All clubs'} · {entry.savedCriteria.minMinutes} minimum minutes</p>
-              {entry.savedCriteria.reference !== null && <p>Reference · {study.profiles.find(player => player.id === entry.savedCriteria.reference)?.name}</p>}
+              {entry.savedCriteria.reference !== null && <p>Reference · {study.profiles.find(player => player.id === entry.savedCriteria.reference)?.name ?? 'Unavailable in this release'}</p>}
               {entry.savedCriteria.metrics.map((item,index) => <p key={index}>{study.metrics.find(metric => metric.key === item.metric)?.label} ≥ {item.minimum} · {item.required ? 'Required' : 'Preferred'}</p>)}
               <p>{entry.savedCriteria.feasibility}</p><p>Evidence SHA-256 · <code>{draft.evidence}</code></p>
             </details>
