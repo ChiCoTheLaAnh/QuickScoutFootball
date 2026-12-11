@@ -227,3 +227,8 @@ Aligned with [README.md](README.md) provider integration plan.
 
 - [ ] Historical Analytics owner acceptance, independent scout evidence and separate release authorization. [Owner acceptance runbook](docs/product/V5_OWNER_ACCEPTANCE.md)
 - [ ] Phase 8.4 review and scout acceptance for the historical recruitment brief, candidate discovery and working shortlist. Implementation uses the existing published cohort. [V5 master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)
+
+- [x] Phase 8.5A desk audit and preregistered protocol recorded. [Transfer evidence](docs/data/V5_TRANSFER_EVIDENCE.md)
+- [ ] Phase 8.5A sample entitlement and independent completion denominator resolved.
+- [ ] Phases 8.5B–D entitled label and performance audits, identity reconciliation, and point-in-time feasibility.
+- [ ] Phase 8.5E independent readiness review and owner decision. Phase 8.6 remains unresolved.
