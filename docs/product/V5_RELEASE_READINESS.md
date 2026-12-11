@@ -59,7 +59,7 @@ The final run recorded 722 measured attempts and 11 failed or diagnostically fla
 
 Warm navigation exceeded both Playwright wall-clock budgets. A separate five-trial browser check timed the click to the destination heading and paint at 370–385 ms on desktop and 505–527 ms on mobile. That indicates substantial test-driver polling overhead. Use a full series of browser-timed trials before treating navigation as an app bottleneck. Mobile Explorer sorting reached 592 ms p95 against the 300 ms ceiling in a clean wall-clock run. Five separate browser-timed change-to-paint trials were 158–206 ms. Repeat both interactions with full browser-timed series before deciding whether to change the app.
 
-### Final browser-timed verification
+### Browser-timed verification before the hydration fix
 
 Measured app baseline `cd979ac15ae6666dea449cb14bf3071140dba5fc` on Apple M4, Darwin 25.5.0, Node v22.23.5 and Chromium 148.0.7778.96. Timing cells show median / p95 / minimum–maximum in milliseconds. Warm LCP describes the source page and is omitted from the action table. JS columns show transfer / decoded p95 KiB.
 
@@ -98,13 +98,44 @@ Measured app baseline `cd979ac15ae6666dea449cb14bf3071140dba5fc` on Apple M4, Da
 - Preserved prior desktop Overview had 1 failed trials including warmups. No LCP observation.
 - Preserved prior desktop Overview had 2 failed trials including warmups. No LCP observation.
 
-The final matrix contains 720 valid measured trials across 24 series. The desktop Overview row uses a 30-trial repeat after waiting for the first LCP entry independently of the route-ready paint. That wait changes the browser resource observation cutoff when an LCP entry arrives late. The interrupted series and the two missing-LCP attempts remain recorded above and in the raw logs. A short legacy-CDP mobile table control also completed five measured trials and three warmups without a transport error. The clean 30-trial request-rule result recovered the mobile table acceptance gate. It could not isolate what produced the previous Chromium network notifications.
+The pre-fix matrix contains 720 valid measured trials across 24 series. The desktop Overview row uses a 30-trial repeat after waiting for the first LCP entry independently of the route-ready paint. That wait changes the browser resource observation cutoff when an LCP entry arrives late. The interrupted series and the two missing-LCP attempts remain recorded above and in the raw logs. A short legacy-CDP mobile table control also completed five measured trials and three warmups without a transport error. The clean 30-trial request-rule result recovered the mobile table acceptance gate. It could not isolate what produced the previous Chromium network notifications.
 
 #### Sort investigation
 
-The first full run measured mobile sort at 642 ms browser p95 with Playwright URL and row assertions active during paint. In five independent CPU profiles, the URL changed within 0.7–1.0 ms, the ordered table DOM appeared in 68–77 ms, and paint completed in 165–178 ms. The hottest sampled application frame was number formatting in the table render. In the controlled 30-trial repeat, moving the existing assertions after the browser paint mark brought mobile browser p95 to 198 ms while Playwright still measured 567 ms. Desktop sort passed the matching 30-trial repeat at 46 ms browser p95. Both original series remain in `.tmp/analytics-browser-timing/request-rule-report.json`. The measured app met the existing budget without a runtime change.
+The first full run measured mobile sort at 642 ms browser p95 with Playwright URL and row assertions active during paint. In five independent CPU profiles, the URL changed within 0.7–1.0 ms, the ordered table DOM appeared in 68–77 ms, and paint completed in 165–178 ms. The hottest sampled application frame was number formatting in the table render. In the controlled 30-trial repeat, moving the existing assertions after the browser paint mark brought mobile browser p95 to 198 ms while Playwright still measured 567 ms. Desktop sort passed the matching 30-trial repeat at 46 ms browser p95. Both original series remain in `.tmp/analytics-browser-timing-before-nav-fix/request-rule-report.json`. The measured app met the existing sort budget without a performance optimization.
 
-All 20 generated static JavaScript chunks were byte-identical to the saved PR #23 production build. The cold desktop Overview transport p95 rose from 167 KiB to 231 KiB in the revised collection, where the post-LCP cutoff sometimes included prefetch. The two figures have different observation cutoffs. A paired comparison at the same network-idle cutoff transferred exactly the same bytes in all 40 route and device pairs, including five Overview pairs per device and three pairs per device for each other route. The paired desktop Overview was 236,704 bytes on both builds. The original transfer cap passes with zero observed growth. Raw pairs are retained in `.tmp/analytics-browser-timing/paired-js-transfer.json`.
+Before the hydration fix, all 20 generated static JavaScript chunks were byte-identical to the saved PR #23 production build. The cold desktop Overview transport p95 rose from 167 KiB to 231 KiB in the revised collection, where the post-LCP cutoff sometimes included prefetch. The two figures have different observation cutoffs. Before the hydration fix, a paired comparison at the same network-idle cutoff transferred exactly the same bytes in all 40 route and device pairs, including five Overview pairs per device and three pairs per device for each other route. The paired desktop Overview was 236,704 bytes on both builds. This established the pre-fix transfer baseline. Raw pairs are retained in `.tmp/analytics-browser-timing-before-nav-fix/paired-js-transfer.json`.
+
+### Final browser timing after the hydration fix
+
+Measured commit `6503418647f555c269361f28dce17feda4c808bd` on Apple M4 with Chromium 148.0.7778.96. Each series has 30 valid measured trials and zero failures. All 36 warmups completed. Values are median / p95 / minimum–maximum in milliseconds.
+
+| Profile | Scenario | Browser | Playwright | Cold LCP | Verdict |
+| --- | --- | ---: | ---: | ---: | --- |
+| Desktop | Overview | 38 / 43 / 35–45 | 65 / 73 / 64–97 | 68 / 76 / 64–76 | PASS |
+| Desktop | Explorer | 166 / 202 / 94–448 | 173 / 239 / 158–451 | 128 / 200 / 92–448 | PASS |
+| Desktop | Profile | 82 / 343 / 65–344 | 85 / 345 / 72–345 | 80 / 340 / 64–340 | PASS |
+| Desktop | Comparison | 78 / 355 / 66–356 | 85 / 364 / 72–364 | 76 / 364 / 64–364 | PASS |
+| Desktop | Lab | 86 / 91 / 76–98 | 93 / 98 / 85–143 | 84 / 92 / 72–92 | PASS |
+| Desktop | Similarity | 98 / 152 / 85–382 | 105 / 162 / 94–384 | 100 / 152 / 88–384 | PASS |
+| Desktop | Navigation | 418 / 433 / 393–443 | 916 / 933 / 902–933 | — | PASS |
+| Desktop | Reference | 59 / 63 / 24–65 | 80 / 92 / 71–93 | — | PASS |
+| Desktop | Filter | 32 / 33 / 30–33 | 70 / 84 / 56–85 | — | PASS |
+| Desktop | Scatter | 26 / 33 / 17–33 | 65 / 69 / 47–72 | — | PASS |
+| Desktop | Table | 55 / 70 / 38–72 | 118 / 134 / 99–136 | — | PASS |
+| Desktop | Sort | 42 / 45 / 38–45 | 133 / 146 / 130–183 | — | PASS |
+| Mobile | Overview | 553 / 562 / 526–564 | 554 / 565 / 526–568 | 560 / 1568 / 524–1568 | PASS |
+| Mobile | Explorer | 1734 / 1754 / 1706–1784 | 2294 / 2339 / 2274–2417 | 1732 / 1752 / 1708–1784 | PASS |
+| Mobile | Profile | 1567 / 1585 / 1545–1591 | 2032 / 2046 / 1570–2052 | 1564 / 1580 / 1544–1596 | PASS |
+| Mobile | Comparison | 1583 / 1605 / 1570–1606 | 2045 / 2060 / 1610–2069 | 1584 / 1596 / 1572–1608 | PASS |
+| Mobile | Lab | 1653 / 1674 / 1651–1687 | 2076 / 2109 / 2072–2144 | 1656 / 1676 / 1652–1688 | PASS |
+| Mobile | Similarity | 1959 / 1974 / 1954–1980 | 2028 / 2047 / 2025–2069 | 1960 / 1976 / 1956–1980 | PASS |
+| Mobile | Navigation | 591 / 629 / 570–681 | 1011 / 1075 / 995–1109 | — | PASS |
+| Mobile | Reference | 198 / 219 / 117–232 | 246 / 283 / 238–437 | — | PASS |
+| Mobile | Filter | 33 / 37 / 29–37 | 114 / 120 / 90–136 | — | PASS |
+| Mobile | Scatter | 65 / 76 / 63–76 | 147 / 164 / 142–197 | — | PASS |
+| Mobile | Table | 68 / 73 / 50–75 | 240 / 257 / 216–290 | — | PASS |
+| Mobile | Sort | 182 / 199 / 173–199 | 539 / 600 / 522–731 | — | PASS |
 
 ## Regression gates
 
@@ -112,7 +143,7 @@ All 20 generated static JavaScript chunks were byte-identical to the saved PR #2
 - Run the [checksum-backed public similarity protocol](../data/V5_PUBLIC_SIMILARITY_VALIDATION.md) against the checksum-pinned private inputs. Require zero parity failures and rank changes across 22,650 directed comparisons, 158,550 contributions and 906 filter checks. Verify frozen Salah and synthetic V3 SHA-256 values. Keep the 2,571-profile research corpus and raw traces outside public routes, Git and Vercel.
 - Require exact-head CI and independent review for each integration. Record the merged SHA separately from the release candidate and live SHA.
 
-Final Node 22 lint, production build, seed-only smoke, 50 Chromium browser tests and nine separately run cross-route cases passed. Vitest passed 180 tests with three skips. Offline parity verified zero failures and zero rank changes across 22,650 directed comparisons, 158,550 contributions and 906 filter checks. The two frozen artifacts matched their published hashes.
+Final Node 22 lint, production build, seed-only smoke, 51 Chromium browser tests and nine separately run cross-route cases passed. Vitest passed 180 tests with three skips. Offline parity verified zero failures and zero rank changes across 22,650 directed comparisons, 158,550 contributions and 906 filter checks. The two frozen artifacts matched their published hashes.
 
 | Frozen artifact | SHA-256 |
 | --- | --- |
@@ -135,10 +166,10 @@ Use the reviewed local build or an explicitly approved test URL. Prepend its ori
 
 | Observation | Original evidence | Controlled reproduction | Verdict |
 | --- | --- | --- | --- |
-| Navigation hydration | The failed dev-mode CI attempt on `601626e` reported React hydration mismatch on `WorkspaceNav` `aria-current`. The captured markup shows an Overview-active server DOM and Lab-active client expectation. The same GitHub run passed on rerun. This localizes the mismatch to route state during hydration, with the initiating timing condition unknown. | 0/20 production serial failures, 0/20 production four-worker failures, 0/20 CI-style dev four-worker failures. | UNRESOLVED |
+| Navigation hydration | The failed dev-mode CI attempt on `601626e` reported an `aria-current` mismatch between the Overview-active server DOM and a Lab-active client. The same run passed on rerun. Final CI on `8149ceb` reproduced that mismatch in two journeys, with Data Lab and Explorer as the expected destination in the two traces. This narrows the cause to the shared navigation rendering pathname-dependent active markers while its Suspense boundary is still hydrating and a sibling link has already changed the route. | Before the fix, 0/20 production serial failures, 0/20 production four-worker failures and 0/20 CI-style dev four-worker failures. In final hosted CI before the fix, 2/50 journeys failed on the same mismatch. | PASS after targeted fix and verification |
 | Profile → Back → Lab inspector | The original local production-mode attempt had 49/50 passes. It observed the Lab inspector after Back, resolved Add to Comparison, then reported unstable and detached DOM. The timeout snapshot showed the Profile heading. This identifies a route or DOM transition during interaction. It does not establish a shared cause with the hydration mismatch or indicate a transport error. | 0/20 production serial failures, 0/20 production four-worker failures, 0/20 CI-style dev four-worker failures. | UNRESOLVED |
 
-Each repeat used the existing assertions and zero retries. No app patch was justified by the reproduction data. The original CI failure log, baseline local transcript excerpt and repro logs are retained under ignored `.tmp/phase-8-3d3-original/` and `.tmp/phase-8-3d3-repro/`. The local excerpt is retained from the original transcript because the subsequent Playwright run replaced the original output directory. [Original CI attempt](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47935011713/attempts/1)
+Each repeat used the existing assertions and zero retries. After the hosted reproduction, a new regression failed before the fix on the server-rendered active marker. The fix gives the server and first hydration render the same neutral current-page state. Once the shell hydrates, it applies the existing pathname-derived marker. Links and URL-state logic are unchanged. The new test verifies exactly one active marker after hydration, after navigation into Data Lab and Explorer, and after Back. It and the four related dev-mode cases passed with the original browser-warning checks intact. The local Lab inspector handoff still has no justified app patch. The original CI failure log, baseline local transcript excerpt and repro logs are retained under ignored `.tmp/phase-8-3d3-original/` and `.tmp/phase-8-3d3-repro/`. The local excerpt is retained from the original transcript because the subsequent Playwright run replaced the original output directory. [Original CI attempt](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/47935011713/attempts/1) · [Hosted reproduction before fix](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/actions/runs/48103529324)
 
 
 Chromium and axe cover representative states. They do not establish WCAG conformance. Dense tables require local horizontal scrolling on narrow screens. The 2017/18 reference has 152 published profiles, of which 151 fit the complete-case distance. The study supports statistical proximity within that cohort. Recruitment effectiveness remains unestablished and weight sensitivity reached 60% top-five overlap in the worst case.
@@ -150,15 +181,15 @@ An unusable required journey, inaccessible evidence without an equivalent, persi
 | Gate | Verdict | Evidence or action |
 | --- | --- | --- |
 | Starting SHA, base and mergeability | PASS | Verified the live base and clean starting draft against GitHub. Independent review of the updated draft remains required. |
-| GitHub application and dbt CI | PASS | Verified the starting run. Latest exact-head evidence is tracked in the [PR checks](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/pull/24/checks) and final PR handoff. |
+| GitHub application and dbt CI | PASS | Verified the starting run. Application and dbt also passed on the fix and regression-test head. Latest exact-head evidence is tracked in the [PR checks](https://github.com/ChiCoTheLaAnh/QuickScoutFootball/pull/24/checks) and final PR handoff. |
 | Deployment restrictions and production target | PASS | Checked the saved Vercel Ignored Build Step, branch restrictions and the production deployment ID. |
 | Lint, unit, build and seed-only smoke | PASS | Node 22 final local checks passed, with 180 unit tests and three explicit skips. |
-| Full Chromium and cross-route acceptance | PASS | 50 production-mode browser tests and nine separate cross-route cases passed. |
+| Full Chromium and cross-route acceptance | PASS | 51 production-mode browser tests and nine separate cross-route cases passed. |
 | Frozen artifacts and offline parity | PASS | Both SHA-256 values matched. Zero numerical parity failures and rank changes. |
-| Browser timed render, LCP and interactions | PASS | 24 complete series at original timing ceilings after the documented instrument controls. The throttled-mobile Lab table had 30 valid trials and zero failures. |
-| Static JavaScript growth | PASS | 20 of 20 generated JavaScript chunks matched byte for byte. |
-| Like-for-like route transfer growth | PASS | All 40 desktop and mobile pairs matched at the same network-idle cutoff. |
-| Earlier navigation hydration mismatch | UNRESOLVED | 0/60 controlled reproductions. Original React evidence remains available. |
+| Browser timed render, LCP and interactions | PASS | 24 post-fix series and 720 valid measured trials met the original timing ceilings. The throttled-mobile Lab table had 30 valid trials and zero failures. |
+| Static JavaScript growth | PASS | The hydration fix added 94 uncompressed bytes across the generated static JavaScript chunks. |
+| Like-for-like route transfer growth | PASS | All 40 post-fix desktop and mobile comparisons added 58 transferred bytes at the same network-idle cutoff, below the original cap. Raw data are in `.tmp/analytics-browser-timing/post-fix-js-transfer.json`. |
+| Navigation hydration mismatch | PASS | The hosted recurrence identified the active-marker mismatch. The focused regression failed before the fix and passed after it. |
 | Earlier Data Lab handoff timeout | UNRESOLVED | 0/60 controlled reproductions. The prior DOM detachment remains unexplained. |
 | Earlier Chromium network interruptions | UNRESOLVED | Clean final mobile data and short legacy control. The historic transport trigger remains unknown. |
 | Owner accessibility, physical touch and scaling | UNRESOLVED | Execute the owner checklist and record platform availability and evidence. |
