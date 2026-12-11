@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PlayerIdentity } from '@/app/analytics/PlayerIdentity';
 import { usePlayerAnalytics } from '@/app/analytics/usePlayerAnalytics';
-import { analyticsHref, hasCustomCandidateFilters, maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
+import { hasCustomCandidateFilters, maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
 import { defaultCohortFilters, normalizeCandidateQuery } from '@/src/lib/recruitment/cohort';
-import { comparisonPath, formatValue, profilePath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { briefPath, comparisonPath, formatValue, profilePath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import { createPublicSimilarity, distanceLabels, filterSimilarity, missingSimilarityMetrics } from '@/src/lib/recruitment/publicSimilarity';
 import { historicalStudyHref } from '@/src/lib/recruitment/historicalStudyState';
 import type { Player, Study } from '@/src/lib/recruitment/wyscout';
@@ -24,7 +24,7 @@ function missingReason(study: Study, player: Player) {
 }
 
 export function SimilarityDiscovery({ study }: { study:Study }) {
-  const { state, params, update } = usePlayerAnalytics(study.profiles);
+  const { state, params, update, href } = usePlayerAnalytics(study.profiles);
   const { similarityReference, similarityCandidate, filters, query } = state;
   const [referenceQuery, setReferenceQuery] = useState('');
   const inspector = useRef<HTMLElement>(null);
@@ -73,11 +73,12 @@ export function SimilarityDiscovery({ study }: { study:Study }) {
   }
 
   const reset = () => update({ filters:defaultCohortFilters, query:'' });
-  const profile = (id:number) => analyticsHref(profilePath, { ...state, section:'performance' }, { player:id });
+  const profile = (id:number) => href(profilePath, { ...state, section:'performance' }, { player:id });
 
   return <main className="v5-overview pa-workspace similarity">
     <header className="v5-overview-heading">
       <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Similarity Discovery</h1>
+        {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
         <p>Measured similarity describes how closely two players align across seven historical performance metrics.</p></div>
       <Link href={historicalStudyHref(state)}>Historical Salah study</Link>
     </header>
@@ -151,7 +152,7 @@ export function SimilarityDiscovery({ study }: { study:Study }) {
           tabIndex={-1} ref={inspector} aria-labelledby="similarity-evidence-heading">
           <h2 id="similarity-evidence-heading">Selected-candidate evidence</h2>
           <SimilarityEvidence reference={reference} candidate={candidate} ranked={selected} metrics={study.metrics}
-            profileHref={profile(candidate.id)} focusHref={analyticsHref(comparisonPath,state) + '&focus=similarity'}
+            profileHref={profile(candidate.id)} focusHref={href(comparisonPath,state) + '&focus=similarity'}
             add={() => update(toggleComparison(state,candidate.id))}
             comparisonState={state.players.includes(candidate.id) ? 'added' : state.players.length >= maxComparisonPlayers ? 'full' : 'available'}/>
           <a href={'#inspect-player-' + candidate.id}>Back to candidate in ranking</a>

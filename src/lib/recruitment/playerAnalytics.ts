@@ -2,6 +2,7 @@ import { maxComparisonPlayers, type AnalyticsState, type HistoricalMetric, type 
 import type { Player } from './wyscout';
 
 export const studyPath = '/dashboard/recruitment';
+export const briefPath = studyPath + '/brief';
 export const explorerPath = studyPath + '/explorer';
 export const profilePath = studyPath + '/profile';
 export const comparisonPath = studyPath + '/comparison';

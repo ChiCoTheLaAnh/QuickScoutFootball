@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
 import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import { historicalStudyHref, readHistoricalStudyAnalyticsState } from '@/src/lib/recruitment/historicalStudyState';
+import { briefPath } from '@/src/lib/recruitment/playerAnalytics';
 import './analytics/shell.css';
 
 const study = '/dashboard/recruitment';
@@ -20,7 +21,7 @@ export function WorkspaceNav() {
   const params = new URLSearchParams(search);
   const state = path === study ? readHistoricalStudyAnalyticsState(params) : readAnalyticsState(params);
   const demo = path === study && search.get('demo') === '1';
-  const recruitment = ['/dashboard','/recommender',study + '/v3'].includes(path) || demo;
+  const recruitment = ['/dashboard','/recommender',study + '/v3',briefPath].includes(path) || demo;
   const area = hydrated ? (recruitment ? 'Recruitment' : path === study ? 'Resources' : 'Analytics') : null;
   const sections = [
     { name:'Overview', href:analyticsHref('/',state), active:path==='/' },
@@ -36,7 +37,7 @@ export function WorkspaceNav() {
       <nav aria-label="Product areas">
         <Link href={analyticsHref('/',state)} aria-current={area==='Analytics' ? 'true' : undefined}>Analytics</Link>
         <details><summary className={area==='Recruitment' ? 'v5-current' : undefined}>Recruitment</summary>
-          <div className="v5-menu"><Link href={analyticsHref('/recommender',state)}>Player recommender</Link><Link href={analyticsHref('/dashboard',state)}>Scouting dashboard</Link>
+          <div className="v5-menu"><Link prefetch={false} href={briefPath}>Recruitment brief</Link><Link href={analyticsHref('/recommender',state)}>Player recommender</Link><Link href={analyticsHref('/dashboard',state)}>Scouting dashboard</Link>
             <Link href={historicalStudyHref(state)+'&demo=1'}>Synthetic decision brief</Link><Link href={analyticsHref(study+'/v3',state)}>Synthetic workspace V3</Link></div>
         </details>
         <details><summary className={area==='Resources' ? 'v5-current' : undefined}>Resources</summary>

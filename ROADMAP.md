@@ -223,4 +223,7 @@ Aligned with [README.md](README.md) provider integration plan.
 - [ ] Phase 8.3D Integration and Quality · cross-route, responsive, accessibility and release validation.
   - [x] 8.3D.1 cross-route acceptance integrated in PR #22 with passing post-merge CI. [State ownership and journeys](docs/product/V5_CROSS_ROUTE_ACCEPTANCE.md)
   - [x] 8.3D.2 responsive evidence, accessible scatter and shared UX reviewed and integrated through PR #23. Manual checks are pending. [Evidence and manual validation](docs/product/V5_RESPONSIVE_ACCESSIBILITY.md)
-  - [ ] 8.3D.3 measured performance and release readiness. [Baseline and acceptance gates](docs/product/V5_RELEASE_READINESS.md)
+  - [x] 8.3D.3 measured performance and release readiness engineering integrated in PR #24. [Baseline and acceptance gates](docs/product/V5_RELEASE_READINESS.md)
+
+- [ ] Historical Analytics owner acceptance, independent scout evidence and separate release authorization. [Owner acceptance runbook](docs/product/V5_OWNER_ACCEPTANCE.md)
+- [ ] Phase 8.4 review and scout acceptance for the historical recruitment brief, candidate discovery and working shortlist. Implementation uses the existing published cohort. [V5 master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)

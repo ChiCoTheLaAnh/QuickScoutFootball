@@ -2,7 +2,11 @@
 
 ## V5 Phase 8.3D.3
 
-Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is integrated through PR #22. Phase 8.3D.2 was independently reviewed and integrated through PR #23 at `601626eebc9abcb5133a8bbf4b47a457fd1373c0`. Phase 8.3D.3 records performance and regression evidence. Manual accessibility and scout evaluation are pending. [Release-readiness record](docs/product/V5_RELEASE_READINESS.md) Production deployment requires separate authorization.
+Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is integrated through PR #22. Phase 8.3D.2 was independently reviewed and integrated through PR #23 at `601626eebc9abcb5133a8bbf4b47a457fd1373c0`. Phase 8.3D.3 integrated in PR #24 at `02c537e` with both post-merge CI jobs passing. Manual accessibility and scout evaluation are pending. [Release-readiness record](docs/product/V5_RELEASE_READINESS.md) Production deployment requires separate authorization.
+
+## V5 Phase 8.4 historical recruitment briefs
+
+The feature branch implements a browser-session brief, historical candidate discovery, existing profile and comparison handoffs, and a working shortlist for video review. Independent review and scout validation are pending. Modern data and valuation retain their separate gates.
 
 ## QuickScout V5
 

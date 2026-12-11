@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { analyticsHref, maxComparisonPlayers, profileSections } from '@/src/lib/recruitment/analyticsState';
-import { comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { maxComparisonPlayers, profileSections } from '@/src/lib/recruitment/analyticsState';
+import { briefPath, comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import { historicalStudyHref } from '@/src/lib/recruitment/historicalStudyState';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { MetricList } from '../../../analytics/Measurements';
@@ -14,14 +14,14 @@ import '../../../analytics/playerAnalytics.css';
 const labels = { overview:'Overview', performance:'Performance', similar:'Similar Players', comparison:'Comparison' };
 
 export function PlayerProfile({ study }: { study: Study }) {
-  const { state, update } = usePlayerAnalytics(study.profiles);
+  const { state, params, update, href } = usePlayerAnalytics(study.profiles);
   const player = study.profiles.find(item=>item.id===state.player);
-  const explorer = analyticsHref(explorerPath,state);
+  const explorer = href(explorerPath,state);
   if (!player) return <main className="v5-overview"><h1>Player Profile</h1><p>Choose a released player in <Link href={explorer}>Player Explorer</Link>.</p></main>;
 
   const observed = study.metrics.filter(metric=>player.values[metric.key]!==null);
   const missing = study.metrics.filter(metric=>player.values[metric.key]===null);
-  const discovery = analyticsHref(similarityPath,{
+  const discovery = href(similarityPath,{
     ...state, similarityReference:player.id, similarityCandidate:null,
   });
   const sorted = observed.filter(metric=>player.percentiles[metric.key]!==null)
@@ -33,12 +33,14 @@ export function PlayerProfile({ study }: { study: Study }) {
   return <main className="v5-overview pa-workspace">
     <header className="v5-surface pa-profile-head">
       <Link href={explorer}>← Player Explorer</Link>
+      {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
       <PlayerIdentity player={player} heading/>
+      <Link prefetch={false} href={briefPath + '?target=' + player.id}>Start brief with this player</Link>
       {state.section !== 'similar' && !missing.length && <Link href={discovery}>Find Similar Players</Link>}
       <p>{formatValue(player.minutes)} minutes · {player.starts} starts · {observed.length}/{study.metrics.length} measurements observed</p>
     </header>
     <nav className="v5-surface pa-tabs" aria-label="Profile sections">
-      {profileSections.map(section=><Link key={section} href={analyticsHref(profilePath,{...state,section})}
+      {profileSections.map(section=><Link key={section} href={href(profilePath,{...state,section})}
         aria-current={state.section===section?'page':undefined} scroll={false}>{labels[section]}</Link>)}
     </nav>
     <section className="v5-surface pa-profile-content" aria-label={labels[state.section]}>
@@ -64,17 +66,17 @@ export function PlayerProfile({ study }: { study: Study }) {
         {player.id===study.targetId ? <>
           <p>Category-weighted distance · lower values indicate closer measured profiles.</p>
           <ol className="pa-similar">{study.profiles.filter(item=>item.ranks).sort((a,b)=>a.ranks!.category-b.ranks!.category).slice(0,5).map(item=>
-            <li key={item.id}><PlayerIdentity player={item} compact href={analyticsHref(profilePath,{...state,section:'overview'},{player:item.id})}/>
+            <li key={item.id}><PlayerIdentity player={item} compact href={href(profilePath,{...state,section:'overview'},{player:item.id})}/>
               <strong>{formatValue(item.scores?.category ?? null,3)}</strong></li>)}</ol>
           <Link href={historicalStudyHref(state)}>Open the full Salah study</Link>
-        </> : <p><Link href={analyticsHref(profilePath,state,{player:study.targetId})}>View Mohamed Salah’s published results</Link>.</p>}
+        </> : <p><Link href={href(profilePath,state,{player:study.targetId})}>View Mohamed Salah’s published results</Link>.</p>}
         {missing.length ? <p>Similarity is unavailable for this reference. Missing required measurements: {missing.map(metric=>metric.label).join(', ')}.</p>
           : <p><Link href={discovery}>Find Similar Players</Link> across the historical wide-forward cohort.</p>}
       </>}
       {state.section==='comparison' && <>
         <h2>Compare measurements</h2>
         <p>{state.players.length} of {maxComparisonPlayers} comparison slots selected. {selected ? `${player.name} is selected.` : state.players.length===maxComparisonPlayers ? 'Remove a player to add this profile.' : ''}</p>
-        <div className="pa-actions"><Link href={analyticsHref(comparisonPath,comparisonState)}>Open comparison</Link>
+        <div className="pa-actions"><Link href={href(comparisonPath,comparisonState)}>Open comparison</Link>
           <button type="button" disabled={!selected&&state.players.length>=maxComparisonPlayers}
             onClick={()=>update(toggleComparison(state,player.id))}>{selected?'Remove from comparison':'Add to comparison'}</button></div>
       </>}

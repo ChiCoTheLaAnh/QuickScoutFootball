@@ -1,0 +1,29 @@
+.brief-workspace { display: grid; gap: 1rem; }
+.brief-panel, .brief-card { padding: clamp(.8rem, 2vw, 1.5rem); min-width: 0; }
+.brief-fields, .brief-list { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: end; }
+.brief-list { list-style: none; padding: 0; align-items: stretch; }
+.brief-card { border: 1px solid #cbd5e1; border-radius: .5rem; overflow-wrap: anywhere; }
+.brief-actions { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+.brief-workspace label { display: block; font-weight: 600; }
+.brief-workspace :is(input:not([type="checkbox"]), select, textarea) {
+  display: block; width: 100%; min-width: 0; color: inherit; background: #fff;
+  border: 1px solid #64748b; border-radius: .35rem; padding: .4rem;
+}
+.brief-workspace button {
+  border: 1px solid #2563eb; border-radius: .35rem; padding: .4rem .65rem;
+  background: #eff6ff; color: #1e40af; cursor: pointer;
+}
+.brief-workspace button:disabled { color: #475569; border-color: #94a3b8; cursor: default; }
+.brief-workspace a { text-decoration: underline; }
+.brief-workspace :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.brief-selection { list-style: none; padding: 0; }
+.brief-selection li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .5rem 0; }
+.brief-selection a { overflow-wrap: anywhere; }
+.brief-selection span { color: #475569; }
+.brief-card :is(dt, dd) { margin: 0; }
+.brief-card dd { font-variant-numeric: tabular-nums; }
+.brief-card dl > div + div { margin-top: .55rem; }
+@media (max-width: 480px) {
+  .brief-card label { margin-block: .65rem; }
+  .brief-actions { align-items: flex-start; flex-direction: column; }
+}
