@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { analyticsHref, maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
-import { comparisonPath, explorerPath, formatValue, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { briefPath, comparisonPath, explorerPath, formatValue, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { Measurement } from '../../../analytics/Measurements';
 import { hasRadarEvidence, PercentileRadar, radarLimit } from '../../../analytics/PercentileRadar';
@@ -33,6 +33,7 @@ export function PlayerComparison({ study }: {study:Study}) {
   return <main className="v5-overview pa-workspace">
     <header className="v5-overview-heading"><div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Player Comparison</h1>
       <p>Compare released season measurements against the fixed {study.referenceSize}-player reference.</p></div>
+      {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
       {pair ? <div className="pa-actions">
         <Link href={analyticsHref(similarityPath,state)}>Back to Similarity Discovery</Link>
         <Link href={analyticsHref(comparisonPath,state)}>Restore previous comparison</Link>

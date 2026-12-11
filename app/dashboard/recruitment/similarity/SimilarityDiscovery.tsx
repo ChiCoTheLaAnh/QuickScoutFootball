@@ -6,7 +6,7 @@ import { PlayerIdentity } from '@/app/analytics/PlayerIdentity';
 import { usePlayerAnalytics } from '@/app/analytics/usePlayerAnalytics';
 import { analyticsHref, hasCustomCandidateFilters, maxComparisonPlayers } from '@/src/lib/recruitment/analyticsState';
 import { defaultCohortFilters, normalizeCandidateQuery } from '@/src/lib/recruitment/cohort';
-import { comparisonPath, formatValue, profilePath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { briefPath, comparisonPath, formatValue, profilePath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import { createPublicSimilarity, distanceLabels, filterSimilarity, missingSimilarityMetrics } from '@/src/lib/recruitment/publicSimilarity';
 import { historicalStudyHref } from '@/src/lib/recruitment/historicalStudyState';
 import type { Player, Study } from '@/src/lib/recruitment/wyscout';
@@ -78,6 +78,7 @@ export function SimilarityDiscovery({ study }: { study:Study }) {
   return <main className="v5-overview pa-workspace similarity">
     <header className="v5-overview-heading">
       <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Similarity Discovery</h1>
+        {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
         <p>Measured similarity describes how closely two players align across seven historical performance metrics.</p></div>
       <Link href={historicalStudyHref(state)}>Historical Salah study</Link>
     </header>

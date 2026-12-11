@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { analyticsHref, maxComparisonPlayers, profileSections } from '@/src/lib/recruitment/analyticsState';
-import { comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
+import { briefPath, comparisonPath, explorerPath, formatValue, presetDetails, profilePath, similarityPath, toggleComparison } from '@/src/lib/recruitment/playerAnalytics';
 import { historicalStudyHref } from '@/src/lib/recruitment/historicalStudyState';
 import type { Study } from '@/src/lib/recruitment/wyscout';
 import { MetricList } from '../../../analytics/Measurements';
@@ -14,7 +14,7 @@ import '../../../analytics/playerAnalytics.css';
 const labels = { overview:'Overview', performance:'Performance', similar:'Similar Players', comparison:'Comparison' };
 
 export function PlayerProfile({ study }: { study: Study }) {
-  const { state, update } = usePlayerAnalytics(study.profiles);
+  const { state, params, update } = usePlayerAnalytics(study.profiles);
   const player = study.profiles.find(item=>item.id===state.player);
   const explorer = analyticsHref(explorerPath,state);
   if (!player) return <main className="v5-overview"><h1>Player Profile</h1><p>Choose a released player in <Link href={explorer}>Player Explorer</Link>.</p></main>;
@@ -33,7 +33,9 @@ export function PlayerProfile({ study }: { study: Study }) {
   return <main className="v5-overview pa-workspace">
     <header className="v5-surface pa-profile-head">
       <Link href={explorer}>← Player Explorer</Link>
+      {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
       <PlayerIdentity player={player} heading/>
+      <Link prefetch={false} href={briefPath + '?target=' + player.id}>Start brief with this player</Link>
       {state.section !== 'similar' && !missing.length && <Link href={discovery}>Find Similar Players</Link>}
       <p>{formatValue(player.minutes)} minutes · {player.starts} starts · {observed.length}/{study.metrics.length} measurements observed</p>
     </header>

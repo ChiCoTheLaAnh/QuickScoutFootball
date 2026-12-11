@@ -11,7 +11,8 @@
       "codex/v5-similarity-discovery": false,
       "codex/v5-cross-route-quality": false,
       "codex/v5-responsive-accessibility": false,
-      "codex/v5-release-readiness": false
+      "codex/v5-release-readiness": false,
+      "codex/v5-recruitment-briefs": false
     }
   }
 }
