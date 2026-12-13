@@ -228,5 +228,11 @@ Aligned with [README.md](README.md) provider integration plan.
 - [ ] Historical Analytics owner acceptance, independent scout evidence and separate release authorization. [Owner acceptance runbook](docs/product/V5_OWNER_ACCEPTANCE.md)
 - [ ] Phase 8.4 review and scout acceptance for the historical recruitment brief, candidate discovery and working shortlist. Implementation uses the existing published cohort. [V5 master plan](docs/product/QUICKSCOUT_V5_MASTER_PLAN.md)
 
+- [x] Phase 8.5C1 modern performance protocol and synthetic contract recorded. [Protocol](docs/data/V5_MODERN_PERFORMANCE_PROTOCOL.md)
+- [ ] Phase 8.5C2 review C1, prepare local acquisition tooling and resolve entitlement before real sample intake.
+- [ ] Phase 8.5C3–C5 validate analytical facts and modern cohorts, then review each release surface.
+
+- [x] Phase 8.5C.2B offline acquisition, replay, normalization and synthetic QA implemented for review. [Local commands](research/modern-performance/ACQUISITION.md)
+
 - [x] Phase 8.5C.2D publisher and license evidence recorded. [Open performance sources](docs/data/V5_OPEN_PERFORMANCE_SOURCES.md)
 - [ ] Resolve scope-specific entitlement and coverage before any real modern performance intake.
