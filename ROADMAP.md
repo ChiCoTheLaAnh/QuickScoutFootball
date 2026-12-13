@@ -231,3 +231,5 @@ Aligned with [README.md](README.md) provider integration plan.
 - [x] Phase 8.5C1 modern performance protocol and synthetic contract recorded. [Protocol](docs/data/V5_MODERN_PERFORMANCE_PROTOCOL.md)
 - [ ] Phase 8.5C2 review C1, prepare local acquisition tooling and resolve entitlement before real sample intake.
 - [ ] Phase 8.5C3–C5 validate analytical facts and modern cohorts, then review each release surface.
+
+- [x] Phase 8.5C.2B offline acquisition, replay, normalization and synthetic QA implemented for review. [Local commands](research/modern-performance/ACQUISITION.md)
