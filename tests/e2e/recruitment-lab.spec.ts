@@ -6,8 +6,16 @@ for (const width of [390, 768, 1440]) {
   test(`inspect scatter and distribution evidence at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 900});
     await page.goto('/dashboard/recruitment/lab');
-    await page.getByRole('combobox', {name:'X-axis', exact:true}).selectOption('npg90');
-    await page.getByRole('combobox', {name:'Y-axis', exact:true}).selectOption('sot90');
+    await expect(page.getByRole('navigation',{name:'Analytics navigation'}).getByRole('link',{name:'Data Lab'}))
+      .toHaveAttribute('aria-current','page');
+    const xAxis = page.getByRole('combobox', {name:'X-axis', exact:true});
+    const yAxis = page.getByRole('combobox', {name:'Y-axis', exact:true});
+    await xAxis.selectOption('npg90');
+    await expect(page).toHaveURL(/x=npg90/);
+    await expect(xAxis).toHaveValue('npg90');
+    await yAxis.selectOption('sot90');
+    await expect(page).toHaveURL(/y=sot90/);
+    await expect(yAxis).toHaveValue('sot90');
     const selected = study.profiles.find(p => p.name === 'Cristiano Ronaldo')!;
     await page.getByRole('button', {name:/^Cristiano Ronaldo ·/}).press('Enter');
     await expect(page.getByRole('heading',{name:selected.name})).toBeVisible();
