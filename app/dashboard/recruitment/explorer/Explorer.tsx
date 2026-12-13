@@ -115,7 +115,7 @@ export default function Explorer({ study }: { study: Study }) {
               </th><td>{formatValue(player.minutes)}</td>{keys.map(key=><td key={key}><Measurement player={player} metric={metrics.find(metric=>metric.key===key)!} display={state.display}/></td>)}
               <td><div className="pa-actions"><Link prefetch={false} href={analyticsHref(profilePath,{...state,section:'overview'},{player:player.id})}>Report</Link>
                 <button type="button" aria-label={(picked?'Remove ':'Add ')+player.name+(picked?' from comparison':' to comparison')} disabled={!picked && state.players.length>=maxComparisonPlayers}
-                  onClick={()=>update(toggleComparison(state,player.id))}>{picked?'Remove':'Add'}</button></div></td></tr>;
+                  onClick={()=>update(current=>toggleComparison(current,player.id))}>{picked?'Remove':'Add'}</button></div></td></tr>;
             })}</tbody>
           </table></div>}
       </section>
@@ -129,7 +129,7 @@ export default function Explorer({ study }: { study: Study }) {
         <div className="pa-actions">
           <Link href={analyticsHref(profilePath,{...state,section:'overview'},{player:selected.id})}>Open full profile</Link>
           <button type="button" disabled={!state.players.includes(selected.id) && state.players.length>=maxComparisonPlayers}
-            onClick={()=>update(toggleComparison(state,selected.id))}>{state.players.includes(selected.id)?'Remove from comparison':'Add to comparison'}</button>
+            onClick={()=>update(current=>toggleComparison(current,selected.id))}>{state.players.includes(selected.id)?'Remove from comparison':'Add to comparison'}</button>
           {Object.values(selected.values).every(value => value !== null) && <Link href={analyticsHref(similarityPath, {
             ...state, similarityReference:selected.id, similarityCandidate:null,
           })}>Find Similar Players</Link>}

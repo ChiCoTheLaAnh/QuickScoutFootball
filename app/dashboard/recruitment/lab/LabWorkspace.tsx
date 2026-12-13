@@ -77,8 +77,9 @@ export default function LabWorkspace({ data }: { data: Study }) {
   }
 
   function changeAxis(axis: 'x' | 'y', key: HistoricalMetric) {
-    if (axis === 'x') update({ x: key, y: key === state.y ? state.x : state.y, labCustom: true });
-    else update({ x: key === state.x ? state.y : state.x, y: key, labCustom: true });
+    update(current => axis === 'x'
+      ? { x: key, y: key === current.y ? current.x : current.y, labCustom: true }
+      : { x: key === current.x ? current.y : current.x, y: key, labCustom: true });
   }
 
   return <main className="qs-lab">
@@ -155,7 +156,7 @@ export default function LabWorkspace({ data }: { data: Study }) {
           <div className="lab-actions">
             <Link href={profile(selected.id)}>Open Player Profile</Link>
             <button type="button" disabled={inComparison || comparisonFull}
-              onClick={() => update(toggleComparison(state, selected.id))}>
+              onClick={() => update(current=>toggleComparison(current, selected.id))}>
               {inComparison ? 'Added to comparison' : 'Add to Comparison'}
             </button>
             {comparisonFull && !inComparison && <p>All {maxComparisonPlayers} comparison slots are in use.</p>}

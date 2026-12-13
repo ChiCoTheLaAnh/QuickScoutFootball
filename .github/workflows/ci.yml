@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - codex/v5-final-release-candidate
 
 env:
   CI: true
@@ -38,8 +39,16 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: E2E tests
-        run: npm run test:e2e
+      - name: Production smoke and E2E tests
+        env:
+          BASE_URL: http://127.0.0.1:3000
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 > /tmp/quickscout-ci-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 --output /dev/null "$BASE_URL"
+          npm run smoke
+          npm run test:e2e -- --workers=4
 
   analytics:
     name: dbt analytics

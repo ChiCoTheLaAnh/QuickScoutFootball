@@ -6,7 +6,7 @@
 .brief-actions { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
 .brief-workspace label { display: block; font-weight: 600; }
 .brief-workspace :is(input:not([type="checkbox"]), select, textarea) {
-  display: block; width: 100%; min-width: 0; color: inherit; background: #fff;
+  display: block; width: 100%; min-width: 0; color: inherit; background: #fff; color-scheme: light;
   border: 1px solid #64748b; border-radius: .35rem; padding: .4rem;
 }
 .brief-workspace button {

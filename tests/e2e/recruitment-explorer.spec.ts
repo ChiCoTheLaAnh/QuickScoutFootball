@@ -12,9 +12,11 @@ for (const width of [390, 768, 1440]) {
     const complete = page.getByRole('checkbox', {name: 'Complete metrics only'});
     const toggle = page.getByRole('button', {name: /^Filters \(/});
     if (await toggle.isVisible()) await toggle.click();
-    await complete.check();
+    await complete.click();
+    await expect(complete).toBeChecked();
     await expect(sterling).toHaveCount(0);
-    await complete.uncheck();
+    await complete.click();
+    await expect(complete).not.toBeChecked();
     await sterling.getByRole('link', {name: 'Report', exact:true}).click();
     await expect(page.getByRole('heading', {name: 'R. Sterling', exact:true})).toBeVisible();
     await page.goBack();

@@ -10,6 +10,7 @@ import { briefPath, comparisonPath, formatValue, metricDefinitions, profilePath,
 import { createPublicSimilarity, distanceLabels, type SimilarityCandidate } from '@/src/lib/recruitment/publicSimilarity';
 import type { Player, Study } from '@/src/lib/recruitment/wyscout';
 import StudyAttribution from '../StudyAttribution';
+import '@/app/analytics/playerAnalytics.css';
 import './brief.css';
 
 type Candidate = ReturnType<typeof evaluateBrief>[number];
@@ -26,12 +27,21 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
   useEffect(() => {
     // Browser storage is read after hydration so the server and first client render agree.
     const handle = window.setTimeout(() => {
+      let stored: string | null;
       try {
-        const stored = sessionStorage.getItem(briefSessionKey);
+        stored = sessionStorage.getItem(briefSessionKey);
+      } catch {
+        setDraft(newBrief(evidence, target?.id ?? null));
+        setError('Browser session storage is unavailable. Keep this page open to retain your work.');
+        return;
+      }
+      try {
         const initial = stored === null ? newBrief(evidence, target?.id ?? null)
           : restoreBrief(JSON.parse(stored), evidence, study.profiles);
         setDraft(initial);
+        setError('');
       } catch {
+        setDraft(null);
         setError('The saved brief cannot be opened. Start a new brief to replace it.');
       }
     }, 0);
@@ -72,7 +82,7 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
       sessionStorage.setItem(briefSessionKey, JSON.stringify(value));
       setError('');
     } catch {
-      setError('This browser could not save the brief. Changes are available on this page.');
+      setError('This browser could not save the brief. Keep this page open to retain your changes.');
     }
   }
 
@@ -129,8 +139,8 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
         <label><input type="checkbox" checked={checked} disabled={!checked && selected.length >= maxComparisonPlayers}
           onChange={() => toggleSelection(player.id)}/>
           Compare {player.name}</label>
-        <button type="button" aria-label={saved ? player.name + ' is shortlisted' : 'Shortlist ' + player.name}
-          disabled={saved || evaluation?.status !== 'eligible'} onClick={() => shortlist(player)}>{saved ? 'Shortlisted' : 'Add to shortlist'}</button>
+        <button type="button" aria-label={saved ? 'Shortlisted ' + player.name : 'Shortlist ' + player.name}
+          disabled={saved || evaluation?.status !== 'eligible'} onClick={() => shortlist(player)}>{saved ? 'Shortlisted' : 'Shortlist'}</button>
       </div>
     </li>;
   }
@@ -140,10 +150,13 @@ export function BriefWorkspace({study, evidence}: {study: Study; evidence: strin
       <h1>Recruitment brief</h1>
       {params.has('target') && <Link href={briefPath}>Open saved brief</Link>}
       <p>Historical Wyscout 2017/18 · 152 published wide forwards · 151 complete similarity profiles</p>
-      <a href="#brief-candidates">Candidate discovery</a>{' · '}<a href="#brief-shortlist">Shortlist</a>
+      <p>Briefs, shortlist entries and notes are saved in this browser tab for the session.</p>
+      {draft && <nav aria-label="Recruitment brief sections">
+        <a href="#brief-candidates">Candidate discovery</a>{' · '}<a href="#brief-shortlist">Shortlist</a>
+      </nav>}
     </header>
     {error && <p role="alert">{error}</p>}
-    {!draft && (error ? <button type="button" onClick={reset}>Start a new brief</button> : <p>Loading brief…</p>)}
+    {!draft && (error ? <button type="button" onClick={reset}>Start a new brief</button> : <p role="status">Loading brief…</p>)}
     {draft && criteria && <>
       <details className="v5-surface brief-panel">
         <summary>Replace this brief</summary>

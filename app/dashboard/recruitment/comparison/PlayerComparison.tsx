@@ -48,7 +48,7 @@ export function PlayerComparison({ study }: {study:Study}) {
       {pair ? <p role="status">Focused comparison · {pair[0].name} is the baseline</p> : <div className="pa-tools">
         <label>Add player<select value="" disabled={selected.length>=maxComparisonPlayers} onChange={event=>{
           const id = Number(event.target.value);
-          if (id) update(toggleComparison(state,id));
+          if (id) update(current=>toggleComparison(current,id));
         }}><option value="">{selected.length>=maxComparisonPlayers?'Five players selected':'Choose a released player'}</option>
           {available.map(player=><option key={player.id} value={player.id}>{player.name}</option>)}</select></label>
         <label>Reference player<select value={reference?.id ?? ''} onChange={event=>update({reference:Number(event.target.value)||null})}>
@@ -59,7 +59,7 @@ export function PlayerComparison({ study }: {study:Study}) {
       <ul className="pa-selected">{selected.map(player=><li key={player.id}>
         <PlayerIdentity player={player} compact href={href(profilePath,{...state,section:'overview'},{player:player.id})}/>
         <small>{formatValue(player.minutes)} minutes{reference?.id===player.id?' · Reference':''}</small>
-        {!pair && <button type="button" aria-label={'Remove '+player.name} onClick={()=>update(toggleComparison(state,player.id))}>Remove</button>}
+        {!pair && <button type="button" aria-label={'Remove '+player.name} onClick={()=>update(current=>toggleComparison(current,player.id))}>Remove</button>}
       </li>)}</ul>
       {!selected.length && <p>Add up to five historical players here or from Explorer.</p>}
     </section>

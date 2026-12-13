@@ -41,8 +41,10 @@ test('carries Explorer constraints through presets, views and player handoffs', 
 
   await page.getByRole('button', { name: 'Distribution', exact: true }).click();
   const histogram = page.getByRole('group', { name: 'Fixed reference histogram' });
+  await expect(histogram.locator('.lab-bar')).toHaveCount(10);
   const referenceBars = await histogram.locator('.lab-bar').evaluateAll(nodes => nodes.map(node => [node.getAttribute('style'), node.textContent]));
   await page.getByRole('button', { name: 'Reset filters' }).click();
+  await expect(page.getByRole('status')).toContainText('152 matching');
   expect(await histogram.locator('.lab-bar').evaluateAll(nodes => nodes.map(node => [node.getAttribute('style'), node.textContent]))).toEqual(referenceBars);
   await page.goBack();
   await expect(page.getByRole('status')).toContainText('36 matching');
@@ -50,7 +52,7 @@ test('carries Explorer constraints through presets, views and player handoffs', 
   await expect(histogram).toBeVisible();
   await expect(inspector.getByRole('heading', { name: 'M. Depay' })).toBeVisible();
   await page.getByRole('button', { name: 'Scatter', exact: true }).click();
-  expect(await inspector.locator('.pa-percentile').allTextContents()).toEqual(percentiles);
+  await expect(inspector.locator('.pa-percentile')).toHaveText(percentiles);
 
   const purpose = page.getByLabel('Analytical purpose');
   for (const [id, x, y] of [

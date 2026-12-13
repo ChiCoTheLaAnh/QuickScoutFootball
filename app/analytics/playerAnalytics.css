@@ -3,6 +3,7 @@
 .pa-workspace p {max-width:84ch}
 .pa-workspace h3 {font-size:1rem;font-weight:700}
 .pa-workspace .study-attribution {margin:0;background:transparent;border-color:var(--v5-border);padding:6px 0;color:var(--v5-muted);font-size:.82rem}
+.pa-workspace .study-attribution a { color: var(--v5-link); }
 .pa-workspace :is(button,input[type=search],select) {min-height:36px;border:1px solid #94a3b8;border-radius:6px;padding:5px 9px;background:white;color:var(--v5-ink);max-width:100%}
 .pa-workspace button {color:var(--v5-link);cursor:pointer;font-weight:650}
 .pa-workspace button:disabled {opacity:.55;cursor:default}

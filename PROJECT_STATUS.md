@@ -1,5 +1,9 @@
 # Project Status
 
+## V5 final product sprint
+
+V5 is frozen around the public 2017/18 historical workbench and its browser-session recruitment brief. The existing provider, analytics operations, acquisition experiments and synthetic workspaces remain available as separately documented project work. See the [release candidate evidence](docs/product/V5_FINAL_RELEASE.md) for current verification and outstanding acceptance gates. The production release requires explicit owner authorization. Earlier milestone records follow.
+
 ## V5 Phase 8.3D.3
 
 Phase 8.3C integrated through PRs #19–21 with passing post-merge CI. Phase 8.3D.1 cross-route acceptance is integrated through PR #22. Phase 8.3D.2 was independently reviewed and integrated through PR #23 at `601626eebc9abcb5133a8bbf4b47a457fd1373c0`. Phase 8.3D.3 integrated in PR #24 at `02c537e` with both post-merge CI jobs passing. Manual accessibility and scout evaluation are pending. [Release-readiness record](docs/product/V5_RELEASE_READINESS.md) Production deployment requires separate authorization.

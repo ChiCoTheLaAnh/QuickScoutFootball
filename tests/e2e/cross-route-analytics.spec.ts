@@ -9,8 +9,13 @@ for (const width of [1440,390]) {
     await page.setViewportSize({width,height:900});
     await page.goto('/?av=1&league=France&minMinutes=1500');
     await page.getByRole('link',{name:'Player Explorer →'}).click();
-    await page.getByRole('combobox',{name:'Analytical preset'}).selectOption('scoring');
-    await page.getByRole('combobox',{name:'Display',exact:true}).selectOption('raw');
+    const preset = page.getByRole('combobox',{name:'Analytical preset'});
+    const display = page.getByRole('combobox',{name:'Display',exact:true});
+    await preset.selectOption('scoring');
+    await expect(preset).toHaveValue('scoring');
+    await display.selectOption('raw');
+    await expect(page).toHaveURL(/display=raw/);
+    await expect(display).toHaveValue('raw');
     await page.getByRole('button',{name:'M. Depay',exact:true}).press('Enter');
     const inspector = page.getByRole('complementary',{name:'Quick Inspector'});
     await expect(inspector).toBeFocused();
