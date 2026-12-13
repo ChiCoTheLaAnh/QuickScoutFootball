@@ -13,7 +13,7 @@ export default defineConfig({
       'src/**/*.test.ts',
       'app/**/*.integration.test.ts',
       'scripts/**/*.test.mjs',
-      'research/modern-performance/**/*.test.ts',
+      'research/modern-performance/**/*.test.{ts,mjs}',
     ],
   },
 });

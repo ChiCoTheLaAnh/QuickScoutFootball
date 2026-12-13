@@ -13,7 +13,8 @@
       "codex/v5-responsive-accessibility": false,
       "codex/v5-release-readiness": false,
       "codex/v5-recruitment-briefs": false,
-      "codex/v5-modern-performance-c1": false
+      "codex/v5-modern-performance-c1": false,
+      "codex/v5-modern-acquisition": false
     }
   }
 }
