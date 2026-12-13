@@ -15,7 +15,7 @@ export function fixtureRows(season) {
   };
   return [[first], [{
     ...first, fixtureId: 'second', endedAt: `${year}-09-20T16:00:00.000Z`, publishedAt: null,
-    lineup: first.lineup.slice(1), appearances: [{
+    lineup: [{ ...first.lineup[1] }], appearances: [{
       ...first.appearances[0], playerId: 'two', clubId: 'away', minutes: observed(45),
       metrics: { goals: { status: 'missing' }, passesAttempted: observed(10), passesCompleted: observed(5) },
     }],

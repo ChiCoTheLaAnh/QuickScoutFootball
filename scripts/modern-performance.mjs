@@ -20,7 +20,13 @@ async function run([command, output, ...args]) {
     if (args.length !== 3) throw new Error('Acquisition requires source, season and cutoff');
     const [source, season, cutoff] = args;
     const adapter = fictionalAdapter({ source, competition: 'premier-league', season, cutoff }, fixtureRows(season));
-    const id = await acquire(root, adapter, { validate: receipt => normalize(receipt, fictionalFixtureIds) });
+    const id = await acquire(root, adapter, {
+      validate(receipt) {
+        if (normalize(receipt, fictionalFixtureIds).report.missingFixtureIds.length) {
+          throw new Error('Independent fixture inventory is incomplete');
+        }
+      },
+    });
     return { id };
   }
   if (!args[0] || args.length > (command === 'verify' ? 1 : 2)) throw new Error('Invalid replay arguments');
