@@ -52,7 +52,7 @@ test('carries Explorer constraints through presets, views and player handoffs', 
   await expect(histogram).toBeVisible();
   await expect(inspector.getByRole('heading', { name: 'M. Depay' })).toBeVisible();
   await page.getByRole('button', { name: 'Scatter', exact: true }).click();
-  expect(await inspector.locator('.pa-percentile').allTextContents()).toEqual(percentiles);
+  await expect(inspector.locator('.pa-percentile')).toHaveText(percentiles);
 
   const purpose = page.getByLabel('Analytical purpose');
   for (const [id, x, y] of [
