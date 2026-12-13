@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
@@ -60,4 +60,13 @@ it('preserves an accepted pointer after validation failure and enforces deadline
   source.request = async () => ({ status: 503 });
   await expect(acquire(root, source, { clock })).rejects.toThrow('Retries exhausted');
   await expect(acquire(root, source, { clock, deadlineMs: 50 })).rejects.toThrow('deadline');
+});
+
+it('blocks a concurrent promotion and keeps the last accepted manifest readable', async () => {
+  const id = await acquire(root, adapter(scope.source), { clock });
+  const pointer = (await readdir(root)).find(name => name.startsWith('accepted-'));
+  await mkdir(join(root, pointer + '.lock'));
+  await expect(acquire(root, adapter(scope.source), { clock })).rejects.toMatchObject({ code: 'EEXIST' });
+  expect(await readFile(join(root, pointer), 'utf8')).toBe(id);
+  expect((await replay(root, id)).rows).toEqual([{ id: 1 }, { id: 2 }]);
 });
