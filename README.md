@@ -1,62 +1,43 @@
-# QuickScout Football
+# QuickScout Football V5
 
-The application opens on the historical Performance Overview at `/`. The provider/seed recommender is available at `/recommender` and from Recruitment. The historical Salah study, Explorer, Data Lab, and the synthetic V3 workspace keep their URLs.
+QuickScout Football is a historical football scouting workbench. Explore 152 published wide-forward profiles from the 2017/18 European Big Five, compare recorded performance, and assemble an evidence-backed shortlist for video review. The public historical workspace runs from a versioned release artifact and needs no database credentials.
 
+![Historical Performance Overview](docs/product/evidence/v5-final/overview.png)
 
-**Which wide forwards played most like Mohamed Salah in 2017/18?** Salah scored 31 non-penalty league goals for Liverpool that season. Sorting forwards by goals would find other prolific scorers. A scout choosing whose matches to watch might also care how often a player shot, created chances for teammates, or moved the ball forward. QuickScout lets the scout follow those differences from the shortlist back to the recorded actions. [Explore the recruitment dashboard](https://quick-scout-football.vercel.app/dashboard/recruitment)
+## From question to shortlist
 
-## From five leagues to 150 candidates
+1. Start at **Performance Overview** to see coverage and metric leaders. Use **Player Explorer** and **Profile** to establish units, minutes, club stints and missing evidence.
+2. Compare up to five profiles in **Comparison**, or use **Data Lab** to inspect distributions and relationships.
+3. Use **Similarity** to choose a historical reference, filter candidates and inspect what drives a distance. Overall ranks use the fixed complete cohort.
+4. Open **Recruitment → Recruitment brief**. Set an objective and eligibility criteria, check profiles and comparisons, then save candidates with a rationale and a video question. Briefs and notes are scoped to the browser tab session.
 
-The study starts with 3,071,395 Wyscout events from 1,826 league fixtures in England, France, Germany, Italy, and Spain. Those events yield 2,571 player-season profiles. To identify forwards who regularly played wide on either flank, QuickScout required at least 1,200 reliable minutes and 100 qualifying attacking-half actions, with at least 60% of those actions starting in the outside lanes.
+## Run locally
 
-That left **152 eligible forwards**. Salah supplied the target profile. Raheem Sterling qualified, but a discrepancy between a match score and its recorded goals left his non-penalty goal total uncertain. His other six measurements remain visible. The final ranking compares Salah with the **150 other forwards** who have all seven measurements. [Data validation and eligibility](research/wyscout2017/VALIDATION.md)
+Use Node 22 and the lockfile. Leave provider and Supabase variables unset for the local demo.
 
-## What made a player similar?
+```sh
+npm ci
+npm run dev
+```
 
-QuickScout compares six aspects of play: scoring, shooting, chance creation, forward passing, pass completion, and interceptions. It measures each gap relative to the variation among eligible forwards, so a difference in pass completion can be compared with a difference in goals per 90 minutes. Each aspect gets equal weight. Non-penalty shots and shots on target share the shooting weight because they track closely together (Pearson correlation 0.898). A smaller combined distance means a closer statistical profile. [Metric definitions and distance calculation](research/wyscout2017/profiling/README.md)
+Open [the local workspace](http://localhost:3000). The production build and verification commands are in the [release evidence](docs/product/V5_FINAL_RELEASE.md#evaluation).
 
-**Cristiano Ronaldo, Maximilian Philipp, and Memphis Depay** were the three closest profiles. Ronaldo scored non-penalty goals at a rate close to Salah’s, yet he shot considerably more often. Luis Muriel illustrates why a scout might look beyond the scoring table: he ranked 36th on non-penalty goals per 90 and 10th across all six dimensions. For a first look in the dashboard, select Ronaldo, compare his shooting with Salah’s, then switch to the scoring-rate ranking and look for Muriel. [Benchmark results](research/wyscout2017/release/README.md)
+## Portfolio and evidence
 
-## Which choice changed the shortlist?
+- [Architecture, data pipeline, methodology, demo script, screenshots and release evidence](docs/product/V5_FINAL_RELEASE.md)
+- [Historical Salah case study](docs/product/V5_FINAL_RELEASE.md#historical-case-study)
+- [Statistical validation and publication scope](docs/data/V5_PUBLIC_SIMILARITY_VALIDATION.md)
+- [Owner and independent acceptance protocol](docs/product/V5_OWNER_ACCEPTANCE.md)
+- [Scope freeze and deferred roadmap](ROADMAP.md#v5-release-candidate)
 
-Across three alternative similarity calculations, **nine or ten of the original top ten** remained. Lowering the wide-action threshold from 60% to 50% had a larger effect: only **five** remained in the expanded top ten. When the comparison was restricted to players eligible under both rules, all ten remained. The change came from admitting new candidates. For this scouting brief, agreeing on who counts as a wide forward mattered more than choosing among those distance formulas. [Robustness comparisons](research/wyscout2017/profiling/README.md)
-
-## Explore the two workspaces
-
-| Workspace | What to try |
-|---|---|
-| [2017/18 Wyscout case study](https://quick-scout-football.vercel.app/dashboard/recruitment) | Search the real-player shortlist, switch among five published rankings, and inspect the percentile chart and each metric’s contribution to the distance from Salah. Use a gap to choose a question for video review. |
-| [Synthetic recruitment simulation](https://quick-scout-football.vercel.app/dashboard/recruitment/v3) | Adjust the weights for performance, similarity, and financial feasibility across 108 fictional candidates with 24 features. Prices and results in this workspace are simulated. |
-
-The historical study describes actions the provider recorded on the ball. It has no market valuations, xG, or xAG. A player’s wide actions can help select footage to review, while off-ball movement, tactical instructions, and suitability for a particular team still require scouting judgment. Recruitment accuracy and shortlist preparation time have yet to be evaluated with scouts.
-
-## How to reproduce the study
-
-The event data was collected by Wyscout and released for research by Luca Pappalardo, Emanuele Massucco, and the credited source authors under CC BY 4.0. QuickScout aggregates the events into player seasons, standardizes the measurements, and publishes a versioned ranking artifact. The Next.js dashboard reads that artifact directly, so exploring the case requires neither raw downloads nor database credentials. Private third-party datasets are excluded from the public release. [Source versions and attribution](research/wyscout2017/sources.json) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-1. Verify the seven source files and rebuild the season totals using the [event pipeline](research/wyscout2017/README.md).
-2. Generate percentiles and compare similarity methods with the [profiling pipeline](research/wyscout2017/profiling/README.md).
-3. Rebuild the dashboard artifact and run the [release checks](research/wyscout2017/release/README.md). The independent calculation checks the published ranks, percentiles, distance contributions, and all 27 robustness comparisons.
-
-## Run the application
-
-For local development, start with the [setup instructions](#local-setup). Alongside the Wyscout study, the application supports API-Football ingestion into PostgreSQL through Supabase, a seed fallback, and dbt reporting marts. The local Airflow environment demonstrates scheduling, retries, and repeatable builds. Vitest covers application behavior and Playwright exercises the browser workflows.
+The workbench uses Wyscout match-event data released by Luca Pappalardo, Emanuele Massucco and the credited source authors under CC BY 4.0. QuickScout aggregates events, reconstructs exposure, selects a cohort and derives metrics and similarity rankings. [Sources and attribution](research/wyscout2017/sources.json) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 <details>
 <summary>Developer reference — setup, architecture, tests, and deployment</summary>
 
 ## Scouting Decision Dashboard
 
-The new `/dashboard` route combines target-specific recommendations with a defined metrics table and the latest accepted analytics run once deployed. The [short case study](docs/analytics/SCOUTING_CASE_STUDY.md) explains the scout's decision and the checks needed before relying on a shortlist. The Excel image below is a seed-data snapshot and is not a live production coverage claim.
-
-This seed snapshot presents a Mohamed Salah replacement scenario using QuickScout's existing scoring engine and an eligible RW/LW shortlist.
-
-![QuickScout Scouting Decision Dashboard for the Mohamed Salah replacement scenario](docs/scouting/salah-replacement-dashboard.png)
-
-[Open the Excel workbook](outputs/01a04979-c038-7a11-801a-3d6837e26dc8/quickscout-salah-scouting-dashboard.xlsx)
-
-1. Nico Williams ranks #1 at 86.3/100, age 23, with the highest age-upside score (90).
-2. Khvicha Kvaratskhelia leads similarity (99.0) and role output (79.6), but costs EUR 20m more than Nico Williams for only a 0.01 score difference.
+The legacy `/dashboard` combines target-specific seeded recommendations, analytics metrics, and accepted pipeline-run status when configured. Its separate [scouting dashboard reference](docs/analytics/SCOUTING_CASE_STUDY.md) documents the original seed demonstration and operational checks.
 
 ## Analytics architecture (dbt Phase 0)
 

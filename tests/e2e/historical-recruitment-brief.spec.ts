@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const brief = '/dashboard/recruitment/brief';
 
@@ -9,7 +10,7 @@ test('prepares a historical shortlist and keeps its saved brief after criteria c
   const shortlist = page.getByRole('button', {name:/^Shortlist /}).first();
   const name = (await shortlist.getAttribute('aria-label'))!.slice('Shortlist '.length);
   await shortlist.click();
-  await expect(page.getByRole('button', {name:name + ' is shortlisted'})).toBeDisabled();
+  await expect(page.getByRole('button', {name:'Shortlisted ' + name})).toBeDisabled();
   await expect(page.getByLabel('Rationale for ' + name)).toHaveCount(1);
   await page.getByLabel('Video question for ' + name).fill('How often does the player receive on the turn?');
   await page.getByLabel('Require verification before eligibility').check();
@@ -19,6 +20,9 @@ test('prepares a historical shortlist and keeps its saved brief after criteria c
   await expect(page.getByText('Current eligibility · unresolved')).toBeVisible();
   await page.getByText('Saved brief context').click();
   await expect(page.getByText('Wide forward for video review · role-first · Wyscout 2017/18')).toBeVisible();
+  const accessibility = await new AxeBuilder({page})
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(accessibility.violations).toEqual([]);
 });
 
 test('opens replacement discovery with the profile reference and shows unavailable evidence', async ({page}) => {
@@ -92,4 +96,23 @@ test('reveals and removes saved comparison players even when filters hide them',
   await page.reload();
   await expect(saved.getByText('4 of 5 selected for comparison.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('keeps shortlist editing available while browser session storage is blocked', async ({page}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      get() { throw new DOMException('Storage blocked', 'SecurityError'); },
+    });
+  });
+  await page.goto(brief);
+  await expect(page.getByRole('alert').filter({hasText:'Browser session storage is unavailable'})).toBeVisible();
+  await page.getByLabel('Recruitment objective').fill('Prepare video review');
+  const shortlist = page.getByRole('button', {name:/^Shortlist /}).first();
+  const name = (await shortlist.getAttribute('aria-label'))!.slice('Shortlist '.length);
+  await shortlist.click();
+  await expect(page.getByRole('alert').filter({hasText:'could not save the brief'})).toContainText('Keep this page open');
+  await page.getByLabel('Video question for ' + name).fill('How does the player receive under pressure?');
+  await expect(page.getByLabel('Video question for ' + name)).toHaveValue('How does the player receive under pressure?');
+  await page.getByRole('button', {name:'Remove ' + name, exact:true}).click();
+  await expect(page.getByText('Add eligible candidates to prepare video review.')).toBeVisible();
 });

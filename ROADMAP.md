@@ -1,6 +1,15 @@
 # Project Roadmap
 
-The active V5 priority is independent review of the synchronized Phase 8.3B draft. Phase 8.3A is integrated into GitHub main. The Big Five season 2024 production proof remains a separate operational milestone. **Product Phase 5 — Scouting BI P1** is complete. Avoid auth, provider reconciliation, and schema-heavy watchlists unless explicitly requested.
+## V5 release candidate
+
+- [x] Freeze V5 at the existing historical analytics and recruitment workflow.
+- [x] Package the product workflow, methodology, historical case study and demo for portfolio review.
+- [ ] Complete exact-head CI review, physical-device and assistive-technology checks, and independent scout evaluation. Record the owner's release decision.
+- [ ] Promote an approved build only with explicit owner authorization.
+
+Future versions may revisit StatsBomb WSL acquisition and registration, SkillCorner tracking, modern Premier League acquisition, other providers or datasets, additional models, transfer valuation and recruitment grades. Each remains deferred. Preserve existing infrastructure, synthetic fixtures and research documents. Earlier project milestones below are retained as history.
+
+[Release evidence](docs/product/V5_FINAL_RELEASE.md)
 
 ---
 

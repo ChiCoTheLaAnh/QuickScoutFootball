@@ -41,8 +41,10 @@ test('carries Explorer constraints through presets, views and player handoffs', 
 
   await page.getByRole('button', { name: 'Distribution', exact: true }).click();
   const histogram = page.getByRole('group', { name: 'Fixed reference histogram' });
+  await expect(histogram.locator('.lab-bar')).toHaveCount(10);
   const referenceBars = await histogram.locator('.lab-bar').evaluateAll(nodes => nodes.map(node => [node.getAttribute('style'), node.textContent]));
   await page.getByRole('button', { name: 'Reset filters' }).click();
+  await expect(page.getByRole('status')).toContainText('152 matching');
   expect(await histogram.locator('.lab-bar').evaluateAll(nodes => nodes.map(node => [node.getAttribute('style'), node.textContent]))).toEqual(referenceBars);
   await page.goBack();
   await expect(page.getByRole('status')).toContainText('36 matching');

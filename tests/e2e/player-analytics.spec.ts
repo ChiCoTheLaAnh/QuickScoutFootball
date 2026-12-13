@@ -29,7 +29,9 @@ for (const width of [1440,390]) {
     await expect(table.locator('.pa-raw')).toHaveCount(0);
     await display.selectOption('both');
     await preset.selectOption('custom');
-    await page.getByRole('checkbox',{name:'Completion',exact:false}).check();
+    const completion = page.getByRole('checkbox',{name:'Completion',exact:false});
+    await completion.click();
+    await expect(completion).toBeChecked();
     await expect(table.getByRole('columnheader',{name:/completion/i})).toBeVisible();
     await page.getByLabel('Sort by').selectOption('completion_pct.percentile');
     await page.getByRole('button',{name:'Descending'}).click();

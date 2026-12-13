@@ -77,6 +77,15 @@ export default function StudyWorkspace({data,hash}:{data:Study,hash:string}){
   const heading=useRef<HTMLHeadingElement>(null);
   const lastRow=useRef<HTMLButtonElement|null>(null);
   const scroll=useRef(0);
+  const pendingFocus=useRef<number | null>(null);
+  const selectedId=selected?.id;
+
+  useEffect(()=>{
+    if (selectedId !== undefined && selectedId === pendingFocus.current) {
+      pendingFocus.current=null;
+      heading.current?.focus();
+    }
+  },[selectedId]);
   function urlWith(values:Record<string,string|null>){
     const url=new URL(window.location.href);
     Object.entries(values).forEach(([key,value])=>{if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)});
@@ -91,8 +100,9 @@ export default function StudyWorkspace({data,hash}:{data:Study,hash:string}){
   function openPlayer(player:Player,button:HTMLButtonElement){
     lastRow.current=button;
     scroll.current=list.current?.scrollTop??0;
+    if (selectedId === player.id && !showMethods) heading.current?.focus();
+    else pendingFocus.current=player.id;
     update({player:String(player.id),compare:null,tab:null,view:null},!selected||showMethods);
-    requestAnimationFrame(()=>heading.current?.focus());
   }
   function restoreList(){
     requestAnimationFrame(()=>{

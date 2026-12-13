@@ -5,7 +5,7 @@ import { WorkspaceNav } from './WorkspaceNav';
 
 export const metadata: Metadata = {
   title: 'QuickScout Football',
-  description: 'Find real-world replacement candidates for football players.'
+  description: 'Explore 2017/18 wide-forward performance, compare historical profiles, and prepare a shortlist for video review.'
 };
 
 type RootLayoutProps = {
