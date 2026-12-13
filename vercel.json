@@ -15,7 +15,8 @@
       "codex/v5-recruitment-briefs": false,
       "codex/v5-modern-performance-c1": false,
       "codex/v5-modern-acquisition": false,
-      "codex/v5-modern-normalization": false
+      "codex/v5-modern-normalization": false,
+      "codex/v5-modern-open-data": false
     }
   }
 }

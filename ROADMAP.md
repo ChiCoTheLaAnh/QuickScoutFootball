@@ -233,3 +233,6 @@ Aligned with [README.md](README.md) provider integration plan.
 - [ ] Phase 8.5C3–C5 validate analytical facts and modern cohorts, then review each release surface.
 
 - [x] Phase 8.5C.2B offline acquisition, replay, normalization and synthetic QA implemented for review. [Local commands](research/modern-performance/ACQUISITION.md)
+
+- [x] Phase 8.5C.2D publisher and license evidence recorded. [Open performance sources](docs/data/V5_OPEN_PERFORMANCE_SOURCES.md)
+- [ ] Resolve scope-specific entitlement and coverage before any real modern performance intake.
