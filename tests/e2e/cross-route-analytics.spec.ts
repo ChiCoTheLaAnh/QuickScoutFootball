@@ -164,7 +164,7 @@ test('preserves the saved comparison through synthetic recruitment handoffs', as
   await page.goto('/?av=1&player=118&players=118&reference=118');
   const areas = page.getByRole('navigation',{name:'Product areas'});
   await areas.getByText('More',{exact:true}).click();
-  await areas.getByText('Synthetic demos',{exact:true}).click();
+  await areas.getByText('Demo workspaces',{exact:true}).click();
   await areas.getByRole('link',{name:'Synthetic decision brief'}).click();
   await page.getByRole('link',{name:/Open synthetic V3 scouting workspace/}).click();
   await page.getByRole('link',{name:/Real-world Salah study/}).click();

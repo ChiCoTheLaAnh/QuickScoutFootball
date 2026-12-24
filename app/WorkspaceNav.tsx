@@ -70,7 +70,7 @@ export function WorkspaceNav() {
             <Link href={historicalStudyHref(state)}>Historical Salah study</Link>
             <Link href={historicalStudyHref(state,true)}>Study methods and coverage</Link>
             <details>
-              <summary>Synthetic demos</summary>
+              <summary>Demo workspaces</summary>
               <Link href={historicalStudyHref(state)+'&demo=1'}>Synthetic decision brief</Link>
               <Link href={analyticsHref(study+'/v3',state)}>Synthetic workspace V3</Link>
             </details>
