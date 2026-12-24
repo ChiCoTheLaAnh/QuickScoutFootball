@@ -131,7 +131,7 @@ test('sets the active Analytics section after shell hydration and keeps it curre
   const source = await request.get('/dashboard/recruitment');
   expect(source.ok()).toBe(true);
   const areas = (await source.text()).match(/<nav[^>]+aria-label="Product areas"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-  expect(areas).toContain('Resources');
+  expect(areas).toContain('More');
   expect(areas).not.toContain('v5-current');
 
   await page.goto('/?av=1&q=zzzz&league=France');
@@ -143,4 +143,22 @@ test('sets the active Analytics section after shell hydration and keeps it curre
   await expect(nav.locator('[aria-current="page"]')).toHaveText('Player Explorer');
   await page.goBack();
   await expect(nav.locator('[aria-current="page"]')).toHaveText('Data Lab');
+});
+
+test('compact navigation fits narrow screens and dismisses More', async ({page}) => {
+  await page.goto('/');
+  const more = page.getByText('More', {exact:true}).first();
+  const brief = page.getByRole('link', {name:'Recruitment brief',exact:true});
+  for (const width of [320,390,561,901,1440]) {
+    await page.setViewportSize({width,height:740});
+    await more.click();
+    await expect(brief).toBeInViewport({ratio:1});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.keyboard.press('Escape');
+    await expect(more).toBeFocused();
+    await expect(brief).toBeHidden();
+    await more.click();
+    await page.locator('h1').click({position:{x:4,y:8}});
+    await expect(brief).toBeHidden();
+  }
 });

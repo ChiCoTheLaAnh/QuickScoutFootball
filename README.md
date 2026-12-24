@@ -9,7 +9,7 @@ QuickScout Football is a historical football scouting workbench. Explore 152 pub
 1. Start at **Performance Overview** to see coverage and metric leaders. Use **Player Explorer** and **Profile** to establish units, minutes, club stints and missing evidence.
 2. Compare up to five profiles in **Comparison**, or use **Data Lab** to inspect distributions and relationships.
 3. Use **Similarity** to choose a historical reference, filter candidates and inspect what drives a distance. Overall ranks use the fixed complete cohort.
-4. Open **Recruitment → Recruitment brief**. Set an objective and eligibility criteria, check profiles and comparisons, then save candidates with a rationale and a video question. Briefs and notes are scoped to the browser tab session.
+4. Open **More → Recruitment brief**. Set an objective and eligibility criteria, check profiles and comparisons, then save candidates with a rationale and a video question. Briefs and notes are scoped to the browser tab session.
 
 ## Run locally
 

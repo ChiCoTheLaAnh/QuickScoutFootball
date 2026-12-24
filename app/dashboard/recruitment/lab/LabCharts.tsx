@@ -93,7 +93,7 @@ export function LabScatter({ reference, x, y, matching, filtered, selected, insp
       })}
     </div>
     <div className="lab-axis-x">{metricLabel(x)}</div>
-    <p id="lab-scatter-help" className="lab-note">Use Left or Right to move through points, Home or End to jump, and Enter or Space to inspect. You can also inspect players using the observations below.</p>
+    <p id="lab-scatter-help" className="lab-note">← → navigate · Home / End jump · Enter or Space inspects.</p>
     {nearby.length > 0 && <section ref={chooser} className="lab-nearby" role="region" aria-label="Nearby players"
       tabIndex={-1} onKeyDown={event => { if (event.key === 'Escape') cancelChooser(); }}>
       <h3>Nearby players</h3>

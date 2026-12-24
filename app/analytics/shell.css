@@ -5,22 +5,22 @@
   color-scheme:light;color:var(--v5-ink); background:var(--v5-surface); font-variant-numeric:tabular-nums;
 }
 .v5-shell {position:relative;z-index:20;border-bottom:1px solid var(--v5-border)}
-.v5-top,.v5-sections {margin:auto;max-width:1330px;padding:4px 20px;display:flex;align-items:center;gap:20px}
+.v5-top {margin:auto;max-width:1330px;padding:4px 20px;display:flex;align-items:center;gap:20px}
 .v5-top nav,.v5-sections {display:flex;gap:4px}
 .v5-top nav a,.v5-top summary,.v5-sections a {display:flex;align-items:center;min-height:42px;padding:6px 11px;color:var(--v5-muted);font-size:13px;font-weight:650;white-space:nowrap;border-radius:6px;cursor:pointer}
 .v5-top a[aria-current],.v5-top .v5-current,.v5-sections a[aria-current] {color:var(--v5-link);background:var(--v5-selected)}
 .v5-brand {font-weight:750;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .v5-brand span {background:var(--v5-blue);color:white;border-radius:7px;padding:5px 9px}
-.v5-sections {border-top:1px solid var(--v5-border);overflow:auto;scrollbar-width:thin}
+.v5-sections {margin-right:auto}
 .v5-top details {position:relative}
-.v5-menu {position:absolute;top:100%;left:0;background:white;border:1px solid var(--v5-border);border-radius:8px;min-width:190px}
+.v5-menu {position:absolute;top:100%;right:0;padding:5px;box-shadow:0 8px 24px #0f172a1a;background:white;border:1px solid var(--v5-border);border-radius:8px;min-width:190px}
 .v5-menu a:hover,.v5-sections a:hover {background:var(--v5-selected)}
 .v5-skip {position:absolute;top:-100px;left:10px;background:white;color:var(--v5-link);padding:8px}
 .v5-skip:focus {top:5px;z-index:1}
 .v5-shell :focus-visible,.v5-overview :focus-visible {outline:3px solid var(--v5-blue);outline-offset:2px}
 .v5-overview {min-height:100vh;background:var(--v5-background);padding:20px max(16px,calc((100vw - 1290px)/2)) 32px;font-size:14px;line-height:1.45}
 .v5-overview a {color:var(--v5-link);text-decoration:underline;text-underline-offset:3px}
-.v5-overview h1 {font-size:clamp(27px,4vw,46px);font-weight:780;letter-spacing:-.045em;line-height:1.08;margin:3px 0 6px}
+.v5-overview h1 {font-size:clamp(24px,3vw,34px);font-weight:780;letter-spacing:-.045em;line-height:1.08;margin:3px 0 6px}
 .v5-overview h2 {font-size:19px;font-weight:730;letter-spacing:-.025em}
 .v5-overview-heading,.v5-section-head {display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
 .v5-overview-heading p,.v5-evidence {color:var(--v5-muted)}
@@ -64,22 +64,26 @@
 .v5-bars small {position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px}
 .v5-bin-range {display:flex;justify-content:space-between;color:var(--v5-muted);font-size:12px}
 .v5-distribution details {margin-top:8px}
+
+.v5-top summary::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 0 0 10px}
+.v5-top details[open]>summary::after {transform:rotate(225deg);margin-top:4px}
+.v5-top summary:hover {background:var(--v5-selected)}
+.v5-menu details {border-top:1px solid var(--v5-border)}
+.v5-menu {max-height:70dvh;overflow:auto}
+@media(max-width:900px) {
+  .v5-top {flex-wrap:wrap;justify-content:space-between;gap:2px;padding-inline:12px}
+  .v5-sections {order:1;width:100%;flex-wrap:wrap}
+}
 @media(max-width:700px) {
-  .v5-top,.v5-sections {padding-inline:12px}
-  .v5-top {flex-wrap:wrap;gap:0 12px}
-  .v5-top nav a,.v5-top summary,.v5-sections a {min-height:40px;padding-inline:8px}
-  .v5-top details:last-child .v5-menu {left:auto;right:0}
   .v5-analytics-grid {grid-template-columns:minmax(0,1fr)}
   .v5-overview {padding:14px 12px 25px}
   .v5-surface {padding:12px}
   .v5-scope>div {flex-basis:100%}
   .v5-plot {height:187px}
 }
-@media(max-width:430px) {
-  .v5-sections {padding-inline:8px;gap:2px}
-  .v5-sections a {font-size:12px;padding-inline:6px}
-}
-
-@media (max-width: 480px) {
-  .v5-sections { flex-wrap: wrap; overflow: visible; }
+@media(max-width:560px) {
+  .v5-brand {font-size:14px}
+  .v5-top .v5-sections {display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+  .v5-top .v5-sections a {grid-column:span 2;justify-content:center;padding-inline:2px;font-size:12px}
+  .v5-top .v5-sections a:nth-child(-n+2) {grid-column:span 3}
 }

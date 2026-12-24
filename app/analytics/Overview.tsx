@@ -72,13 +72,12 @@ export function Overview({ study }: { study: Study }) {
 
   return <main className="v5-overview">
     <header className="v5-overview-heading">
-      <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Performance overview</h1>
-        <p>Explore published historical football evidence.</p></div>
+      <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Performance overview</h1></div>
       <Link href={historicalStudyHref(state,true)}>Coverage and methodology</Link>
     </header>
 
     <section className="v5-surface v5-scope" aria-label="Historical scope">
-      <div><strong>{study.referenceSize} wide forwards</strong><small>Public fixed reference · {metric.n} observed for {metric.label.toLowerCase()}</small></div>
+      <div><strong>{study.referenceSize} wide forwards</strong><small>Fixed group · {metric.n} observed for {metric.label.toLowerCase()}</small></div>
       <label>Competition<select value={state.filters.league} onChange={event => update({filters: {...state.filters, league:event.target.value}})}>
         <option value="">All leagues</option>{leagues.map(league => <option key={league}>{league}</option>)}</select></label>
       <label>Minimum minutes<select value={state.filters.minMinutes} onChange={event => update({filters:{...state.filters,minMinutes:Number(event.target.value)}})}>
@@ -105,7 +104,7 @@ export function Overview({ study }: { study: Study }) {
             onClick={() => update({player:row.player.id})} />)}
         </div>
         <div className="v5-x-caption">{x.label} · {x.unit}</div>
-        <p className="v5-evidence">Dashed line: fixed-reference Y median ({format(median)} {y.unit}). {profiles.length-rows.length} omitted for missing axes. Smaller gray points are outside the candidate filters.</p>
+        <p className="v5-evidence">Dashed line: group median ({format(median)} {y.unit}). {profiles.length-rows.length} missing.{visible.length < profiles.length && ' Small gray points fall outside filters.'}</p>
         <div className="v5-inspector"><label>Inspect a player<select value={selected?.id ?? ''} onChange={event => update({player:Number(event.target.value) || null})}>
           <option value="">Choose a player</option>{profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           {selected && <PlayerIdentity player={selected} href={profile(selected.id)} />}
@@ -131,6 +130,6 @@ export function Overview({ study }: { study: Study }) {
       <div className="v5-bin-range"><span>{format(bins[0].low)}</span><span>{format(bins.at(-1)!.high)} · {metric.unit}</span></div>
       <details><summary>Distribution values</summary><ul>{bins.map((bin,i) => <li key={i}>{format(bin.low)} to {format(bin.high)} · {bin.players.length} players</li>)}</ul></details>
     </section>
-    <p className="v5-evidence">Historical club affiliations describe recorded stints. Measurements pool season activity. “Wide forward” is a historical reference group. Modern performance and valuation are unavailable here.</p>
+    <p className="v5-evidence">Season totals cover all clubs. Current form and market values unavailable.</p>
   </main>;
 }

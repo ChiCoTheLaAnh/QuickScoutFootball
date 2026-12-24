@@ -245,3 +245,5 @@ Aligned with [README.md](README.md) provider integration plan.
 
 - [x] Phase 8.5C.2D publisher and license evidence recorded. [Open performance sources](docs/data/V5_OPEN_PERFORMANCE_SOURCES.md)
 - [ ] Resolve scope-specific entitlement and coverage before any real modern performance intake.
+
+- [x] Consolidate V5 navigation around five analytics tabs, simplify page copy and add tests for menu dismissal on narrow screens.

@@ -79,7 +79,7 @@ export function SimilarityDiscovery({ study }: { study:Study }) {
     <header className="v5-overview-heading">
       <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Similarity Discovery</h1>
         {params.get('from') === 'brief' && <Link href={briefPath}>Back to recruitment brief</Link>}
-        <p>Measured similarity describes how closely two players align across seven historical performance metrics.</p></div>
+        <p>Seven metrics · Lower distance means closer similarity.</p></div>
       <Link href={historicalStudyHref(state)}>Historical Salah study</Link>
     </header>
     <section className="v5-surface similarity-picker" aria-label="Choose a reference">
@@ -170,7 +170,7 @@ export function SimilarityDiscovery({ study }: { study:Study }) {
 
     <section className="v5-surface similarity-method">
       <h2>What the distance measures</h2>
-      <p>Smaller distances indicate closer measured profiles. These 2017/18 results describe statistical proximity. Player quality, tactical fit and recruitment suitability require separate evidence.</p>
+      <p>Similarity measures statistical proximity only. Assess quality and tactical fit separately.</p>
       <details><summary>Methodology and sensitivity</summary>
         <p>We standardize the seven measurements using population means and standard deviations from the 151 complete profiles. Six categories have equal weight. Non-penalty shots and shots on target share the shooting weight. Distance is the square root of the sum of the weighted squared differences.</p>
         <p>Filters affect which ranks are shown. Published percentiles use the available observations for each metric. Rank order can be sensitive to weighting, especially near shortlist cutoffs.</p>

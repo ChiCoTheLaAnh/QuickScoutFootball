@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { analyticsHref, readAnalyticsState } from '@/src/lib/recruitment/analyticsState';
 import { historicalStudyHref, readHistoricalStudyAnalyticsState } from '@/src/lib/recruitment/historicalStudyState';
 import { briefPath } from '@/src/lib/recruitment/playerAnalytics';
@@ -22,7 +22,28 @@ export function WorkspaceNav() {
   const state = path === study ? readHistoricalStudyAnalyticsState(params) : readAnalyticsState(params);
   const demo = path === study && search.get('demo') === '1';
   const recruitment = ['/dashboard','/recommender',study + '/v3',briefPath].includes(path) || demo;
-  const area = hydrated ? (recruitment ? 'Recruitment' : path === study ? 'Resources' : 'Analytics') : null;
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const element = menu.current;
+    if (!element) return;
+    const dismiss = (event: Event) => {
+      if (!element.contains(event.target as Node)) element.open = false;
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && element.open) {
+        element.open = false;
+        element.querySelector('summary')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
   const sections = [
     { name:'Overview', href:analyticsHref('/',state), active:path==='/' },
     { name:'Player Explorer', href:analyticsHref(study+'/explorer',state), active:path===study+'/explorer' || path===study+'/profile' },
@@ -34,19 +55,28 @@ export function WorkspaceNav() {
     <a className="v5-skip" href="#workspace-content">Skip to content</a>
     <div className="v5-top">
       <Link href={analyticsHref('/',state)} className="v5-brand"><span aria-hidden="true">Q</span> QuickScout Football</Link>
-      <nav aria-label="Product areas">
-        <Link href={analyticsHref('/',state)} aria-current={area==='Analytics' ? 'true' : undefined}>Analytics</Link>
-        <details><summary className={area==='Recruitment' ? 'v5-current' : undefined}>Recruitment</summary>
-          <div className="v5-menu"><Link prefetch={false} href={briefPath}>Recruitment brief</Link><Link href={analyticsHref('/recommender',state)}>Player recommender</Link><Link href={analyticsHref('/dashboard',state)}>Scouting dashboard</Link>
-            <Link href={historicalStudyHref(state)+'&demo=1'}>Synthetic decision brief</Link><Link href={analyticsHref(study+'/v3',state)}>Synthetic workspace V3</Link></div>
-        </details>
-        <details><summary className={area==='Resources' ? 'v5-current' : undefined}>Resources</summary>
-          <div className="v5-menu"><Link href={historicalStudyHref(state)}>Historical Salah study</Link><Link href={historicalStudyHref(state,true)}>Study methods and coverage</Link></div>
-        </details>
-      </nav>
-    </div>
     <nav className="v5-sections" aria-label="Analytics navigation">
       {sections.map(({name,href,active}) => <Link key={name} href={href} aria-current={hydrated && active ? 'page' : undefined}>{name}</Link>)}
     </nav>
+      <nav aria-label="Product areas">
+        <details ref={menu}>
+          <summary className={hydrated && (recruitment || path === study) ? 'v5-current' : undefined}>More</summary>
+          <div className="v5-menu" onClick={event => {
+            if ((event.target as Element).closest('a') && menu.current) menu.current.open = false;
+          }}>
+            <Link prefetch={false} href={briefPath}>Recruitment brief</Link>
+            <Link href={analyticsHref('/recommender',state)}>Player recommender</Link>
+            <Link href={analyticsHref('/dashboard',state)}>Scouting dashboard</Link>
+            <Link href={historicalStudyHref(state)}>Historical Salah study</Link>
+            <Link href={historicalStudyHref(state,true)}>Study methods and coverage</Link>
+            <details>
+              <summary>Demo workspaces</summary>
+              <Link href={historicalStudyHref(state)+'&demo=1'}>Synthetic decision brief</Link>
+              <Link href={analyticsHref(study+'/v3',state)}>Synthetic workspace V3</Link>
+            </details>
+          </div>
+        </details>
+      </nav>
+    </div>
   </header>;
 }

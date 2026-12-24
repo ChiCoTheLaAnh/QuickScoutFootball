@@ -32,7 +32,7 @@ export function PlayerComparison({ study }: {study:Study}) {
 
   return <main className="v5-overview pa-workspace">
     <header className="v5-overview-heading"><div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Player Comparison</h1>
-      <p>Compare released season measurements against the fixed {study.referenceSize}-player reference.</p></div>
+      <p>Fixed reference · {study.referenceSize} wide forwards</p></div>
       {params.get('from') === 'brief' && <div>
         <Link href={briefPath}>Back to recruitment brief</Link>
         <p>Changes here apply to this comparison only.</p>
