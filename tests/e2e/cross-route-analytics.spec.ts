@@ -37,7 +37,7 @@ for (const width of [1440,390]) {
     await page.setViewportSize({width,height:900});
     await page.goto(similarity+'?av=1&player=118&similarityReference=120353&similarityCandidate=3322&players=120353,118&reference=118&league=France');
     const shell = page.getByRole('navigation',{name:'Product areas'});
-    await shell.getByText('Resources',{exact:true}).click();
+    await shell.getByText('More',{exact:true}).click();
     await shell.getByRole('link',{name:'Historical Salah study'}).click();
     await expect(page.getByText(/study uses the published Salah shortlist/)).toBeVisible();
     await expect(page.getByRole('searchbox')).toHaveValue('');
@@ -115,7 +115,7 @@ test('explains an incomplete profile across Discovery, Comparison and Data Lab',
 test('keeps recruitment forms separate while carrying analytics state through their links', async ({page}) => {
   await page.goto('/?av=1&q=depay&player=118&players=118&reference=118');
   const areas = page.getByRole('navigation',{name:'Product areas'});
-  await areas.getByText('Recruitment',{exact:true}).click();
+  await areas.getByText('More',{exact:true}).click();
   await areas.getByRole('link',{name:'Scouting dashboard'}).click();
   await expect(page.getByRole('heading',{name:/Scouting Dashboard/})).toBeVisible();
   await page.getByRole('link',{name:'Player recommender',exact:true}).last().click();
@@ -163,7 +163,8 @@ test('restores saved Comparison after a filtered arbitrary-target journey', asyn
 test('preserves the saved comparison through synthetic recruitment handoffs', async ({page}) => {
   await page.goto('/?av=1&player=118&players=118&reference=118');
   const areas = page.getByRole('navigation',{name:'Product areas'});
-  await areas.getByText('Recruitment',{exact:true}).click();
+  await areas.getByText('More',{exact:true}).click();
+  await areas.getByText('Synthetic demos',{exact:true}).click();
   await areas.getByRole('link',{name:'Synthetic decision brief'}).click();
   await page.getByRole('link',{name:/Open synthetic V3 scouting workspace/}).click();
   await page.getByRole('link',{name:/Real-world Salah study/}).click();

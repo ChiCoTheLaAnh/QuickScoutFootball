@@ -62,7 +62,7 @@ export default function Explorer({ study }: { study: Study }) {
 
   return <main className="v5-overview pa-workspace">
     <header className="v5-overview-heading">
-      <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Player Explorer</h1><p>Historical wide forwards · fixed reference of {study.referenceSize} released players</p></div>
+      <div><p className="v5-kicker">Wyscout · Big Five · 2017/18</p><h1>Player Explorer</h1><p>{study.referenceSize} wide forwards</p></div>
       <Link href={analyticsHref(comparisonPath,state)}>Comparison ({state.players.length}/{maxComparisonPlayers})</Link>
     </header>
     <section className="v5-surface pa-tools" aria-label="Explorer filters">

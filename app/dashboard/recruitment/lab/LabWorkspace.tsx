@@ -86,7 +86,7 @@ export default function LabWorkspace({ data }: { data: Study }) {
     <header className="lab-heading">
       <p className="v5-kicker">Wyscout · Big Five · 2017/18</p>
       <h1>Data Lab</h1>
-      <p>{data.referenceSize} historical wide forwards in the fixed reference cohort</p>
+      <p>{data.referenceSize} wide forwards · fixed reference</p>
     </header>
 
     <div className="lab-toolbar">
